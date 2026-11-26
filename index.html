@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lernreise · Nationalsozialismus & Zweiter Weltkrieg</title>
+<title>Nationalsozialismus und Zweiter Weltkrieg</title>
+<meta name="theme-color" content="#f5f5f7">
 <style>
 :root{
   /* Ruhige, zurückhaltende Apple-Palette: neutrale Flächen, ein Interaktions-Blau, gedämpfte Akzente */
@@ -298,6 +299,506 @@ header.top{
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important; animation:none !important; scroll-behavior:auto}
 }
+
+/* =====================================================================
+   REDESIGN 2026 · Apple-Grundsätze: helle Materialien, klare Hierarchie,
+   Rückmeldung beim Drücken, kritisch gedämpfte Bewegungen
+   ===================================================================== */
+:root{
+  --ink:#1d1d1f; --muted:#6e6e73; --paper:#f5f5f7; --card:#fff;
+  --line:rgba(0,0,0,.08);
+  --sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --sh-h:0 2px 6px rgba(0,0,0,.06),0 18px 48px rgba(0,0,0,.12);
+  --r:22px; --r-s:14px;
+  --spring:cubic-bezier(.22,1,.36,1);
+  --type:"American Typewriter","Courier Prime","Courier New",ui-monospace,monospace;
+  --akte:#8c3b2e;
+}
+body{font-size:17px; letter-spacing:-.011em}
+/* Kopfzeile: helles, durchscheinendes Material statt dunkler Balken */
+header.top{background:rgba(251,251,253,.72); color:var(--ink); border-bottom:0;
+  box-shadow:0 .5px 0 rgba(0,0,0,.12); backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%)}
+.brand b{font-weight:600}
+.brand span{color:var(--muted); opacity:1}
+.progress .bar{height:6px; background:rgba(0,0,0,.08)}
+.progress .fill{background:linear-gradient(90deg,#34c759,#30b0c7)}
+.progress small{color:var(--muted)}
+.btn-home{background:rgba(0,0,0,.05); color:var(--ink); border:0; font-weight:500; transition:transform .1s ease-out, background .2s}
+.btn-home:hover{background:rgba(0,0,0,.09)}
+.btn-home:active{transform:scale(.96)}
+
+/* Hero */
+.hero{padding:72px 0 28px}
+.hero .kicker{color:var(--akte); letter-spacing:.06em; font-size:.78rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem); line-height:1.02; letter-spacing:-.035em; font-weight:700;
+  background:linear-gradient(180deg,#1d1d1f 30%,#4a4a52); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero .lead{font-size:1.2rem; line-height:1.45; letter-spacing:-.014em; max-width:680px}
+.hero .lead b{color:var(--ink); font-weight:600}
+.legend .tag{border:0; background:rgba(0,0,0,.04); box-shadow:none; color:var(--ink)}
+
+.est-btn{background:linear-gradient(135deg,#1d1d1f,#3a3a40); border-radius:var(--r)}
+.section-title{font-size:2rem; letter-spacing:-.025em; font-weight:700; margin-top:48px}
+
+/* Kacheln: App-Icon-Prinzip – Symbol in getöntem Quadrat */
+.grid{gap:18px}
+.tile{border:0; padding:22px 22px 20px; border-radius:var(--r); transition:transform .35s var(--spring), box-shadow .35s var(--spring)}
+.tile .accent{display:none}
+.tile .ic{width:54px; height:54px; border-radius:14px; display:grid; place-items:center; font-size:1.7rem;
+  background:color-mix(in srgb,var(--c) 14%,#fff); box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--c) 30%,transparent); margin-bottom:12px}
+.tile .nr{letter-spacing:.06em; font-size:.72rem}
+.tile h3{font-size:1.18rem; letter-spacing:-.02em; line-height:1.15}
+.tile:hover{transform:translateY(-4px) scale(1.01)}
+.tile:active{transform:scale(.98); transition-duration:.1s}
+.tile.neu{background:linear-gradient(160deg,#fbf6ea,#f3e7cc); box-shadow:var(--sh), inset 0 0 0 1px rgba(140,59,46,.18)}
+.tile .neu-b{position:absolute; top:16px; right:16px; font:600 .66rem/1 var(--type); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--akte); border:1.5px solid var(--akte); border-radius:4px; padding:5px 7px; transform:rotate(-6deg)}
+.tile.done .neu-b{display:none}
+.chip{letter-spacing:.01em}
+
+/* Stationskopf und Tabs als Segmented Control */
+.st-head{border:0; border-radius:26px; padding:28px}
+.st-head .bar{height:4px}
+.st-head .ic{width:60px; height:60px; border-radius:16px; display:grid; place-items:center; font-size:2rem; background:rgba(0,0,0,.04)}
+.st-head h2{font-size:clamp(1.6rem,4vw,2.2rem); letter-spacing:-.03em}
+.kann{background:rgba(0,0,0,.035)}
+.tabs{gap:2px; padding:3px; background:rgba(118,118,128,.12); border-radius:12px; width:max-content; max-width:100%; overflow-x:auto;
+  position:sticky; top:72px; backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%); scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0; background:transparent; border-radius:9px; padding:8px 14px; font-weight:500; color:var(--ink)}
+.tab.active{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.06); border:0}
+.card{border:0}
+.instruction{border-left:0; background:rgba(0,113,227,.07); border-radius:14px}
+.check-btn,.mark-done{border-radius:980px; padding:12px 22px; font-weight:500}
+.check-btn:active,.mark-done:active,.lvl:active,.ghost:active{transform:scale(.96); transition:transform .1s ease-out}
+.nav-lr button{border:0; background:#fff; box-shadow:var(--sh); border-radius:980px}
+
+/* =====================================================================
+   AKTEN · gemeinsame Struktur
+   ===================================================================== */
+.akten{position:relative; border-radius:28px; padding:26px; margin-bottom:18px; overflow:hidden}
+.akten-intro{display:flex; gap:20px; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; margin-bottom:22px}
+.akten-intro h3{font:700 1.7rem/1.1 var(--type); letter-spacing:-.01em; margin:4px 0 8px}
+.akten-intro p{margin:0; max-width:560px; font-size:.98rem}
+.ak-kicker{font:600 .72rem/1.2 var(--type); letter-spacing:.14em; text-transform:uppercase}
+.theme-seg{display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:11px; background:rgba(118,118,128,.14); font-size:.82rem}
+.theme-seg span{padding:0 8px 0 10px; color:inherit; opacity:.7}
+.theme-seg button{border:0; background:transparent; border-radius:8px; padding:7px 12px; cursor:pointer; color:inherit; font-weight:500}
+.theme-seg button.on{background:#fff; color:#1d1d1f; box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.drawer{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:30px 18px; padding-top:14px}
+.folder{position:relative; border:0; background:none; padding:0; text-align:left; cursor:pointer; font:inherit; color:inherit;
+  transition:transform .45s var(--spring); transform-origin:50% 100%; -webkit-tap-highlight-color:transparent}
+.folder:active{transform:scale(.97)!important; transition-duration:.1s}
+.folder .reiter{position:absolute; top:-22px; left:18px; height:24px; padding:5px 14px 0; border-radius:8px 8px 0 0; font:700 .74rem/1 var(--type); letter-spacing:.1em}
+.folder-body{position:relative; display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center; padding:18px; border-radius:4px 14px 14px 14px; min-height:132px}
+.f-meta{display:flex; flex-direction:column; gap:3px; min-width:0}
+.f-az{font:600 .68rem/1.2 var(--type); letter-spacing:.08em; text-transform:uppercase; opacity:.7}
+.f-name{font:700 1.04rem/1.2 var(--type); letter-spacing:-.01em}
+.f-sub{font-size:.84rem; opacity:.75}
+.f-stamp{position:absolute; right:14px; bottom:12px; font:700 .62rem/1 var(--type); letter-spacing:.16em; text-transform:uppercase; padding:5px 7px; border:1.5px solid currentColor; border-radius:3px; transform:rotate(-7deg); opacity:.75}
+.f-prog{position:absolute; left:18px; bottom:10px; display:flex; gap:4px}
+.f-prog i{width:14px; height:3px; border-radius:2px; background:currentColor; opacity:.18}
+.f-prog i.on{opacity:.85}
+.lichtbild{position:relative; display:grid; place-items:center; overflow:hidden; flex:none}
+.lichtbild img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1}
+.lichtbild .ini{font:700 1.4rem/1 var(--type); letter-spacing:.04em}
+.lichtbild small{position:absolute; bottom:4px; left:0; right:0; text-align:center; font:600 .5rem/1 var(--type); letter-spacing:.14em; text-transform:uppercase; opacity:.6}
+.lichtbild.sm{width:74px; height:88px}
+.lichtbild.lg{width:132px; height:156px}
+.lichtbild.lg .ini{font-size:2.2rem}
+.ak-foot{margin:24px 0 0; font:500 .8rem/1.4 var(--type); letter-spacing:.04em; opacity:.75}
+
+/* ---------- Entwurf A · REGISTRATUR (hell, Manila-Mappen) ---------- */
+.akten[data-theme="a"]{background:
+  radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.7),transparent 60%),
+  linear-gradient(180deg,#efe7d6,#e6dbc3); color:#3b3227; box-shadow:inset 0 0 0 1px rgba(110,90,62,.15)}
+.akten[data-theme="a"] .ak-kicker{color:var(--akte)}
+.akten[data-theme="a"] .folder .reiter{background:#e8cf98; color:#5a4526; box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.akten[data-theme="a"] .folder-body{background:linear-gradient(175deg,#f0dcac 0%,#e8cf98 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 2px rgba(80,60,30,.18),0 10px 24px -8px rgba(80,60,30,.35)}
+.akten[data-theme="a"] .folder-body::after{content:""; position:absolute; inset:7px -5px -5px 7px; z-index:-1; border-radius:4px 14px 14px 14px; background:#fbf6ea; box-shadow:0 1px 2px rgba(80,60,30,.2)}
+.akten[data-theme="a"] .folder:hover{transform:translateY(-8px) rotate(-.4deg)}
+.akten[data-theme="a"] .lichtbild{background:#f7f1e3; border:1px solid rgba(90,70,40,.35); box-shadow:2px 2px 0 rgba(90,70,40,.12); color:#7a6648}
+.akten[data-theme="a"] .f-stamp{color:var(--akte)}
+.akten[data-theme="a"] .f-prog{color:#5a4526}
+
+/* ---------- Entwurf B · ARCHIV (dunkel, Karteikasten unter der Lampe) ---------- */
+body.archiv{background:#101216; color:#e8e6e1}
+body.archiv header.top{background:rgba(20,22,27,.72); color:#f2f2f2; box-shadow:0 .5px 0 rgba(255,255,255,.1)}
+body.archiv .brand span,body.archiv .progress small{color:#9a9aa2}
+body.archiv .btn-home{background:rgba(255,255,255,.1); color:#f2f2f2}
+body.archiv .st-head,body.archiv .card{background:#1b1e24; color:#e8e6e1; box-shadow:0 0 0 1px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.4)}
+body.archiv .st-head .nr,body.archiv .muted{color:#9a9aa2}
+body.archiv .kann{background:rgba(255,255,255,.05)}
+body.archiv .st-head .leit b{color:#e3b25c}
+body.archiv .tabs{background:rgba(255,255,255,.09)}
+body.archiv .tab{color:#e8e6e1}
+body.archiv .tab.active{background:#3a3d45; color:#fff}
+body.archiv .instruction{background:rgba(227,178,92,.1); color:#eadfca}
+body.archiv .instruction b{color:#e3b25c}
+body.archiv .tasklist li,body.archiv .qq,body.archiv .opt,body.archiv .slot,body.archiv .task{background:#23262d; color:#e8e6e1; border-color:rgba(255,255,255,.08)}
+body.archiv .loesung{background:#23262d; border-color:rgba(255,255,255,.08)}
+body.archiv .loesung .l-body{background:#1b1e24}
+body.archiv .loesung>summary{color:#e3b25c}
+body.archiv .heft-hint,body.archiv .gloss-item .src{color:#9a9aa2}
+body.archiv .gloss-item{border-color:rgba(255,255,255,.08)}
+body.archiv .nav-lr button{background:#23262d; color:#e8e6e1}
+body.archiv .slot select{background:#1b1e24; color:#e8e6e1; border-color:rgba(255,255,255,.15)}
+body.archiv .komp .k{background:rgba(255,255,255,.08); color:#c9c4b8}
+body.archiv .ak-box.g-help{background:rgba(255,255,255,.04); color:#e8e6e1}
+body.archiv .chip-s{background:#2c2f36; color:#e8e6e1; border-color:rgba(255,255,255,.12)}
+.akten[data-theme="b"]{background:
+  radial-gradient(70% 60% at 50% -10%,rgba(255,214,140,.22),transparent 70%),
+  linear-gradient(180deg,#1a1d23,#121418); color:#e8e6e1; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 30px 80px rgba(0,0,0,.45)}
+.akten[data-theme="b"] .ak-kicker{color:#e3b25c}
+.akten[data-theme="b"] .theme-seg{background:rgba(255,255,255,.1)}
+.akten[data-theme="b"] .drawer{gap:34px 18px; perspective:1200px}
+.akten[data-theme="b"] .folder .reiter{background:#2b2f37; color:#e3b25c; box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.akten[data-theme="b"] .folder-body{background:linear-gradient(180deg,rgba(52,56,66,.9),rgba(36,39,46,.92));
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.05),0 14px 34px -10px rgba(0,0,0,.7)}
+.akten[data-theme="b"] .folder-body::before{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:repeating-linear-gradient(180deg,transparent 0 23px,rgba(255,255,255,.035) 23px 24px)}
+.akten[data-theme="b"] .folder{transform:rotateX(0deg)}
+.akten[data-theme="b"] .folder:nth-child(odd){--tilt:-.6deg} .akten[data-theme="b"] .folder:nth-child(even){--tilt:.5deg}
+.akten[data-theme="b"] .folder .folder-body{transform:rotate(var(--tilt,0))}
+.akten[data-theme="b"] .folder:hover{transform:translateY(-10px) rotateX(6deg)}
+.akten[data-theme="b"] .lichtbild{background:#e9e1cf; color:#5a4a33; filter:grayscale(1) contrast(1.05); box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.akten[data-theme="b"] .f-stamp{color:#e2574c; text-shadow:0 0 12px rgba(226,87,76,.45)}
+.akten[data-theme="b"] .f-prog{color:#e3b25c}
+.akten[data-theme="b"] .ak-foot{color:#b9b3a6}
+
+/* =====================================================================
+   DOSSIER-SHEET
+   ===================================================================== */
+.ak-scrim{position:fixed; inset:0; z-index:90; background:rgba(20,16,10,.42); opacity:0; display:none; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.ak-scrim.show{display:block}
+.ak-sheet{position:fixed; left:50%; top:max(18px,env(safe-area-inset-top)); bottom:0; width:min(880px,100%); z-index:91; transform:translate3d(-50%,110vh,0); display:none; will-change:transform}
+.ak-sheet.show{display:block}
+.ak-sheet-inner{height:100%; overflow:auto; overscroll-behavior:contain; border-radius:24px 24px 0 0; padding:10px 34px 60px; -webkit-overflow-scrolling:touch;
+  background:#fbf7ee; color:#2a241c; box-shadow:0 -10px 60px rgba(0,0,0,.28)}
+.ak-sheet[data-theme="a"] .ak-sheet-inner{background:
+  linear-gradient(90deg,transparent 50px,rgba(163,32,32,.14) 50px 51.5px,transparent 51.5px),
+  #fbf7ee}
+.ak-sheet[data-theme="b"] .ak-sheet-inner{background:#f3eee2; box-shadow:0 0 0 1px rgba(255,255,255,.1),0 -20px 80px rgba(0,0,0,.6),0 0 120px rgba(255,214,140,.12)}
+body.archiv .ak-scrim{background:rgba(0,0,0,.62)}
+body.sheet-open{overflow:hidden}
+.ak-grab{width:40px; height:5px; border-radius:3px; background:rgba(60,50,35,.28); margin:4px auto 10px; cursor:grab}
+.ak-head{position:relative; display:flex; align-items:center; gap:16px; padding:14px 0 16px; border-bottom:2.5px solid #2a241c; cursor:grab; touch-action:none; user-select:none}
+.ak-hl{flex:1; min-width:0}
+.ak-head .ak-kicker{color:#7a6648}
+.ak-head h2{font:700 clamp(1.4rem,4vw,2rem)/1.1 var(--type); letter-spacing:.02em; margin-top:6px; text-transform:uppercase}
+.ak-stamp{font:700 .95rem/1 var(--type); letter-spacing:.14em; text-transform:uppercase; color:#a32020; border:2.5px solid #a32020; border-radius:4px; padding:8px 12px 6px; transform:rotate(-6deg); text-align:center;
+  mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.75) 75%,#000 90%)}
+.ak-stamp small{display:block; font-size:.58rem; letter-spacing:.08em; margin-top:4px}
+.ak-close{flex:none; width:34px; height:34px; border-radius:50%; border:0; background:rgba(60,50,35,.1); color:#2a241c; cursor:pointer; font-size:.95rem; transition:transform .1s ease-out, background .2s}
+.ak-close:hover{background:rgba(60,50,35,.18)} .ak-close:active{transform:scale(.9)}
+.ak-clip{position:absolute; top:-26px; left:-8px; width:22px; height:58px; border:3px solid #9aa0a8; border-radius:12px; border-bottom-color:transparent; transform:rotate(-8deg); opacity:.85}
+.ak-sheet[data-theme="b"] .ak-clip{display:none}
+.ak-seg{display:grid; grid-template-columns:repeat(3,1fr); gap:3px; padding:3px; margin:18px 0 6px; border-radius:13px; background:rgba(60,50,35,.09)}
+.ak-seg button{border:0; background:transparent; border-radius:10px; padding:8px 6px; cursor:pointer; color:#2a241c; display:flex; flex-direction:column; align-items:center; gap:1px; font:inherit; transition:transform .1s ease-out}
+.ak-seg button b{font:700 1rem/1.1 var(--type)}
+.ak-seg button span{font-size:.74rem; opacity:.7}
+.ak-seg button.on{background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.14),0 4px 10px rgba(0,0,0,.05)}
+.ak-seg button.on.l-basis b{color:#1f8a3b} .ak-seg button.on.l-mittel b{color:#b06a00} .ak-seg button.on.l-erweitert b{color:#0071e3}
+.ak-seg button:active{transform:scale(.97)}
+.ak-pers{display:flex; gap:24px; align-items:center; margin:22px 0 8px}
+.ak-pers .lichtbild{background:#f2ead8; border:1px solid rgba(60,50,35,.45); color:#7a6648; box-shadow:3px 3px 0 rgba(60,50,35,.12)}
+.ak-pers dl{margin:0; flex:1; display:grid; gap:7px}
+.ak-pers dl>div{display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:baseline; border-bottom:1px dotted rgba(60,50,35,.35); padding-bottom:5px}
+.ak-pl{font:700 .78rem/1 var(--type); letter-spacing:.16em; text-transform:uppercase; margin-bottom:4px}
+.ak-pers dt{font:700 .78rem/1.2 var(--type); letter-spacing:.04em; color:#5a4a33}
+.ak-pers dd{margin:0; font-weight:500}
+.ak-label{font:700 .8rem/1 var(--type); letter-spacing:.18em; text-transform:uppercase; border-bottom:1.5px solid #2a241c; padding-bottom:6px; margin:26px 0 14px}
+.ak-bericht{font-size:1.08rem; line-height:1.62; letter-spacing:-.006em; hyphens:auto; -webkit-hyphens:auto}
+.ak-bericht p{margin:0 0 14px}
+.ak-bericht.f-A p{line-height:1.7}
+.ak-zw{font:700 .92rem/1.2 var(--type); color:#6e5a3e; margin:16px 0 4px; letter-spacing:.01em}
+.ak-pn{font:700 .9rem/1 var(--type); color:#a32020}
+.ak-bericht .fach{border-bottom-color:#a5713a}
+.sent{cursor:pointer; border-radius:3px; transition:background-color .15s ease-out; box-decoration-break:clone; -webkit-box-decoration-break:clone; padding:1px 0}
+.sent:hover{background:rgba(60,50,35,.07)}
+.sent.mk-g{background:rgba(52,199,89,.32)} .sent.mk-b{background:rgba(10,132,255,.24)} .sent.mk-y{background:rgba(255,204,0,.45)}
+.ak-box{background:rgba(255,255,255,.65); border:1px solid rgba(60,50,35,.18); border-radius:14px; padding:14px 16px; margin:14px 0}
+.ak-box>summary{cursor:pointer; font:700 .8rem/1.2 var(--type); letter-spacing:.14em; text-transform:uppercase; list-style:none}
+.ak-box>summary::-webkit-details-marker{display:none}
+.ak-box>summary::before{content:"▸ "; display:inline-block; transition:transform .25s var(--spring)}
+.ak-box[open]>summary::before{transform:rotate(90deg)}
+.ak-wort{display:grid; grid-template-columns:minmax(180px,40%) 1fr; gap:6px 16px; margin:12px 0 0; font-size:.95rem}
+.ak-wort dt{font-weight:650}
+.ak-wort dd{margin:0; color:#4a4034}
+.marker{position:sticky; top:-10px; z-index:3; -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); background:rgba(251,247,238,.82)}
+.mk-head{display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; font-size:.88rem}
+.mk-head span{color:#6e5a3e}
+.mk-pens{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.pen{border:0; border-radius:980px; padding:8px 13px; font:500 .85rem/1.1 inherit; cursor:pointer; transition:transform .1s ease-out, box-shadow .2s}
+.pen:active{transform:scale(.95)}
+.pen.g{background:rgba(52,199,89,.22)} .pen.b{background:rgba(10,132,255,.17)} .pen.y{background:rgba(255,204,0,.33)} .pen.x{background:rgba(60,50,35,.08)}
+.pen.on{box-shadow:0 0 0 2px #2a241c}
+.ak-steps{margin:0 0 16px; padding-left:22px; line-height:1.5}
+.ak-steps li{margin:6px 0}
+.ws{display:grid; gap:12px}
+.ws-row{display:grid; grid-template-columns:200px 1fr; border:1.5px solid #2a241c; border-radius:6px; overflow:hidden; background:#fff}
+.ws-k{background:#efe4c9; padding:12px 14px; display:flex; flex-direction:column; gap:4px; border-right:1.5px solid #2a241c}
+.ws-k b{font:700 .9rem/1 var(--type); letter-spacing:.12em; text-transform:uppercase}
+.ws-k span{font-size:.86rem; line-height:1.3}
+.ws-k em{font:italic .74rem/1 var(--type); color:#6e5a3e}
+.ws-v{padding:10px 12px}
+.ws-v textarea{width:100%; border:0; resize:vertical; font:1rem/1.6 -apple-system,system-ui,sans-serif; color:#2a241c; background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(60,50,35,.22) 25px 26px); padding:0; outline:none; min-height:78px}
+.ws-v textarea:focus{background-color:rgba(255,204,0,.06)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px}
+.chip-s{border:1px solid rgba(60,50,35,.22); background:#fbf7ee; border-radius:980px; padding:5px 11px; font-size:.82rem; cursor:pointer; color:#2a241c; transition:transform .1s ease-out}
+.chip-s:active{transform:scale(.95)}
+.ak-sb{margin:10px 0 0; padding-left:20px} .ak-sb li{margin:5px 0}
+.ak-hint{font-size:.85rem; color:#6e5a3e; font-style:italic}
+.ak-loes{margin-top:22px}
+.ak-foot2{display:flex; justify-content:space-between; margin-top:26px}
+.ak-nav{border:0; background:rgba(60,50,35,.08); border-radius:980px; padding:10px 18px; font:600 .85rem/1 var(--type); letter-spacing:.06em; cursor:pointer; color:#2a241c; transition:transform .1s ease-out}
+.ak-nav:active{transform:scale(.96)}
+.g-help{margin-top:16px}
+.g-help ol{margin:8px 0 0; padding-left:20px} .g-help li{margin:5px 0}
+
+@media(max-width:640px){
+  .akten{padding:18px; border-radius:22px}
+  .drawer{grid-template-columns:1fr}
+  .ak-sheet-inner{padding:8px 18px 50px}
+  .ak-pers{flex-direction:column; align-items:flex-start}
+  .ak-pers dl>div{grid-template-columns:120px 1fr}
+  .ws-row{grid-template-columns:1fr} .ws-k{border-right:0; border-bottom:1.5px solid #2a241c}
+  .ak-wort{grid-template-columns:1fr} .ak-wort dd{margin-bottom:6px}
+  .tabs{top:62px}
+}
+@media (prefers-reduced-motion: reduce){
+  .folder:hover{transform:none!important}
+}
+@media (prefers-reduced-transparency: reduce){
+  header.top{background:#fbfbfd; backdrop-filter:none}
+  body.archiv header.top{background:#16181d}
+  .marker,.akten[data-theme="b"] .folder-body{backdrop-filter:none; -webkit-backdrop-filter:none}
+}
+@media print{
+  header.top,.tabs,.st-foot,.theme-seg{display:none}
+}
+
+/* ---------- Feinschliff nach Sichtprüfung ---------- */
+.folder-body{padding-bottom:34px}
+.ak-sheet[data-theme="a"] .ak-sheet-inner{padding-left:78px}
+/* Entwurf B: Karteikasten mit versetzten Reitern und hellen Karteikarten */
+.akten[data-theme="b"] .folder .reiter{left:calc(18px + (var(--i) * 34px) % 170px); background:#e3b25c; color:#2a2116; box-shadow:0 -1px 0 rgba(255,255,255,.25) inset}
+.akten[data-theme="b"] .folder:nth-child(3n+2) .reiter{background:#c9cfd8}
+.akten[data-theme="b"] .folder:nth-child(3n) .reiter{background:#d98f7f}
+.akten[data-theme="b"] .folder-body{color:#2a241c; border-radius:6px;
+  background:linear-gradient(180deg,transparent 0 30px,#c0392b 30px 31.5px,transparent 31.5px),
+    repeating-linear-gradient(180deg,transparent 0 21px,rgba(60,90,140,.16) 21px 22px) 0 31px/100% calc(100% - 31px) no-repeat,
+    #efe9da;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -12px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.4)}
+.akten[data-theme="b"] .folder-body::before{display:none}
+.akten[data-theme="b"] .f-stamp{color:#b3261e; text-shadow:none}
+.akten[data-theme="b"] .f-prog{color:#2a241c}
+.akten[data-theme="b"] .lichtbild{background:#d9d2c0; border:1px solid rgba(0,0,0,.25)}
+.akten[data-theme="b"] .folder:hover .folder-body{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -14px rgba(0,0,0,.9),0 0 50px rgba(255,214,140,.18)}
+.ak-sheet[data-theme="b"] .ak-head{background:#1f2228; color:#f1e9d8; margin:0 -34px; padding:18px 34px; border-bottom:0; border-radius:0}
+.ak-sheet[data-theme="b"] .ak-head .ak-kicker{color:#e3b25c}
+.ak-sheet[data-theme="b"] .ak-stamp{color:#ff6b5e; border-color:#ff6b5e}
+.ak-sheet[data-theme="b"] .ak-close{background:rgba(255,255,255,.12); color:#fff}
+.ak-sheet[data-theme="b"] .ak-grab{background:rgba(0,0,0,.25)}
+.ak-sheet[data-theme="b"] .ak-sheet-inner{padding-top:8px}
+.ak-sheet[data-theme="b"] .ws-k{background:#e4dccb}
+.ak-sheet[data-theme="b"] .ak-pers .lichtbild{filter:grayscale(1)}
+@media(max-width:640px){
+  .ak-sheet[data-theme="a"] .ak-sheet-inner{padding-left:18px; background:#fbf7ee}
+  .ak-head .ak-kicker{display:none}
+  .ak-stamp{font-size:.72rem; padding:6px 8px 4px}
+  .ak-clip{display:none}
+  .ak-pers{flex-direction:row; align-items:flex-start; gap:14px}
+  .ak-pers .lichtbild.lg{width:84px; height:100px}
+  .ak-pers .lichtbild.lg .ini{font-size:1.5rem}
+  .ak-pers dl>div{grid-template-columns:1fr; gap:0}
+  .ak-sheet[data-theme="b"] .ak-head{margin:0 -18px; padding:14px 18px}
+  .ak-seg button span{font-size:.68rem}
+}
+header.top{padding-top:env(safe-area-inset-top)} .wrap{padding-left:max(20px,env(safe-area-inset-left)); padding-right:max(20px,env(safe-area-inset-right))}
+
+/* =====================================================================
+   VERSION 2.1 · Übersicht reduziert, Akten hell als Karteikasten
+   ===================================================================== */
+body.home header.top{display:none}
+.brand{display:none}
+.hero{padding:64px 0 8px}
+.hero h1{margin:0}
+.section-title{margin-top:36px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.lauf-link{font:500 .88rem/1 -apple-system,system-ui,sans-serif; letter-spacing:0; border:0; background:rgba(0,0,0,.05); color:var(--ink); border-radius:980px; padding:9px 14px; cursor:pointer; transition:transform .1s ease-out}
+.lauf-link:active{transform:scale(.96)}
+.tile .meta{margin-top:12px}
+
+/* Karteikasten, hell */
+.akten[data-theme="k"]{background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.75),transparent 60%),linear-gradient(180deg,#efe7d6,#e6dbc3); color:#3b3227; box-shadow:inset 0 0 0 1px rgba(110,90,62,.15)}
+.akten[data-theme="k"] .akten-intro{display:block; margin-bottom:26px}
+.akten[data-theme="k"] .ak-kicker{color:var(--akte)}
+.akten[data-theme="k"] .folder .reiter{background:#d9bf86; color:#3b2c16; box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.akten[data-theme="k"] .folder-body{color:#2a241c; border-radius:4px 10px 10px 10px; padding-bottom:22px;
+  background:linear-gradient(180deg,transparent 0 30px,#c0392b 30px 31.5px,transparent 31.5px),
+    repeating-linear-gradient(180deg,transparent 0 21px,rgba(60,90,140,.14) 21px 22px) 0 31px/100% calc(100% - 31px) no-repeat,#fbf8f0;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(80,60,30,.2),0 12px 26px -10px rgba(80,60,30,.4)}
+.akten[data-theme="k"] .folder:hover{transform:translateY(-8px)}
+.akten[data-theme="k"] .lichtbild{background:#efe7d6; border:1px solid rgba(60,50,35,.35); box-shadow:2px 2px 0 rgba(60,50,35,.12); color:#7a6648}
+.akten[data-theme="k"] .f-stamp{color:var(--akte)}
+.lichtbild img{object-position:50% 20%}
+.lichtbild.sm{width:96px; height:88px}
+.lichtbild.lg{width:180px; height:166px}
+.lichtbild.xs{width:46px; height:42px; border-radius:6px; border:1px solid var(--line)}
+.lichtbild.xs .ini{font-size:.8rem}
+.ak-pers .lichtbild{background:#fff}
+
+/* Ausklappkarten: Wortliste, Musterlösung, Lückentexte – einheitlich */
+.ak-label-sub{margin:-6px 0 10px; font-size:.92rem; color:#6e5a3e}
+.cl-card>summary{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px}
+.cl-card .cl-l{font:700 .8rem/1.2 var(--type); letter-spacing:.14em; text-transform:uppercase}
+.cl-card .cl-q{font:400 .92rem/1.3 -apple-system,system-ui,sans-serif; letter-spacing:0; text-transform:none; color:#6e5a3e}
+.cl-ok{margin-left:auto; color:#1f8a3b; font-weight:700}
+.cl-text{font-size:1.08rem; line-height:2.2; margin:14px 0 10px}
+.gap{display:inline-block; min-width:92px; min-height:1.6em; line-height:1.4; vertical-align:baseline; border:0; border-bottom:2px solid #2a241c; background:rgba(255,204,0,.12); border-radius:4px 4px 0 0; padding:0 8px; font:inherit; color:#2a241c; cursor:pointer; transition:background .15s ease-out}
+.gap.filled{background:#fff; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.gap.right{background:rgba(52,199,89,.22); border-bottom-color:#1f8a3b}
+.gap.wrong{background:rgba(255,59,48,.16); border-bottom-color:#c0392b}
+.chip-s.used{opacity:.3; cursor:default}
+.cl-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px}
+.ak-btn{border:0; background:#2a241c; color:#fbf7ee; border-radius:980px; padding:9px 16px; font:600 .85rem/1 -apple-system,system-ui,sans-serif; cursor:pointer; transition:transform .1s ease-out}
+.ak-btn.ghost2{background:rgba(60,50,35,.1); color:#2a241c}
+.ak-btn:active{transform:scale(.95)}
+.cl-res{font-size:.9rem; color:#6e5a3e}
+.ak-wort dt{font-weight:650}
+
+/* Quiz mit Personenauswahl */
+.akq-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0 14px}
+.akq-sel{flex:1; min-width:240px; appearance:none; -webkit-appearance:none; font:500 1rem/1.2 -apple-system,system-ui,sans-serif; color:var(--ink);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236e6e73' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border:1px solid var(--line); border-radius:12px; padding:12px 38px 12px 14px; box-shadow:var(--sh); cursor:pointer}
+@media(max-width:640px){ .lichtbild.lg{width:110px; height:102px} .lichtbild.sm{width:80px; height:74px} .gap{min-width:70px} }
+.akten[data-theme="k"] .drawer{align-items:stretch}
+.akten[data-theme="k"] .folder{display:flex; flex-direction:column}
+.akten[data-theme="k"] .folder-body{flex:1; align-items:start; padding-top:42px}
+.akten[data-theme="k"] .folder-body .f-az{position:absolute; top:11px; left:18px}
+
+/* Lesestrategie prüfen */
+.pen.ck{background:#2a241c; color:#fbf7ee; font-weight:600}
+.mk-res{display:none; margin-top:12px; padding-top:12px; border-top:1px solid rgba(60,50,35,.15); font-size:.92rem}
+.mk-res.show{display:block; animation:fade .25s ease}
+.mk-res p{margin:8px 0}
+.mk-sum{display:flex; flex-wrap:wrap; gap:8px}
+.mk-st{border-radius:980px; padding:6px 12px; font-size:.84rem}
+.mk-st.g{background:rgba(52,199,89,.16)} .mk-st.b{background:rgba(10,132,255,.13)} .mk-st.y{background:rgba(255,204,0,.25)}
+.mk-st.full::after{content:" ✓"; color:#1f8a3b; font-weight:700}
+.mk-btns{display:flex; gap:8px; flex-wrap:wrap}
+.lg{font-weight:700} .lg.w{color:#c0392b} .lg.mi{color:#6e5a3e} .lg.ex{color:#8e8e93}
+.sent.ck-right{box-shadow:inset 0 -2px 0 #1f8a3b}
+.sent.ck-right::after{content:" ✓"; color:#1f8a3b; font-weight:700; font-size:.85em}
+.sent.ck-wrong{box-shadow:inset 0 -2px 0 #c0392b}
+.sent.ck-wrong::after{content:" ✗"; color:#c0392b; font-weight:700; font-size:.85em}
+.sent.ck-miss{outline:2px dashed; outline-offset:1px}
+.sent.ck-miss.ck-g{outline-color:#34c759} .sent.ck-miss.ck-b{outline-color:#0a84ff} .sent.ck-miss.ck-y{outline-color:#e0a800}
+.sent.ck-extra{background:rgba(142,142,147,.22)!important; color:#6e6e73}
+
+/* =====================================================================
+   VERSION 2.3 · Station 6 „Verfolgung und Holocaust“ – Stacheldraht
+   ===================================================================== */
+:root{
+  --wire:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'%3E%3Cg fill='none' stroke='%233d4146' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 12C13 6.5 27 6.5 40 12S67 17.5 80 12'/%3E%3Cpath d='M0 12C13 17.5 27 17.5 40 12S67 6.5 80 12'/%3E%3Cpath d='M34.5 5.5 45.5 18.5M45.5 5.5 34.5 18.5'/%3E%3Ccircle cx='40' cy='12' r='2.6'/%3E%3C/g%3E%3C/svg%3E");
+  --wire-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'%3E%3Cg fill='none' stroke='%23d8d6d0' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 12C13 6.5 27 6.5 40 12S67 17.5 80 12'/%3E%3Cpath d='M0 12C13 17.5 27 17.5 40 12S67 6.5 80 12'/%3E%3Cpath d='M34.5 5.5 45.5 18.5M45.5 5.5 34.5 18.5'/%3E%3Ccircle cx='40' cy='12' r='2.6'/%3E%3C/g%3E%3C/svg%3E");
+  --beton:#dcdad5;
+}
+.wire{height:24px; background:var(--wire) repeat-x center/80px 24px; opacity:.9}
+.wire.thin{height:18px; background-size:60px 18px; margin:2px 0 0; opacity:.75}
+
+/* Kachel und Stationskopf */
+.tile[style*="#55585c"]{background:linear-gradient(180deg,#eceae6,#e2e0db); box-shadow:var(--sh), inset 0 0 0 1px rgba(60,64,70,.18)}
+.tile[style*="#55585c"]::after{content:""; position:absolute; left:0; right:0; top:0; height:18px; background:var(--wire) repeat-x center/60px 18px; opacity:.55; border-radius:var(--r) var(--r) 0 0}
+.tile[style*="#55585c"] .neu-b{color:#7d1f1a; border-color:#7d1f1a}
+#stationView[data-st="holocaust"] .st-head{background:linear-gradient(180deg,#efeeea,#e6e4df); position:relative; overflow:hidden; padding-top:40px}
+#stationView[data-st="holocaust"] .st-head .bar{display:none}
+#stationView[data-st="holocaust"] .st-head::before{content:""; position:absolute; left:0; right:0; top:8px; height:24px; background:var(--wire) repeat-x center/80px 24px; opacity:.8}
+#stationView[data-st="holocaust"] .st-head h2{font-family:var(--type); text-transform:uppercase; letter-spacing:.03em}
+#stationView[data-st="holocaust"] .leit{border-left:3px solid #7d1f1a; padding-left:12px}
+
+/* Karteikasten Opferakten */
+.akten[data-theme="h"]{background:
+    radial-gradient(140% 90% at 10% 0%,rgba(255,255,255,.55),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 2px,transparent 2px 5px),
+    linear-gradient(180deg,#d7d5cf,#c9c6bf);
+  color:#2b2d30; box-shadow:inset 0 0 0 1px rgba(40,44,50,.18); padding-top:14px; padding-bottom:14px}
+.akten[data-theme="h"] .wire{margin:0 -26px 14px}
+.akten[data-theme="h"] .wire.bottom{margin:22px -26px 0}
+.akten[data-theme="h"] .akten-intro{display:block; margin-bottom:24px}
+.akten[data-theme="h"] .akten-intro h3{font-family:var(--type); text-transform:uppercase; letter-spacing:.04em}
+.akten[data-theme="h"] .ak-kicker{color:#7d1f1a}
+.akten[data-theme="h"] .drawer{align-items:stretch; grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){ .akten[data-theme="h"] .drawer{grid-template-columns:1fr} }
+.ak-sheet[data-theme="h"] .ak-hl{padding-left:22px}
+.akten[data-theme="h"] .folder{display:flex; flex-direction:column}
+.akten[data-theme="h"] .folder .reiter{background:var(--kc); color:#2b2d30; box-shadow:inset 0 1px 0 rgba(255,255,255,.5); font-weight:700}
+.akten[data-theme="h"] .folder-body{flex:1; align-items:start; padding-top:44px; color:#24262a; border-radius:3px 10px 10px 10px;
+  background:linear-gradient(180deg,var(--kc) 0 26px,transparent 26px),
+    repeating-linear-gradient(180deg,transparent 0 21px,rgba(40,44,50,.10) 21px 22px) 0 27px/100% calc(100% - 27px) no-repeat,#f6f4ee;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(30,30,30,.25),0 14px 28px -12px rgba(30,30,30,.45)}
+.akten[data-theme="h"] .folder-body::before{content:""; position:absolute; top:7px; right:16px; width:12px; height:12px; border-radius:50%; background:#c9c6bf; box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.akten[data-theme="h"] .folder-body .f-az{position:absolute; top:6px; left:16px; color:#2b2d30; font-weight:700}
+.akten[data-theme="h"] .folder:hover{transform:translateY(-8px)}
+.akten[data-theme="h"] .lichtbild{background:#ebe8e0; border:1px solid rgba(40,44,50,.35); box-shadow:2px 2px 0 rgba(40,44,50,.12); color:#5d6066; filter:grayscale(.15)}
+.akten[data-theme="h"] .f-stamp{color:#7d1f1a}
+.akten[data-theme="h"] .f-name{font-family:var(--type)}
+
+/* Dossier Opferakte */
+.ak-sheet[data-theme="h"] .ak-sheet-inner{background:
+    linear-gradient(180deg,var(--kc) 0 12px,transparent 12px),
+    linear-gradient(90deg,transparent 50px,rgba(125,31,26,.16) 50px 51.5px,transparent 51.5px),#f6f4ee; color:#24262a}
+.ak-sheet[data-theme="h"] .ak-head{border-bottom:0; padding-bottom:6px}
+.ak-sheet[data-theme="h"] .ak-head .ak-kicker{color:#5d6066}
+.ak-sheet[data-theme="h"] .ak-stamp{color:#7d1f1a; border-color:#7d1f1a}
+.ak-sheet[data-theme="h"] .ak-clip{border-color:#8a8e94}
+.ak-sheet[data-theme="h"] .ak-zw{color:#4b4f55}
+.ak-sheet[data-theme="h"] .ak-pn{color:#7d1f1a}
+.ak-sheet[data-theme="h"] .ak-label{border-bottom-color:#24262a}
+.ak-sheet[data-theme="h"] .ak-pers .lichtbild{filter:grayscale(.1)}
+.ak-fig{margin:0; display:flex; flex-direction:column; gap:6px; align-items:flex-start}
+.ak-bild{display:none} .has-img .ak-bild{display:block}
+.ak-bild{font-size:.72rem; line-height:1.3; color:#6e6e73; max-width:180px}
+.kfarbe{display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:6px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.ak-auftrag{background:#fff; border:1.5px solid #24262a; border-radius:10px; padding:4px 18px 14px; margin:18px 0 8px}
+.ak-auftrag .ak-label{margin-top:12px}
+.ha-list{margin:0; padding-left:20px; line-height:1.55}
+.ha-list li{margin:8px 0}
+.ha-list .afb{margin-right:6px}
+.ha-karten{list-style:none; margin-left:-20px!important}
+.ha-hilfe-box .ak-steps{margin-top:10px}
+.ha-karte{margin:12px 0 0; font-size:.95rem}
+.ha-hilfe{margin-top:10px; padding:10px 14px; border-radius:10px; background:rgba(60,64,70,.06); font-size:.95rem}
+.ha-hilfe b:first-child{display:block; font:700 .78rem/1.2 var(--type); letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px}
+.ha-gruppe{margin-top:18px}
+.ha-gruppe .ha-these{font-size:1.05rem; line-height:1.5; padding:12px 14px; border-left:3px solid #7d1f1a; background:rgba(125,31,26,.05); border-radius:0 10px 10px 0}
+.ha-hinweis{color:var(--muted); font-size:.92rem}
+
+/* Vierte Markerfarbe: Rot = Feindbild */
+.sent.mk-r{background:rgba(255,99,71,.30)}
+.pen.r{background:rgba(255,99,71,.22)}
+.mk-st.r{background:rgba(255,99,71,.16)}
+.sent.ck-miss.ck-r{outline-color:#e5533d}
+
+/* Sicherung: Statistiken und Wannsee-Protokoll */
+.hs-chart{display:grid; gap:10px; margin:14px 0}
+.hs-row{display:grid; grid-template-columns:minmax(150px,30%) 1fr; gap:12px; align-items:center}
+.hs-lab{font-weight:600; font-size:.95rem; line-height:1.25}
+.hs-lab small{display:block; font-weight:400; color:var(--muted)}
+.hs-track{position:relative; height:30px; background:rgba(60,64,70,.07); border-radius:6px; overflow:visible}
+.hs-bar{height:100%; border-radius:6px; background:#55585c; min-width:3px}
+.hs-bar.range{background:repeating-linear-gradient(135deg,#55585c 0 6px,#8a8e94 6px 12px)}
+.hs-val{position:absolute; top:50%; transform:translateY(-50%); font:700 .9rem/1 -apple-system,system-ui,sans-serif; white-space:nowrap}
+.hs-note{font-size:.85rem; color:var(--muted); margin:6px 0 0}
+.hs-quelle{font-family:var(--type); background:#f3f1ea; border:1px solid rgba(40,44,50,.25); border-radius:8px; padding:16px 18px; line-height:1.55; font-size:.95rem}
+.hs-quelle table{border-collapse:collapse; margin:10px 0; font-size:.88rem}
+.hs-quelle td{padding:2px 14px 2px 0}
+.hs-quelle td.n{text-align:right; font-variant-numeric:tabular-nums}
+.hs-quelle .sum td{border-top:1.5px solid #24262a; font-weight:700}
+.hs-ws{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media(max-width:700px){ .hs-ws{grid-template-columns:1fr} .hs-row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -471,6 +972,7 @@ function updateProgress(){
    HOME / LERNLANDKARTE
    ===================================================================== */
 function goHome(){
+  document.body.classList.add('home');
   document.getElementById('stationView').classList.remove('active');
   document.getElementById('home').style.display='block';
   window.scrollTo({top:0});
@@ -479,7 +981,7 @@ function renderHome(){
   const h=document.getElementById('home');
   const tiles=STATIONS.map(s=>{
     const done=state.done[s.id]?'done':'';
-    return `<button class="tile ${done}" style="--c:${s.color}" onclick="openStation('${s.id}')">
+    return `<button class="tile ${done} ${s.neu?'neu':''}" style="--c:${s.color}" onclick="openStation('${s.id}')">${s.neu?'<span class="neu-b">Neu</span>':''}
       <div class="accent" style="background:${s.color}"></div>
       <div class="doneflag">✅</div>
       <div class="ic">${s.ic}</div>
@@ -487,25 +989,14 @@ function renderHome(){
       <h3>${esc(s.title)}</h3>
       <div class="meta">
         <span class="chip ${s.status}">${s.status==='pflicht'?'Pflicht':s.status==='wahl'?'Wahl':'Arbeit'}</span>
-        <span style="font-size:.75rem;color:var(--muted)">${esc(s.buch)}</span>
       </div>
     </button>`;
   }).join('');
   const nSt=STATIONS.filter(s=>s.id!=='glossar').length;
+  document.body.classList.add('home');
   h.innerHTML=`
-    <div class="hero">
-      <div class="kicker">Geschichte · Klasse 10 · Realschule</div>
-      <h1>Nationalsozialismus</h1>
-      <p class="lead">Eine Lernreise in ${nSt} Stationen und einem Glossar. Leitfrage: <b>Wie wurde aus einer Demokratie eine Diktatur – und wie erinnern wir uns heute daran?</b></p>
-      <div class="legend">
-        <span class="tag"><b>🟢 Stufe 1</b> leicht</span>
-        <span class="tag"><b>🟡 Stufe 2</b> mittel</span>
-        <span class="tag"><b>🔵 Stufe 3</b> anspruchsvoll (AFB I→II→III)</span>
-      </div>
-    </div>
-    ${einstufungButton()}
-    <h2 class="section-title">Lernlandkarte</h2>
-    <p class="section-sub">Wähle eine Station. Bei jeder Station kannst du deine Stufe selbst einstellen. Dein Fortschritt wird automatisch gespeichert.</p>
+    <div class="hero"><h1>Nationalsozialismus und Zweiter Weltkrieg</h1></div>
+    <h2 class="section-title">Lernlandkarte <button class="lauf-link" onclick="openLauf()">📋 Laufzettel</button></h2>
     <div class="grid">${tiles}</div>`;
   updateProgress();
 }
@@ -518,11 +1009,13 @@ function openStation(id){
   cur=STATIONS.find(s=>s.id===id); if(!cur) return;
   if(!state.level[id]) state.level[id]=state.recommendedLevel||'mittel';
   document.getElementById('home').style.display='none';
-  const v=document.getElementById('stationView'); v.classList.add('active');
-  const tabs=[['text','📖 Text & Auftrag']];
+  const v=document.getElementById('stationView'); v.classList.add('active'); v.dataset.st=id;
+  document.body.classList.remove('home');
+  const tabs=cur.akten?[['akten',cur.id==='holocaust'?'🗃️ Opferakten':'🗂️ Personenakten']]:[['text','📖 Text & Auftrag']];
   if(cur.quelle) tabs.push(['quelle','🔎 Quellenanalyse']);
   if(cur.sim) tabs.push(['sim','🧩 '+(cur.simTitle||'Übung')]);
   if(cur.quiz) tabs.push(['quiz','❓ Quiz']);
+  if(cur.id==='holocaust') tabs.push(['sicherung','📊 Sicherung']);
   tabs.push(['glossar','📚 Glossar']);
   if(cur.medien&&cur.medien.length) tabs.push(['zusatz','🎬 Zusatz']);
   v.innerHTML=`
@@ -530,7 +1023,7 @@ function openStation(id){
       <div class="row1"><div class="ic">${cur.ic}</div>
         <div><div class="nr">STATION ${cur.nr} · ${esc(cur.buch)}</div><h2>${esc(cur.title)}</h2></div></div>
       <p class="leit">🧭 <b>Leitfrage:</b> ${esc(cur.leit)}</p>
-      <div class="kann"><b>Das kann ich am Ende:</b><ul>${cur.kann.map(k=>'<li>'+esc(k)+'</li>').join('')}</ul></div>
+      ${cur.kann&&cur.kann.length?`<div class="kann"><b>Das kann ich am Ende:</b><ul>${cur.kann.map(k=>'<li>'+esc(k)+'</li>').join('')}</ul></div>`:''}
       <div class="komp">${(cur.komp||[]).map(k=>'<span class="k" title="'+KOMP_LABEL[k]+'">'+k+'</span>').join('')}</div>
     </div>
     <div class="tabs">${tabs.map((t,i)=>`<button class="tab ${i===0?'active':''}" data-tab="${t[0]}" onclick="switchTab('${t[0]}')">${t[1]}</button>`).join('')}</div>
@@ -566,6 +1059,8 @@ function toggleDone(){
 /* ---------- Panels ---------- */
 function renderPanel(id){
   if(id==='text') return renderText();
+  if(id==='akten') return renderAkten();
+  if(id==='sicherung') return holoSicherung();
   if(id==='quelle') return renderQuelle();
   if(id==='sim') return `<div class="card"><h3>🧩 ${esc(cur.simTitle||'Übung')}</h3><div id="simHost"></div></div>`;
   if(id==='quiz') return `<div class="card" id="quizHost"></div>`;
@@ -574,6 +1069,7 @@ function renderPanel(id){
   return '';
 }
 function afterPanelRender(){
+  if(cur.akten) return;
   setLevel(state.level[cur.id]||'mittel', true);
   if(cur.sim) renderSim();
 }
@@ -662,7 +1158,7 @@ function renderGlossar(){
     const def=TERM_DEFS[b]||cur.begriffeDefs&&cur.begriffeDefs[b]||'';
     const gid=cur.id+'::'+b; const ck=state.gloss[gid]?'checked':'';
     return `<div class="gloss-item"><input type="checkbox" ${ck} onchange="state.gloss['${escAttr(gid)}']=this.checked;save()">
-      <div><span class="term fach" tabindex="0" data-def="${escAttr(def)}">${esc(b)}</span> – ${esc(def)}<div class="src">Fundstelle: Station ${cur.nr} · ${esc(cur.buch)}</div></div></div>`;
+      <div><span class="term fach" tabindex="0" data-def="${escAttr(def)}">${esc(b)}</span> – ${esc(def)}<div class="src">Fundstelle: Station ${cur.nr} · ${cur.begriffeSrc&&cur.begriffeSrc[b]?esc(cur.begriffeSrc[b].join(', ')):esc(cur.buch)}</div></div></div>`;
   }).join('');
   return `<div class="instruction">📚 Hake ab, welche Begriffe du in dein Heft übertragen hast.</div>
     <div class="card"><h3>Fachbegriffe dieser Station</h3>${items||'<p>Keine Begriffe.</p>'}
@@ -683,6 +1179,7 @@ function renderZusatz(){
    ===================================================================== */
 let quizState={};
 function renderQuiz(){
+  if(cur.akten) return renderAkQuiz();
   const host=document.getElementById('quizHost'); if(!host||!cur.quiz) return;
   quizState={answered:{},correct:{}};
   const fragen=cur.quiz.fragen;
@@ -788,7 +1285,7 @@ function checkSim(){
 /* ---------- Gesamt-Glossar ---------- */
 function glossarAlleHTML(){
   const map={};
-  STATIONS.forEach(s=>(s.begriffe||[]).forEach(b=>{ if(!map[b]) map[b]={def:TERM_DEFS[b]||'',src:[]}; map[b].src.push('Station '+s.nr); }));
+  STATIONS.forEach(s=>(s.begriffe||[]).forEach(b=>{ if(!map[b]) map[b]={def:TERM_DEFS[b]||(s.begriffeDefs&&s.begriffeDefs[b])||'',src:[]}; map[b].src.push('Station '+s.nr); }));
   const keys=Object.keys(map).sort((a,b)=>a.localeCompare(b,'de'));
   return `<div class="instruction">📚 Alle Fachbegriffe der Lernreise mit Fundstelle. Hover/Tap zeigt die Erklärung.</div>`+
     keys.map(k=>`<div class="gloss-item"><input type="checkbox" onchange="state.gloss['ALL::${escAttr(k)}']=this.checked;save()" ${state.gloss['ALL::'+k]?'checked':''}>
@@ -802,7 +1299,7 @@ function openLauf(){
   const rows=STATIONS.map(s=>`<tr><td>${s.nr}</td><td>${s.ic} ${esc(s.title)}</td>
     <td>${s.status==='pflicht'?'Pflicht':s.status==='wahl'?'Wahl':'Arbeit'}</td>
     <td>${state.done[s.id]?'✅':'—'}</td>
-    <td>${s.quiz?(state.solved[s.id]?'<b>'+esc(s.quiz.lw)+'</b>':'🔒'):'–'}</td>
+    <td>${s.akten?(()=>{const S=AKSETS[s.id]; return S.list.filter(a=>state.akQuiz&&state.akQuiz[S.qp+a.nr]).map(a=>a.nr+': <b>'+esc(S.quiz[a.nr].lw)+'</b>').join('<br>')||'🔒';})():s.quiz?(state.solved[s.id]?'<b>'+esc(s.quiz.lw)+'</b>':'🔒'):'–'}</td>
     <td>${(s.medien||[]).map(m=>esc(m[0])).join('<br>')||'–'}</td></tr>`).join('');
   document.getElementById('laufSheet').innerHTML=`<button class="x" onclick="document.getElementById('laufModal').classList.remove('show')">Schließen ✕</button>
     <h2>📋 Laufzettel / Stationenpass</h2>
@@ -1182,68 +1679,174 @@ addStation({
  lauf:"Ausgrenzung ordnen, Nürnberger Gesetze analysieren."
 });
 
-/* ===================== STATION 6 – Anschluss Österreichs ===================== */
-addStation({
- id:"anschluss", nr:"6", ic:"🇦🇹", color:"#556270", status:"pflicht",
- title:"Anschluss Österreichs 1938",
- buch:"neu recherchiert · Anschluss-Gesetz",
- komp:["SK","MK","UK"],
- leit:"Wie kam Österreich 1938 zum Deutschen Reich – freiwillig oder erzwungen?",
- kann:["Ich kann den Anschluss 1938 beschreiben.","Ich kann erklären, warum die „Volksabstimmung\" unfrei war.","Ich kann ein Gesetz als Quelle beurteilen."],
- begriffe:["Anschluss","Volksabstimmung","Großdeutschland","Appeasement","Gleichschaltung"],
- texte:{
-  n1:["1938 **wollte** **Hitler** **Österreich** zu **Deutschland** **holen**. Viele **Österreicher** **sprachen** **Deutsch** und **fühlten** sich als **Deutsche**.",
-      "Im **März 1938** **marschierten** deutsche **Soldaten** in **Österreich** ein. Es gab **keinen** militärischen **Widerstand**. Man **nennt** das den „**Anschluss**\".",
-      "Danach **gab** es eine **Abstimmung**. Fast alle **stimmten** mit **Ja** – aber die **Abstimmung** war **unfrei** (**Druck**, **Propaganda**, **Verfolgung** der **Gegner**). **Österreich** war nun **Teil** des **Reiches**."],
-  n2:["Schon lange wollte Hitler Österreich an das Deutsche Reich „anschließen\" (Großdeutschland). Viele – aber nicht alle – Österreicher unterstützten das.",
-      "Im März 1938 setzte Hitler die österreichische Regierung unter Druck; deutsche Truppen marschierten ein, ohne auf militärischen Widerstand zu stoßen. Der „Anschluss\" wurde vollzogen und begeistert inszeniert (Hitlers Rede am Wiener Heldenplatz).",
-      "Eine nachträgliche „Volksabstimmung\" ergab über 99 % Zustimmung – doch sie war unfrei: Gegner, Juden und viele andere waren ausgeschlossen oder wurden bereits verfolgt, dazu kam massive Propaganda. Das Ausland griff nicht ein (Appeasement). Österreich verschwand als eigener Staat."],
-  n3:["Der „Anschluss\" Österreichs im März 1938 war der erste offene Gebietszuwachs des NS-Staates. Nach massivem Druck auf die Regierung Schuschnigg marschierte die Wehrmacht ohne Gegenwehr ein; Hitler verkündete am Heldenplatz den „Eintritt\" Österreichs ins Reich.",
-      "Die inszenierte „Volksabstimmung\" (April 1938) mit über 99 % Zustimmung war propagandistisch überhöht und unfrei: Verfolgte, Juden und Regimegegner waren ausgeschlossen, Einschüchterung und Gleichschaltung prägten das Bild.",
-      "Die Westmächte reagierten nicht (Appeasement) – ein Signal, das Hitlers weitere Expansion (Sudetenland, Böhmen/Mähren) ermutigte. Der „Anschluss\" zeigt das Zusammenspiel von echter Zustimmung, Zwang und außenpolitischer Nachgiebigkeit."]},
- wortspeicher:["Anschluss","Österreich","Abstimmung","Propaganda","Reich"],
- levels:{
-  basis:[
-   {afb:1,txt:"**Nenne**, wann und wie Österreich zum Deutschen Reich kam.",muster:"Im März 1938 marschierten deutsche Soldaten in Österreich ein („Anschluss“)."},
-   {afb:1,txt:"**Beschreibe**, wie der Einmarsch ablief und wie viele Österreicher dazu standen. Nutze den Wortspeicher.",muster:"Es gab keinen militärischen Widerstand. Viele Österreicher sprachen Deutsch und fühlten sich als Deutsche."},
-   {afb:1,txt:"**Beschreibe**, warum die Abstimmung nach dem Anschluss unfrei war.",muster:"Fast alle stimmten mit Ja. Aber es gab Druck und Propaganda, und Gegner wurden verfolgt."}],
-  mittel:[
-   {afb:1,txt:"**Nenne**, wann und wie Österreich zum Deutschen Reich kam.",muster:"Im März 1938 durch Druck auf die Regierung und den Einmarsch deutscher Truppen („Anschluss“)."},
-   {afb:2,txt:"**Erkläre**, warum der Einmarsch ohne militärischen Widerstand gelang.",muster:"Hitler hatte die österreichische Regierung unter Druck gesetzt. Außerdem unterstützten viele – aber nicht alle – Österreicher den Anschluss. Deshalb gab es keine Gegenwehr."},
-   {afb:2,txt:"**Erkläre**, warum die 99-%-Zustimmung kein echtes Ergebnis war.",muster:"Die Abstimmung war unfrei: Gegner und Juden waren ausgeschlossen oder wurden schon verfolgt, dazu kam massive Propaganda. Das Ergebnis war inszeniert."}],
-  erweitert:[
-   {afb:1,txt:"**Nenne**, wann und wie Österreich zum Deutschen Reich kam.",muster:"Im März 1938: Nach Druck auf die Regierung Schuschnigg marschierte die Wehrmacht ohne Gegenwehr ein („Anschluss“)."},
-   {afb:2,txt:"**Erkläre**, warum der Einmarsch ohne militärischen Widerstand gelang.",muster:"Die Regierung Schuschnigg war massiv unter Druck gesetzt worden; viele Österreicher begrüßten den Anschluss. Zudem griffen die Westmächte nicht ein (Appeasement)."},
-   {afb:3,txt:"**Beurteile**, ob der Anschluss Österreichs freiwillig oder erzwungen war.",muster:"Ein begründetes Urteil wägt ab: Es gab echte Zustimmung bei vielen Österreichern. Gleichzeitig wurde der Anschluss durch Druck und Einmarsch erzwungen, und die „Volksabstimmung“ war unfrei (Ausschluss von Gegnern und Juden, Einschüchterung). Der Anschluss war daher kein freier Entschluss, sondern ein Zusammenspiel von Zustimmung, Zwang und außenpolitischer Nachgiebigkeit."}]},
- sim:{type:"wahrfalsch",hint:"Wahr oder falsch? Beurteile die Aussagen zum Anschluss 1938.",items:[
-  {t:"Beim „Anschluss\" 1938 gab es heftigen militärischen Widerstand.",w:false},
-  {t:"Die „Volksabstimmung\" war frei und geheim.",w:false},
-  {t:"Viele Österreicher begrüßten den Anschluss.",w:true},
-  {t:"Das Ausland griff nicht ein (Appeasement).",w:true},
-  {t:"Österreich blieb ein eigener Staat.",w:false}]},
- simTitle:"Anschluss – wahr oder falsch?",
- quiz:{lw:"ANSCHLUSS",fragen:[
-  {frage:"Wann marschierten deutsche Truppen in Österreich ein?",opt:[{t:"im März 1938",c:true,fb:"Richtig."},{t:"1933",c:false,fb:"Nein."},{t:"1945",c:false,fb:"Nein."}]},
-  {frage:"Wie verlief der Einmarsch?",opt:[{t:"ohne militärischen Widerstand",c:true,fb:"Richtig."},{t:"nach langem Krieg",c:false,fb:"Nein."},{t:"gegen die Rote Armee",c:false,fb:"Nein."}]},
-  {frage:"Wie ist die „Volksabstimmung\" zu bewerten?",opt:[{t:"unfrei und propagandistisch inszeniert",c:true,fb:"Richtig."},{t:"völlig frei und fair",c:false,fb:"Nein."},{t:"vom Ausland überwacht",c:false,fb:"Nein."}]},
-  {frage:"Wie reagierten die Westmächte?",opt:[{t:"sie griffen nicht ein (Appeasement)",c:true,fb:"Richtig."},{t:"sie erklärten den Krieg",c:false,fb:"Nein."},{t:"sie besetzten Österreich",c:false,fb:"Nein."}]},
-  {frage:"Was geschah mit Österreich als Staat?",opt:[{t:"es wurde Teil des Deutschen Reiches",c:true,fb:"Richtig."},{t:"es blieb unabhängig",c:false,fb:"Nein."},{t:"es wurde eine Republik",c:false,fb:"Nein."}]}]},
- quelle:{
-  titel:"Gesetz über die Wiedervereinigung Österreichs mit dem Deutschen Reich, 13. März 1938",
-  einleitung:"Das Gesetz macht den „Anschluss\" rechtlich – und kündigt eine „Volksabstimmung\" an.",
-  text:["Artikel I. Österreich ist ein Land des Deutschen Reiches.",
-   "Artikel II. […] Es wird [am 10. April 1938] eine freie und geheime Volksabstimmung […] durchgeführt.",
-   "(Tatsächlich war die Abstimmung nicht frei: Gegner und Juden waren ausgeschlossen, es herrschten Druck und Propaganda.)"],
-  angabe:"Gesetz über die Wiedervereinigung Österreichs mit dem Deutschen Reich, 13.3.1938 (Auszug). RGBl. 1938 I, S. 237.",
-  art:"Textquelle (Gesetz) · Primärquelle (aus der Zeit selbst).",
-  felder:{wer:"Die NS-Reichsregierung (Gesetz).",wann:"13. März 1938.",wo:"Österreich / Deutsches Reich.",fuerwen:"Amtlich für Behörden und Bevölkerung.",warum:"Um den Anschluss rechtlich festzuschreiben und mit einer „Abstimmung\" scheinbar zu legitimieren."},
-  auftraege:[
-   {afb:1,q:"**Fasse** zusammen, was das Gesetz bestimmt.",muster:"Österreich wird ein Land des Deutschen Reiches. Am 10. April 1938 soll eine „freie und geheime“ Volksabstimmung stattfinden."},
-   {afb:2,q:"**Erläutere** den Widerspruch zwischen der angekündigten „freien und geheimen Volksabstimmung“ und der Wirklichkeit.",muster:"Das Gesetz verspricht eine freie Abstimmung, doch der Anschluss war schon vollzogen. Gegner und Juden waren ausgeschlossen, es herrschten Druck, Einschüchterung und Propaganda. Die 99 % Zustimmung waren daher inszeniert."},
-   {afb:3,q:"**Beurteile**, warum das Regime überhaupt eine Abstimmung durchführte, obwohl der Anschluss schon vollzogen war.",muster:"Die Abstimmung sollte den Anschluss nachträglich als „Wunsch des Volkes“ erscheinen lassen – nach innen und gegenüber dem Ausland. Sie diente der Legitimation durch Propaganda. Dass das Ergebnis vorher feststand, zeigt: Es ging nicht um eine echte Entscheidung."}]},
- bild:{ platzhalter:"Jubelnde Menge / Einmarsch 1938; Hitler am Wiener Heldenplatz.", quelle:"LeMO (dhm.de/lemo) / Österreichische Mediathek", auftrag:"Beschreibe ein Bild vom März 1938 und überlege, welche Wirkung die Inszenierung haben sollte." },
- lauf:"Anschluss beurteilen, Anschluss-Gesetz auswerten."
+/* ===================== STATION 6 – VERFOLGUNG UND HOLOCAUST (Opferakten) ===================== */
+Object.assign(TERM_DEFS,{
+  "Vernichtungslager":"Lager, das die SS baute, um Menschen massenhaft zu ermorden, vor allem mit Giftgas.",
+  "Selektion":"Die SS teilte Ankommende ein: Zwangsarbeit oder sofortiger Tod in der Gaskammer.",
+  "Gaskammern":"Räume, in denen die SS Menschen mit Giftgas ermordete.",
+  "Todesmarsch":"Erzwungener Fußmarsch von Häftlingen bei Kriegsende; viele starben unterwegs.",
+  "Rassenlehre":"Falsche NS-Lehre, die Menschen in höher- und minderwertige „Rassen“ einteilte.",
+  "Zwangssterilisation":"Operation gegen den Willen eines Menschen, damit er keine Kinder bekommen kann.",
+  "zwangssterilisiert":"gegen den eigenen Willen unfruchtbar gemacht (keine Kinder mehr möglich).",
+  "Arbeitshaus":"Anstalt, in die Menschen zur Zwangsarbeit eingewiesen wurden.",
+  "Paragraf 175":"Strafgesetz gegen sexuelle Beziehungen zwischen Männern; 1935 von den Nationalsozialisten verschärft.",
+  "rosa Winkel":"Stoffdreieck, mit dem die SS homosexuelle Häftlinge im KZ kennzeichnete.",
+  "Ostarbeiter-Erlasse":"Sondergesetze von 1942 für Zwangsarbeiter aus der Sowjetunion.",
+  "Ausbeutung":"Menschen so ausnutzen, dass andere davon profitieren und sie selbst fast nichts bekommen.",
+  "Wehrmacht":"Die Armee des NS-Staates.",
+  "Volksgemeinschaft":"NS-Idee einer Gemeinschaft aller „rassisch“ passenden Deutschen – alle anderen wurden ausgeschlossen."
 });
+
+const H_FARBEN={"01":{n:"Mint",c:"#a8dcc4"},"02":{n:"Blau",c:"#9fc4e8"},"03":{n:"Beige",c:"#e4d4b2"},"04":{n:"Lachs",c:"#f3b39e"}};
+
+const H_AKTEN=[
+ {nr:"01", name:"Hans Frankenthal", zusatz:"Jude aus dem Sauerland", gruppe:"Juden", leben:"1926 – 1999", ort:"Schmallenberg · Dortmund · Auschwitz", zeit:"1933 – 1945", img:"h1-hans-frankenthal", bild:"Symbolische KI-Illustration; kein historisches Porträt.", ini:"HF", sie:false,
+  text:["Hans Frankenthal wurde 1926 in Schmallenberg im Sauerland geboren. Seine Eltern Adele und Max Frankenthal waren Juden und betrieben eine Metzgerei und einen Viehhandel. Der Vater hatte im Ersten Weltkrieg als deutscher Soldat gekämpft. Bis 1933 gehörte die Familie selbstverständlich zur Dorfgemeinschaft.",
+   "Im Zentrum des nationalsozialistischen Weltbildes stand der Antisemitismus. Die Nationalsozialisten behaupteten, die Juden seien eine minderwertige und gefährliche „Rasse“ und schuld an allen Problemen Deutschlands. Deshalb sollten Juden nicht zur „Volksgemeinschaft“ gehören. Zuerst wollte der NS-Staat sie entrechten, berauben und aus Deutschland vertreiben. Ab 1941 verfolgte er ein neues Ziel: Alle Juden in Europa sollten ermordet werden. Die Nationalsozialisten tarnten diesen Plan mit dem Wort „Endlösung der Judenfrage“.",
+   "Ab 1935 durften jüdische Kinder in Schmallenberg nicht mehr auf den Sportplatz und ins Schwimmbad. Beim Novemberpogrom 1938 wurde der Vater verhaftet und für Wochen in das KZ Sachsenhausen gebracht. Die jüdischen Familien mussten ihren Besitz verkaufen und wurden in drei Häusern zusammengedrängt. Ein Versuch auszuwandern scheiterte 1939 am Beginn des Krieges. Hans musste im Sauerland Zwangsarbeit leisten. Am 1. März 1943 wurde die Familie von Dortmund aus in das Vernichtungslager Auschwitz deportiert.",
+   "Bei der Ankunft in Auschwitz trennte die SS die Familie bei der Selektion. Die Eltern wurden sofort in den Gaskammern ermordet. Hans und sein Bruder Ernst mussten im Lager Monowitz Zwangsarbeit für den Chemiekonzern I.G. Farben leisten. Von den 500 Männern ihres Transports waren nach sechs Wochen nur noch etwa 70 am Leben. Im Januar 1945 musste Hans auf einen Todesmarsch, danach Raketen im KZ Mittelbau-Dora bauen. Im Mai 1945 wurden die Brüder in Theresienstadt befreit. Sie kehrten nach Schmallenberg zurück, doch kaum jemand wollte hören, was ihnen geschehen war."],
+  A:[["Wer war Hans Frankenthal?","Hans Frankenthal wurde 1926 in Schmallenberg im Sauerland geboren. Seine Familie war jüdisch. Die Eltern hatten eine Metzgerei und einen Viehhandel. Der Vater war im Ersten Weltkrieg deutscher Soldat. Bis 1933 gehörte die Familie ganz normal zum Dorf."],
+   ["Wie sahen die Nationalsozialisten die Juden?","Die Nationalsozialisten hassten die Juden. Diesen Hass nennt man **Antisemitismus**. Die Nationalsozialisten behaupteten: Juden sind eine schlechte und gefährliche „**Rasse**“. Sie sind an allen Problemen schuld. Das stimmte nicht. Aber deshalb sollten Juden nicht zur „**Volksgemeinschaft**“ gehören."],
+   ["Was wollten die Nationalsozialisten erreichen?","Zuerst wollte der NS-Staat den Juden alle Rechte nehmen. Er wollte ihnen ihren Besitz wegnehmen. Und er wollte sie aus Deutschland vertreiben. Ab 1941 hatte er ein neues Ziel: Alle Juden in Europa sollten ermordet werden. Die Nationalsozialisten nannten das „**Endlösung**“."],
+   ["Was taten die Nationalsozialisten?","Ab 1935 durften jüdische Kinder nicht mehr auf den Sportplatz und ins Schwimmbad. 1938 kam der **Novemberpogrom**. Der Vater wurde verhaftet. Er kam für Wochen in das **KZ** Sachsenhausen. Die jüdischen Familien mussten ihren Besitz verkaufen. Sie mussten zusammen in drei Häusern wohnen. Hans musste Zwangsarbeit leisten. Am 1. März 1943 wurde die Familie von Dortmund aus nach Auschwitz **deportiert**."],
+   ["Was geschah in Auschwitz?","Auschwitz war ein **Vernichtungslager**. Bei der Ankunft trennte die SS die Familie. Das nennt man **Selektion**. Die Eltern wurden sofort in den **Gaskammern** ermordet. Hans und sein Bruder Ernst mussten für die Firma I.G. Farben arbeiten. Sie kamen in das Lager Monowitz. Von 500 Männern ihres Transports lebten nach sechs Wochen nur noch etwa 70."],
+   ["Wie überlebte er?","Im Januar 1945 musste Hans auf einen **Todesmarsch**. Danach musste er im KZ Mittelbau-Dora Raketen bauen. Im Mai 1945 wurden die Brüder in Theresienstadt befreit. Sie kehrten nach Schmallenberg zurück. Aber kaum jemand wollte hören, was ihnen passiert war."]],
+  wort:[["der Antisemitismus","Hass auf Juden"],["die „Rasse“, die „Rassen“","NS-Wort: Menschen werden nach angeblichen Erbanlagen eingeteilt – wissenschaftlich falsch"],["die „Volksgemeinschaft“","NS-Idee: Gemeinschaft nur der „passenden“ Deutschen"],["die „Endlösung“","NS-Tarnwort für die Ermordung aller Juden Europas"],["der Novemberpogrom","Gewalt gegen Juden am 9./10. November 1938"],["deportieren – deportierte – hat deportiert","Menschen mit Gewalt wegbringen, hier: in Lager"],["das Vernichtungslager, die -lager","Lager, in dem die SS Menschen massenhaft ermordete"],["die Selektion, die Selektionen","Die SS teilte ein: Zwangsarbeit oder sofortiger Tod"],["die Gaskammer, die Gaskammern","Raum, in dem die SS Menschen mit Giftgas ermordete"],["der Todesmarsch, die Todesmärsche","erzwungener Fußmarsch von Häftlingen bei Kriegsende"]],
+  muster:{feind:"Antisemitismus: Die Nationalsozialisten behaupteten, Juden seien eine minderwertige, gefährliche „Rasse“ und an allen Problemen schuld. Sie gehörten nicht zur „Volksgemeinschaft“.",
+   mass:"Ausschluss aus Sportplatz und Schwimmbad (1935), Verhaftung des Vaters und KZ Sachsenhausen beim Novemberpogrom (1938), Zwangsverkauf des Besitzes, Zusammendrängen in drei Häusern, Zwangsarbeit, Deportation nach Auschwitz (1. März 1943).",
+   ziel:"Zuerst: entrechten, berauben, vertreiben. Ab 1941: Ermordung aller Juden Europas („Endlösung“) – vollständige Vernichtung.",
+   folge:"Selektion in Auschwitz; die Eltern werden sofort in den Gaskammern ermordet. Hans und Ernst leisten Zwangsarbeit in Monowitz (von 500 Männern leben nach sechs Wochen noch etwa 70), Todesmarsch, Mittelbau-Dora, Befreiung im Mai 1945 in Theresienstadt."}},
+
+ {nr:"02", name:"Johann „Rukeli“ Trollmann", zusatz:"Sinto und Boxer", gruppe:"Sinti und Roma", leben:"1907 – 1943 oder 1944", ort:"Hannover · Berlin · KZ Neuengamme", zeit:"1933 – 1944", img:"h2-johann-trollmann", bild:"Symbolische KI-Illustration; kein historisches Porträt.", ini:"JT", sie:false,
+  text:["Johann Trollmann wurde 1907 bei Hannover geboren. Er stammte aus einer großen Sinti-Familie, in der man ihn „Rukeli“ nannte. Schon mit acht Jahren begann er zu boxen. Mit seinem schnellen, tänzelnden Stil wurde er einer der beliebtesten Boxer Deutschlands.",
+   "Die Nationalsozialisten verfolgten Sinti und Roma als angeblich „fremde Rasse“. Sie behaupteten, Sinti und Roma seien von Natur aus kriminell und „arbeitsscheu“ und gefährdeten die „Volksgemeinschaft“. Diese Vorurteile gab es schon lange, doch die Nationalsozialisten machten daraus eine Rassenlehre. Zuerst wollten sie alle Sinti und Roma erfassen, ausgrenzen und daran hindern, Kinder zu bekommen. Später sollten sie wie die Juden vollständig ermordet werden. Diesen Völkermord nennen Sinti und Roma heute „Porajmos“.",
+   "Im Juni 1933 gewann Trollmann die deutsche Meisterschaft im Halbschwergewicht. Acht Tage später nahm ihm der Boxverband den Titel wieder ab. Im nächsten Kampf wurde ihm verboten, in seinem Stil zu boxen. Aus Protest trat er mit blond gefärbten Haaren und weiß gepudertem Körper an und verlor. Bald darauf verlor er seine Boxlizenz. 1935 wurde er in ein Arbeitshaus eingewiesen und zwangssterilisiert. Ab 1939 musste er als Soldat in der Wehrmacht kämpfen, 1942 wurde er aus „rassischen Gründen“ entlassen. Im Juni 1942 verhaftete ihn die Polizei in Hannover.",
+   "Trollmann kam in das KZ Neuengamme. Dort zwangen ihn SS-Männer zu Boxkämpfen und schlugen ihn immer wieder. Er wurde 1943 oder 1944 ermordet, die Angaben dazu sind unterschiedlich. Ende 1942 befahl Heinrich Himmler, die Sinti und Roma aus dem Deutschen Reich nach Auschwitz zu deportieren. Auch Trollmanns Bruder Heinrich wurde 1944 in Auschwitz ermordet. In der Nacht vom 2. auf den 3. August 1944 ermordete die SS die letzten etwa 4.300 Sinti und Roma des Lagers in den Gaskammern. Erst 2003 erkannte der Boxverband Trollmann den Meistertitel wieder zu."],
+  A:[["Wer war Johann Trollmann?","Johann Trollmann wurde 1907 bei Hannover geboren. Seine Familie waren Sinti. Die Familie nannte ihn „Rukeli“. Schon mit acht Jahren begann er zu boxen. Er boxte schnell und tänzelnd. Viele Menschen in Deutschland liebten seinen Stil."],
+   ["Wie sahen die Nationalsozialisten die Sinti und Roma?","Die Nationalsozialisten sagten: Sinti und Roma sind eine „fremde **Rasse**“. Sie behaupteten: Sinti und Roma sind von Natur aus kriminell. Sie wollen nicht arbeiten. Das stimmte nicht. Diese Vorurteile gab es schon lange. Die Nationalsozialisten machten daraus eine **Rassenlehre**."],
+   ["Was wollten die Nationalsozialisten erreichen?","Zuerst wollten sie alle Sinti und Roma erfassen und ausgrenzen. Sinti und Roma sollten keine Kinder mehr bekommen. Später sollten sie wie die Juden alle ermordet werden. Diesen Völkermord nennen Sinti und Roma heute „**Porajmos**“."],
+   ["Was taten die Nationalsozialisten?","Im Juni 1933 wurde Trollmann deutscher Meister. Acht Tage später nahm ihm der Boxverband den Titel weg. Im nächsten Kampf durfte er nicht in seinem Stil boxen. Aus Protest färbte er seine Haare blond. Er puderte seinen Körper weiß. Er verlor den Kampf. Bald darauf verlor er seine Boxlizenz. 1935 kam er in ein **Arbeitshaus**. Dort wurde er **zwangssterilisiert**. Ab 1939 musste er Soldat in der **Wehrmacht** sein. 1942 wurde er entlassen, weil er Sinto war. Im Juni 1942 verhaftete ihn die Polizei."],
+   ["Was geschah mit Johann Trollmann?","Trollmann kam in das **KZ** Neuengamme. Dort zwangen ihn SS-Männer zu Boxkämpfen. Sie schlugen ihn immer wieder. Er wurde 1943 oder 1944 ermordet. Die Angaben dazu sind unterschiedlich."],
+   ["Was geschah mit den anderen Sinti und Roma?","Ende 1942 befahl Heinrich Himmler: Alle Sinti und Roma im Deutschen Reich sollen nach Auschwitz **deportiert** werden. Auch Trollmanns Bruder Heinrich wurde 1944 in Auschwitz ermordet. In einer Nacht im August 1944 ermordete die SS die letzten etwa 4.300 Sinti und Roma des Lagers in den **Gaskammern**. Erst 2003 bekam Trollmann seinen Meistertitel zurück."]],
+  wort:[["der Sinto, die Sinti","Angehörige einer Minderheit, die seit Jahrhunderten in Deutschland lebt"],["die „Rasse“, die „Rassen“","NS-Wort: Menschen werden nach angeblichen Erbanlagen eingeteilt – wissenschaftlich falsch"],["die Rassenlehre","falsche NS-Lehre von höher- und minderwertigen „Rassen“"],["der Porajmos","Völkermord an den Sinti und Roma"],["das Arbeitshaus, die Arbeitshäuser","Anstalt, in die Menschen zur Zwangsarbeit eingewiesen wurden"],["zwangssterilisieren – zwangssterilisierte – hat zwangssterilisiert","gegen den Willen unfruchtbar machen"],["die Wehrmacht","Armee des NS-Staates"],["deportieren – deportierte – hat deportiert","Menschen mit Gewalt wegbringen, hier: in Lager"],["die Gaskammer, die Gaskammern","Raum, in dem die SS Menschen mit Giftgas ermordete"]],
+  muster:{feind:"Rassismus gegen Sinti und Roma: Die Nationalsozialisten erklärten sie zur „fremden Rasse“ und behaupteten, sie seien von Natur aus kriminell und „arbeitsscheu“ – alte Vorurteile, zur Rassenlehre gemacht.",
+   mass:"Aberkennung des Meistertitels (1933), Verbot seines Boxstils, Entzug der Boxlizenz, Arbeitshaus und Zwangssterilisation (1935), Entlassung aus der Wehrmacht aus „rassischen Gründen“ (1942), Verhaftung, KZ Neuengamme; Deportation der Sinti und Roma nach Auschwitz (Befehl Ende 1942).",
+   ziel:"Zuerst: erfassen, ausgrenzen, an Kindern hindern. Später: vollständige Ermordung wie bei den Juden (Porajmos).",
+   folge:"Trollmann wird im KZ Neuengamme gequält und 1943 oder 1944 ermordet; sein Bruder Heinrich wird 1944 in Auschwitz ermordet. Am 2./3. August 1944 ermordet die SS die letzten etwa 4.300 Sinti und Roma des Lagers in Auschwitz in den Gaskammern."}},
+
+ {nr:"03", name:"Rudolf Brazda", zusatz:"homosexueller Dachdecker", gruppe:"Homosexuelle", leben:"1913 – 2011", ort:"Meuselwitz · Karlsbad · KZ Buchenwald", zeit:"1933 – 1945", img:"h3-rudolf-brazda", bild:"Symbolische KI-Illustration; kein historisches Porträt.", ini:"RB", sie:false,
+  text:["Rudolf Brazda wurde 1913 in Brossen bei Meuselwitz in Thüringen geboren. Seine Eltern waren aus Böhmen eingewandert, deshalb besaß er keinen deutschen Pass. Er machte eine Lehre als Dachdecker. Als junger Mann merkte er, dass er Männer liebte, und zeigte sich 1933 offen mit seinem Freund Werner.",
+   "Sexuelle Beziehungen zwischen Männern waren nach Paragraf 175 schon vor 1933 verboten. Die Nationalsozialisten verschärften das Gesetz 1935 stark. Sie beschimpften homosexuelle Männer als „entartet“ und als „Volksschädlinge“. Sie behaupteten, homosexuelle Männer schwächten das Volk, weil sie keine Kinder zeugten. Ihr Ziel war, Homosexualität in Deutschland zu unterdrücken: Homosexuelle Männer sollten abgeschreckt, „umerzogen“ oder dauerhaft weggesperrt werden. Eine Ermordung aller Homosexuellen plante der NS-Staat nicht.",
+   "Schon 1933 schloss die Polizei die Treffpunkte homosexueller Männer. 1936 richtete der NS-Staat eine „Reichszentrale zur Bekämpfung der Homosexualität und Abtreibung“ ein. 1937 wurde Brazda verhaftet, als Beweis dienten Liebesbriefe zwischen ihm und Werner. Er wurde zu sechs Monaten Gefängnis verurteilt und danach in die Tschechoslowakei abgeschoben. Dieses Land kannte er nicht, und er sprach seine Sprachen nicht. Nach dem Einmarsch der Deutschen holte ihn die Verfolgung auch dort ein. 1941 wurde er erneut verhaftet und verurteilt. Nach der Haft kam er am 8. August 1942 in das KZ Buchenwald.",
+   "In Buchenwald bekam Brazda die Häftlingsnummer 7952 und musste einen rosa Winkel auf der Kleidung tragen. So markierte die SS homosexuelle Häftlinge. Zuerst musste er im Steinbruch schuften, wo besonders viele Häftlinge starben. Mithäftlinge verschafften ihm später leichtere Arbeit als Dachdecker. Kurz vor Kriegsende versteckte ihn ein Mithäftling, so entging er den Todesmärschen. Am 11. April 1945 wurde Buchenwald befreit. Von den homosexuellen KZ-Häftlingen starben nach Schätzungen rund 60 Prozent. Paragraf 175 galt in der Bundesrepublik noch bis 1969 in der Fassung der Nationalsozialisten."],
+  A:[["Wer war Rudolf Brazda?","Rudolf Brazda wurde 1913 in Thüringen geboren. Seine Eltern kamen aus Böhmen. Deshalb hatte er keinen deutschen Pass. Er lernte den Beruf Dachdecker. Als junger Mann merkte er: Er liebt Männer. 1933 zeigte er sich offen mit seinem Freund Werner."],
+   ["Wie sahen die Nationalsozialisten homosexuelle Männer?","Liebe zwischen Männern war schon vor 1933 verboten. Das stand im **Paragrafen 175**. Die Nationalsozialisten machten das Gesetz 1935 viel härter. Sie beschimpften homosexuelle Männer als „entartet“ und „Volksschädlinge“. Sie behaupteten: Homosexuelle Männer bekommen keine Kinder. Deshalb machen sie das Volk schwach. Das stimmte nicht."],
+   ["Was wollten die Nationalsozialisten erreichen?","Die Nationalsozialisten wollten Homosexualität in Deutschland unterdrücken. Homosexuelle Männer sollten Angst bekommen. Sie sollten „umerzogen“ oder für immer eingesperrt werden. Alle Homosexuellen zu ermorden, plante der NS-Staat nicht."],
+   ["Was taten die Nationalsozialisten?","Schon 1933 schloss die Polizei die Treffpunkte homosexueller Männer. 1936 gründete der NS-Staat ein eigenes Amt gegen Homosexualität. 1937 wurde Brazda verhaftet. Die Polizei fand Liebesbriefe von ihm und Werner. Er musste sechs Monate ins Gefängnis. Danach wurde er in die Tschechoslowakei **abgeschoben**. Dort kannte er niemanden. Er sprach die Sprache nicht. Aber die Deutschen marschierten auch dort ein. 1941 wurde er wieder verhaftet. Am 8. August 1942 kam er in das **KZ** Buchenwald."],
+   ["Was geschah mit Rudolf Brazda?","Im KZ bekam Brazda die Nummer 7952. Er musste einen **rosa Winkel** auf der Kleidung tragen. Daran erkannte die SS homosexuelle Häftlinge. Zuerst musste er im Steinbruch arbeiten. Dort starben besonders viele Häftlinge. Später bekam er leichtere Arbeit als Dachdecker. Kurz vor Kriegsende versteckte ihn ein Mithäftling. So musste er nicht auf einen **Todesmarsch**. Am 11. April 1945 wurde Buchenwald befreit."],
+   ["Und danach?","Viele homosexuelle Häftlinge überlebten das KZ nicht. Fachleute schätzen: Etwa 60 von 100 starben. Der Paragraf 175 galt nach 1945 weiter. Bis 1969 galt er in der Fassung der Nationalsozialisten."]],
+  wort:[["homosexuell","Menschen lieben Menschen des gleichen Geschlechts"],["der Paragraf 175","Strafgesetz gegen Liebe zwischen Männern; 1935 verschärft"],["„entartet“","NS-Schimpfwort für Menschen, die angeblich nicht „normal“ waren"],["„umerziehen“","NS-Wort: Menschen mit Zwang ändern wollen"],["abschieben – schob ab – hat abgeschoben","jemanden mit Zwang aus dem Land bringen"],["das KZ (Konzentrationslager), die KZs","Lager, in dem die Nationalsozialisten Menschen gefangen hielten, quälten und ermordeten"],["der rosa Winkel","Stoffdreieck, mit dem die SS homosexuelle Häftlinge kennzeichnete"],["der Häftling, die Häftlinge","Gefangener in einem Gefängnis oder Lager"],["der Todesmarsch, die Todesmärsche","erzwungener Fußmarsch von Häftlingen bei Kriegsende"]],
+  muster:{feind:"Homosexuelle Männer galten als „entartet“ und „Volksschädlinge“: Weil sie keine Kinder zeugten, schwächten sie angeblich das Volk.",
+   mass:"Schließung der Treffpunkte (1933), Verschärfung von Paragraf 175 (1935), „Reichszentrale“ gegen Homosexualität (1936), Verhaftung mit Liebesbriefen als Beweis und sechs Monate Gefängnis (1937), Abschiebung, erneute Verhaftung (1941), KZ Buchenwald mit rosa Winkel (1942).",
+   ziel:"Homosexualität unterdrücken: abschrecken, „umerziehen“, dauerhaft wegsperren. Eine Ermordung aller Homosexuellen war nicht geplant – trotzdem starben viele im KZ.",
+   folge:"Häftlingsnummer 7952, rosa Winkel, Schwerstarbeit im Steinbruch; Mithäftlinge retten ihn; er entgeht den Todesmärschen und wird am 11. April 1945 befreit. Rund 60 Prozent der homosexuellen KZ-Häftlinge starben; Paragraf 175 galt bis 1969 in der NS-Fassung weiter."}},
+
+ {nr:"04", name:"Sinaida Baschlai", zusatz:"Ingenieurin, „Ostarbeiterin“", gruppe:"Zwangsarbeiter", leben:"geb. 1914", ort:"Charkow · Berlin · Allendorf (Hessen)", zeit:"1942 – 1945", img:"h4-sinaida-baschlai", bild:"Symbolische KI-Illustration; kein historisches Porträt.", ini:"SB", sie:true,
+  text:["Sinaida Baschlai wurde 1914 in Belgorod geboren und wuchs in Charkow in der heutigen Ukraine auf. Sie studierte technisches Zeichnen und Konstruktion. Danach arbeitete sie als Ingenieurin bei der Planungsfirma „Giprokoks“. Ab 1941 besetzte die deutsche Wehrmacht große Teile der Sowjetunion, auch Charkow.",
+   "Nach der NS-Rassenlehre galten Menschen aus Polen und der Sowjetunion als „slawische Untermenschen“. Der NS-Staat wollte die besetzten Gebiete im Osten ausplündern und ihre Bewohner als billige Arbeitskräfte benutzen. Weil viele deutsche Männer Soldaten waren, brauchte die Kriegswirtschaft Millionen Arbeitskräfte. Das Ziel war die Ausbeutung: Die Zwangsarbeiter sollten möglichst viel arbeiten und möglichst wenig kosten. Zugleich sollten sie streng von den Deutschen getrennt bleiben. Insgesamt mussten im Deutschen Reich über 13 Millionen Menschen Zwangsarbeit leisten.",
+   "Ab 1942 verschleppten die deutschen Besatzer immer mehr Menschen aus der Sowjetunion ins Deutsche Reich. Für sie galten ab dem 20. Februar 1942 die „Ostarbeiter-Erlasse“. Sie mussten das Abzeichen „OST“ auf der Kleidung tragen und lebten in bewachten Lagern, die sie oft nur zur Arbeit verlassen durften. Sie bekamen weniger Lohn und weniger Essen als andere Arbeiter. Kontakte zu Deutschen waren verboten und wurden hart bestraft. Viele starben an Hunger, Krankheiten, schwerer Arbeit oder bei Luftangriffen, weil sie oft nicht in die Bunker durften. Auch Sinaida Baschlai wurde 1942 nach Berlin verschleppt.",
+   "In Berlin musste sie zuerst in der Fabrik der Firma Schwarzkopf arbeiten, danach als Dienstmädchen bei einer Familie. 1943 nahm die Hausherrin sie mit nach Hessen, dort musste sie in einer Bäckerei arbeiten. Ab Sommer 1944 musste sie in einer Munitionsfabrik in Allendorf bei Marburg arbeiten und im „Russenlager“ wohnen. Im April 1945 befreiten amerikanische Soldaten sie. Danach überprüfte die Sowjetunion sie in einem Lager, weil der Staat ehemalige Zwangsarbeiter verdächtigte, mit den Deutschen zusammengearbeitet zu haben. Im Oktober 1945 kehrte sie nach Charkow zurück und arbeitete wieder als Ingenieurin. Erst 2005 erzählte sie ihre Geschichte in einem Interview."],
+  A:[["Wer war Sinaida Baschlai?","Sinaida Baschlai wurde 1914 in Belgorod geboren. Sie wuchs in Charkow auf. Charkow liegt heute in der Ukraine. Sie studierte technisches Zeichnen. Danach arbeitete sie als Ingenieurin. Ab 1941 besetzte die deutsche **Wehrmacht** große Teile der Sowjetunion. Auch Charkow wurde besetzt."],
+   ["Wie sahen die Nationalsozialisten Menschen aus dem Osten?","Die Nationalsozialisten hatten eine **Rassenlehre**. Danach waren Menschen aus Polen und der Sowjetunion „Untermenschen“. Das stimmte nicht. Aber deshalb sollten diese Menschen für die Deutschen arbeiten."],
+   ["Was wollten die Nationalsozialisten erreichen?","Der NS-Staat wollte die besetzten Gebiete ausplündern. Die Menschen dort sollten billig für Deutschland arbeiten. Viele deutsche Männer waren Soldaten. Deshalb fehlten in Deutschland Millionen Arbeitskräfte. Das Ziel war **Ausbeutung**: viel Arbeit, wenig Kosten. Die Zwangsarbeiter sollten von den Deutschen getrennt bleiben. Insgesamt mussten im Deutschen Reich über 13 Millionen Menschen **Zwangsarbeit** leisten."],
+   ["Was taten die Nationalsozialisten?","Ab 1942 brachten die Deutschen immer mehr Menschen aus der Sowjetunion mit Gewalt nach Deutschland. Für sie galten die „**Ostarbeiter-Erlasse**“. Sie mussten das Abzeichen „OST“ tragen. Sie wohnten in bewachten **Lagern**. Sie durften das Lager oft nur zur Arbeit verlassen. Sie bekamen weniger Lohn und weniger Essen. Kontakte zu Deutschen waren verboten. Viele starben an Hunger, Krankheiten oder schwerer Arbeit. Bei Luftangriffen durften sie oft nicht in die Bunker. Auch Sinaida Baschlai wurde 1942 nach Berlin **verschleppt**."],
+   ["Was geschah mit Sinaida Baschlai?","In Berlin musste sie zuerst in einer Fabrik arbeiten. Danach musste sie Dienstmädchen bei einer Familie sein. 1943 kam sie mit der Familie nach Hessen. Dort musste sie in einer Bäckerei arbeiten. Ab Sommer 1944 arbeitete sie in einer **Munitionsfabrik**. Sie wohnte im „Russenlager“."],
+   ["Und danach?","Im April 1945 befreiten amerikanische Soldaten sie. Danach überprüfte die Sowjetunion sie in einem Lager. Der Staat dachte: Ehemalige Zwangsarbeiter haben vielleicht mit den Deutschen zusammengearbeitet. Im Oktober 1945 kehrte sie nach Charkow zurück. Sie arbeitete wieder als Ingenieurin. Erst 2005 erzählte sie ihre Geschichte in einem Interview."]],
+  wort:[["die Wehrmacht","Armee des NS-Staates"],["die Rassenlehre","falsche NS-Lehre von höher- und minderwertigen „Rassen“"],["„Untermenschen“","NS-Schimpfwort für Menschen, die angeblich weniger wert waren"],["die Ausbeutung","Menschen ausnutzen: Sie arbeiten viel und bekommen fast nichts"],["die Zwangsarbeit","Arbeit, zu der Menschen gezwungen werden"],["die „Ostarbeiter-Erlasse“","Sondergesetze von 1942 für Zwangsarbeiter aus der Sowjetunion"],["das Lager, die Lager","bewachte Unterkunft, die man nicht frei verlassen darf"],["verschleppen – verschleppte – hat verschleppt","Menschen mit Gewalt an einen anderen Ort bringen"],["die Munitionsfabrik, die -fabriken","Fabrik, in der Patronen, Granaten oder Bomben hergestellt werden"]],
+  muster:{feind:"Nach der NS-Rassenlehre galten Menschen aus Polen und der Sowjetunion als „slawische Untermenschen“ – also als Menschen, die für die Deutschen arbeiten sollten.",
+   mass:"Verschleppung ins Deutsche Reich (ab 1942), „Ostarbeiter-Erlasse“ (20. Februar 1942): Abzeichen „OST“, bewachte Lager, weniger Lohn und Essen, Kontaktverbot mit harten Strafen, oft kein Schutz im Bunker.",
+   ziel:"Ausbeutung für die Kriegswirtschaft: möglichst viel Arbeit für möglichst wenig Kosten; strenge Trennung von den Deutschen. Ihr Tod wurde in Kauf genommen, war aber nicht das Hauptziel.",
+   folge:"Zwangsarbeit in einer Berliner Fabrik, als Dienstmädchen, in einer Bäckerei und in einer Munitionsfabrik, Unterbringung im „Russenlager“; Befreiung im April 1945, danach Überprüfung im sowjetischen Lager, Rückkehr nach Charkow im Oktober 1945."}}
+];
+
+/* Lückentexte (Fassung A) – vier Karten: Feindbild · Maßnahmen · Ziel · Auswirkungen */
+const H_LUECKEN={
+ "01":{feind:"Die Nationalsozialisten hassten die Juden. Das nennt man [Antisemitismus]. Sie behaupteten, Juden seien eine gefährliche „[Rasse]“. Juden sollten nicht zur „[Volksgemeinschaft]“ gehören.",
+       mass:"Jüdische Kinder durften nicht mehr ins [Schwimmbad]. Beim Novemberpogrom wurde der [Vater] verhaftet. Die Familie musste ihren [Besitz] verkaufen. 1943 wurde sie nach Auschwitz [deportiert].",
+       ziel:"Zuerst wollte der NS-Staat die Juden aus Deutschland [vertreiben]. Ab 1941 sollten alle Juden in Europa [ermordet] werden. Die Nationalsozialisten nannten das „[Endlösung]“.",
+       folge:"In Auschwitz trennte die SS die Familie bei der [Selektion]. Die Eltern wurden in den [Gaskammern] ermordet. Hans musste [Zwangsarbeit] für die I.G. Farben leisten. Im Mai 1945 wurde er [befreit]."},
+ "02":{feind:"Die Nationalsozialisten sagten, Sinti und Roma seien eine „fremde [Rasse]“. Sie behaupteten, Sinti und Roma seien von Natur aus [kriminell]. Aus alten [Vorurteilen] machten sie eine Rassenlehre.",
+       mass:"Der Boxverband nahm Trollmann den [Meistertitel] weg. 1935 kam er in ein [Arbeitshaus] und wurde zwangssterilisiert. 1942 wurde er aus der [Wehrmacht] entlassen und von der [Polizei] verhaftet.",
+       ziel:"Zuerst sollten Sinti und Roma erfasst und [ausgegrenzt] werden. Sie sollten keine [Kinder] mehr bekommen. Später sollten sie alle [ermordet] werden.",
+       folge:"Im KZ [Neuengamme] wurde Trollmann gequält und ermordet. Sein Bruder wurde in [Auschwitz] ermordet. Diesen Völkermord nennen Sinti und Roma „[Porajmos]“."},
+ "03":{feind:"Die Nationalsozialisten beschimpften homosexuelle Männer als „[entartet]“. Sie behaupteten, homosexuelle Männer bekämen keine [Kinder] und machten das Volk [schwach].",
+       mass:"1935 wurde der [Paragraf 175] verschärft. 1937 musste Brazda ins [Gefängnis]. Danach wurde er [abgeschoben]. 1942 kam er in das KZ [Buchenwald].",
+       ziel:"Die Nationalsozialisten wollten Homosexualität [unterdrücken]. Homosexuelle Männer sollten „[umerzogen]“ oder für immer [eingesperrt] werden.",
+       folge:"Im KZ musste Brazda einen [rosa Winkel] tragen. Zuerst arbeitete er im [Steinbruch]. Ein Mithäftling [versteckte] ihn. Im April 1945 wurde er befreit."},
+ "04":{feind:"Nach der NS-[Rassenlehre] galten Menschen aus Polen und der Sowjetunion als „[Untermenschen]“. Sie sollten für die [Deutschen] arbeiten.",
+       mass:"Sinaida Baschlai wurde nach Berlin [verschleppt]. Sie musste das Abzeichen „[OST]“ tragen. Sie wohnte in einem bewachten [Lager]. Kontakte zu Deutschen waren [verboten].",
+       ziel:"Das Ziel war [Ausbeutung]: viel Arbeit, wenig [Kosten]. Die Zwangsarbeiter sollten von den Deutschen [getrennt] bleiben.",
+       folge:"Sie musste in einer Fabrik, einer Bäckerei und einer [Munitionsfabrik] arbeiten. Im April 1945 wurde sie [befreit]. Im Oktober 1945 kehrte sie nach [Charkow] zurück."}
+};
+
+/* Leseverstehen-Quiz: je Akte drei Fragen (Feindbild · Maßnahmen · Ziel) */
+const H_QUIZ={
+ "01":{lw:"SELEKTION",f:[
+  {frage:"Feindbild: Was behaupteten die Nationalsozialisten über die Juden?",opt:[{t:"Juden seien eine gefährliche „Rasse“ und an allen Problemen schuld.",c:true,fb:"Richtig – das ist Antisemitismus. Die Behauptung war falsch."},{t:"Juden seien von Natur aus „arbeitsscheu“.",c:false,fb:"Nein, dieses Vorurteil richteten sie vor allem gegen Sinti und Roma."},{t:"Juden schwächten das Volk, weil sie keine Kinder bekämen.",c:false,fb:"Nein, das behaupteten sie über homosexuelle Männer."}]},
+  {frage:"Maßnahmen: Was geschah mit Familie Frankenthal am 1. März 1943?",opt:[{t:"Sie wurde von Dortmund aus nach Auschwitz deportiert.",c:true,fb:"Richtig."},{t:"Sie wanderte in die USA aus.",c:false,fb:"Nein, der Versuch auszuwandern scheiterte 1939."},{t:"Sie musste das Abzeichen „OST“ tragen.",c:false,fb:"Nein, das betraf Zwangsarbeiter aus der Sowjetunion."}]},
+  {frage:"Ziel: Was wollte der NS-Staat ab 1941 mit den Juden?",opt:[{t:"Alle Juden in Europa ermorden („Endlösung“).",c:true,fb:"Richtig – das Ziel war die vollständige Vernichtung."},{t:"Sie „umerziehen“.",c:false,fb:"Nein, das sagten die Nationalsozialisten über Homosexuelle."},{t:"Sie nur als billige Arbeitskräfte nutzen.",c:false,fb:"Nein. Zwangsarbeit gab es auch, aber das Ziel war Mord."}]}]},
+ "02":{lw:"PORAJMOS",f:[
+  {frage:"Feindbild: Wie sahen die Nationalsozialisten die Sinti und Roma?",opt:[{t:"als „fremde Rasse“, angeblich von Natur aus kriminell und „arbeitsscheu“",c:true,fb:"Richtig – alte Vorurteile, zur Rassenlehre gemacht."},{t:"als politische Gegner",c:false,fb:"Nein, es ging nicht um ihre Meinung."},{t:"als „slawische Untermenschen“",c:false,fb:"Nein, so nannten sie Menschen aus Polen und der Sowjetunion."}]},
+  {frage:"Maßnahmen: Was geschah mit Trollmann 1935?",opt:[{t:"Er kam in ein Arbeitshaus und wurde zwangssterilisiert.",c:true,fb:"Richtig."},{t:"Er wurde deutscher Meister.",c:false,fb:"Nein, das war 1933 – danach nahm man ihm den Titel weg."},{t:"Er wurde nach Theresienstadt gebracht.",c:false,fb:"Nein."}]},
+  {frage:"Ziel: Was wollten die Nationalsozialisten am Ende mit den Sinti und Roma?",opt:[{t:"Sie sollten wie die Juden vollständig ermordet werden.",c:true,fb:"Richtig – diesen Völkermord nennen Sinti und Roma „Porajmos“."},{t:"Sie sollten nur keine Boxkämpfe mehr gewinnen.",c:false,fb:"Nein, die Verfolgung ging viel weiter."},{t:"Sie sollten als Soldaten kämpfen.",c:false,fb:"Nein, Trollmann wurde 1942 sogar aus der Wehrmacht entlassen."}]}]},
+ "03":{lw:"UMERZIEHUNG",f:[
+  {frage:"Feindbild: Was behaupteten die Nationalsozialisten über homosexuelle Männer?",opt:[{t:"Sie schwächten das Volk, weil sie keine Kinder zeugten.",c:true,fb:"Richtig – sie nannten sie „entartet“ und „Volksschädlinge“."},{t:"Sie seien schuld am verlorenen Ersten Weltkrieg.",c:false,fb:"Nein, das war eine antisemitische Lüge über Juden."},{t:"Sie seien „slawische Untermenschen“.",c:false,fb:"Nein."}]},
+  {frage:"Maßnahmen: Welches Gesetz verschärften die Nationalsozialisten 1935?",opt:[{t:"den Paragrafen 175",c:true,fb:"Richtig – danach wurden rund 50.000 Männer verurteilt."},{t:"die Ostarbeiter-Erlasse",c:false,fb:"Nein, die gab es erst 1942 – für Zwangsarbeiter."},{t:"die Nürnberger Gesetze",c:false,fb:"Nein, die richteten sich gegen Juden."}]},
+  {frage:"Ziel: Was wollte der NS-Staat mit homosexuellen Männern erreichen?",opt:[{t:"Homosexualität unterdrücken: abschrecken, „umerziehen“, wegsperren",c:true,fb:"Richtig. Eine Ermordung aller war nicht geplant – trotzdem starben viele im KZ."},{t:"alle Homosexuellen in Europa ermorden",c:false,fb:"Nein. Das plante der NS-Staat für die Juden, nicht für Homosexuelle."},{t:"sie als Zwangsarbeiter in Fabriken schicken",c:false,fb:"Nein, das war nicht das Ziel."}]}]},
+ "04":{lw:"AUSBEUTUNG",f:[
+  {frage:"Feindbild: Wie sahen die Nationalsozialisten Menschen aus der Sowjetunion?",opt:[{t:"als „slawische Untermenschen“, die für Deutsche arbeiten sollten",c:true,fb:"Richtig – so stand es in der NS-Rassenlehre."},{t:"als „Volksschädlinge“, weil sie keine Kinder bekämen",c:false,fb:"Nein, das sagten sie über Homosexuelle."},{t:"als gleichberechtigte Arbeitskollegen",c:false,fb:"Nein, das Gegenteil war der Fall."}]},
+  {frage:"Maßnahmen: Was legten die „Ostarbeiter-Erlasse“ fest?",opt:[{t:"Abzeichen „OST“, bewachte Lager, weniger Lohn und Essen, Kontaktverbot",c:true,fb:"Richtig."},{t:"gleichen Lohn wie für deutsche Arbeiter",c:false,fb:"Nein."},{t:"die Abschiebung in die Tschechoslowakei",c:false,fb:"Nein, das passierte Rudolf Brazda."}]},
+  {frage:"Ziel: Welches Hauptziel hatte der NS-Staat bei der Zwangsarbeit?",opt:[{t:"Ausbeutung: viel Arbeit für wenig Kosten",c:true,fb:"Richtig. Dass viele starben, nahm der Staat in Kauf."},{t:"die sofortige Ermordung aller Zwangsarbeiter",c:false,fb:"Nein. Viele starben, aber Hauptziel war ihre Arbeitskraft."},{t:"die „Umerziehung“ der Zwangsarbeiter",c:false,fb:"Nein."}]}]}
+};
+
+/* Lösungsschlüssel Lesestrategie (Fassung B): Satznummern. r=Feindbild, b=Maßnahmen, y=Ziel, g=Auswirkungen */
+const H_MARK={
+ "01":{r:[5,6],b:[10,11,12,15],y:[7,8],g:[16,17,18],opt:{4:"r",9:"yr",13:"b",14:"bg",19:"g",20:"g",21:"g",22:"g"}},
+ "02":{r:[4,5],b:[11,15,16,17],y:[7,8],g:[19,20],opt:{6:"r",9:"y",12:"b",13:"b",14:"b",21:"b",18:"gb",22:"g",23:"gb",24:"g"}},
+ "03":{r:[6,7],b:[10,12,13,17],y:[8],g:[18,20],opt:{4:"rb",5:"b",9:"y",11:"b",14:"g",15:"b",16:"b",19:"gb",21:"g",22:"g",23:"g",24:"g",25:"g"}},
+ "04":{r:[4],b:[10,12,13,14],y:[5,7],g:[17,19],opt:{6:"y",8:"y",9:"yb",11:"b",15:"bg",16:"b",18:"g",20:"g",21:"g",22:"g",23:"g"}}
+};
+
+/* Glossar aus den vier Wortlisten */
+const H_BEGRIFFE={}, H_SRC={};
+H_AKTEN.forEach(a=>a.wort.forEach(([t,d])=>{
+  let k=t.includes(' – ')?t.split(' – ')[0]:t.split(',')[0];
+  k=k.replace(/^(der|die|das)\s+/,'');
+  if(!H_BEGRIFFE[k]){ H_BEGRIFFE[k]=d; H_SRC[k]=[]; }
+  if(!H_SRC[k].includes('Akte '+a.nr)) H_SRC[k].push('Akte '+a.nr);
+}));
+H_BEGRIFFE["Holocaust"]="Der Massenmord an etwa sechs Millionen europäischen Juden durch den NS-Staat."; H_SRC["Holocaust"]=["Einstieg","Sicherung"];
+H_BEGRIFFE["Porajmos"]=TERM_DEFS["Porajmos"]; if(!H_SRC["Porajmos"]) H_SRC["Porajmos"]=["Akte 02"];
+H_BEGRIFFE["Wannsee-Konferenz"]="Treffen hoher NS-Beamter am 20. Januar 1942 in Berlin, bei dem die Ermordung der europäischen Juden organisiert wurde."; H_SRC["Wannsee-Konferenz"]=["Sicherung"];
+H_BEGRIFFE["Völkermord"]="Verbrechen mit dem Ziel, eine Gruppe von Menschen ganz oder teilweise zu vernichten."; H_SRC["Völkermord"]=["alle Akten"];
+TERM_DEFS["Wannsee-Konferenz"]=H_BEGRIFFE["Wannsee-Konferenz"]; TERM_DEFS["Völkermord"]=H_BEGRIFFE["Völkermord"];
+
+addStation({
+ id:"holocaust", nr:"6", ic:"🗃️", color:"#55585c", status:"pflicht", neu:true, akten:true,
+ title:"Verfolgung und Holocaust",
+ buch:"Opferakten",
+ komp:["SK","MK","UK"],
+ leit:"Wen verfolgte der NS-Staat – mit welchen Maßnahmen und mit welchem Ziel?",
+ kann:[],
+ begriffe:Object.keys(H_BEGRIFFE).sort((a,b)=>a.replace(/[„“]/g,'').localeCompare(b.replace(/[„“]/g,''),'de')),
+ begriffeDefs:H_BEGRIFFE, begriffeSrc:H_SRC,
+ texte:{n1:[""],n2:[""],n3:[""]},
+ wortspeicher:null,
+ levels:{basis:[],mittel:[],erweitert:[]},
+ quiz:{lw:"",akten:true,fragen:[]},
+ lauf:"Opferakte lesen, Arbeitsblatt bearbeiten, Leseverstehen prüfen."
+});
+
 
 /* ===================== STATION 7 – Außenpolitik ===================== */
 addStation({
@@ -1307,6 +1910,198 @@ addStation({
  lauf:"Bündnisse zuordnen, Hitler-Stalin-Pakt auswerten."
 });
 
+/* ===================== STATION 8 – WIDERSTAND (Personenakten) ===================== */
+Object.assign(TERM_DEFS,{
+  "Flugblatt":"Blatt mit einer Botschaft, das heimlich verteilt oder verschickt wird.",
+  "Flugblätter":"Blätter mit einer Botschaft, die heimlich verteilt oder verschickt werden.",
+  "Volksgerichtshof":"NS-Sondergericht gegen politische Gegner; verhängte sehr viele Todesurteile.",
+  "Bekennende Kirche":"Evangelische Gruppe, die sich gegen den NS-Einfluss auf die Kirche wehrte.",
+  "passiven Widerstand":"Sich ohne Gewalt wehren, z. B. nicht mitmachen oder verweigern.",
+  "Umsturzversuch":"Versuch, die Regierung mit Gewalt abzusetzen.",
+  "Generalstab":"Gruppe von Offizieren, die den Krieg plant.",
+  "Abwehr":"Der militärische Geheimdienst im NS-Staat.",
+  "Fabrikaktion":"Verhaftung der letzten jüdischen Zwangsarbeiter in Berliner Fabriken im Februar 1943.",
+  "KPD":"Kommunistische Partei Deutschlands; ab 1933 verboten.",
+  "Faschismus":"Hier: Bezeichnung von Kommunisten für den Nationalsozialismus.",
+  "Machtübernahme":"Beginn der NS-Herrschaft im Januar 1933.",
+  "Predigten":"Reden des Priesters oder Pfarrers im Gottesdienst.",
+  "Stenotypistin":"Bürokraft, die in Kurzschrift und mit Schreibmaschine schreibt.",
+  "Munitionsanstalt":"Fabrik oder Lager für Munition.",
+  "Spielraum":"Die Möglichkeiten, die ein Mensch in seiner Lage hatte, um zu handeln."
+});
+
+const AKTEN=[
+ {nr:"01", name:"Sophie Scholl", zusatz:"Weiße Rose", leben:"1921 – 1943", ort:"München", zeit:"1942 – 1943", img:"01-Sophie-Scholl", ini:"SS",
+  text:["Sophie Scholl wurde 1921 in Forchtenberg geboren und wuchs in Ulm auf. Als Jugendliche war sie begeistert im Bund Deutscher Mädel, der Mädchenorganisation der Hitlerjugend. Mit der Zeit wandte sie sich jedoch vom Nationalsozialismus ab. 1942 begann sie in München ein Studium der Biologie und Philosophie. Ihr Bruder Hans hatte als Sanitäter an der Ostfront Verbrechen gesehen.",
+   "Sophie Scholl war im christlichen Glauben verwurzelt und sehnte sich nach Freiheit. Sie lehnte den Krieg, die Unterdrückung Andersdenkender und den Mord an den Juden ab. Das zweite Flugblatt der Gruppe nannte ausdrücklich den Mord an Juden in Polen. Gemeinsam mit Hans und Freunden der „Weißen Rose“ wollte sie die Bevölkerung aufrütteln, zum passiven Widerstand aufrufen und den Krieg beenden.",
+   "Die Studierenden hatten weder Waffen noch Geld oder Zugang zur Macht. Sie besaßen aber eine Schreibmaschine, einen Vervielfältigungsapparat, die Universität als Treffpunkt und Freunde in anderen Städten. Schon der Kauf großer Mengen Papier und Briefmarken war verdächtig. Die Gruppe stellte sechs Flugblätter her, verschickte sie an zufällige Adressen und brachte sie in andere Städte. Nachts malten Mitglieder Parolen an Hauswände.",
+   "Am 18. Februar 1943 verteilten Sophie und Hans Flugblätter im Lichthof der Universität. Sie wurden entdeckt und verhaftet. Am 22. Februar verurteilte der Volksgerichtshof beide zum Tod. Noch am selben Tag wurden sie hingerichtet."],
+  A:[["Wer war Sophie Scholl?","Sophie Scholl wurde 1921 in Forchtenberg geboren. Sie wuchs in Ulm auf. Als Jugendliche war sie im **Bund Deutscher Mädel** (BDM). Zuerst war sie dort begeistert. Später wandte sie sich vom Nationalsozialismus ab. 1942 begann sie in München ein Studium. Sie studierte Biologie und Philosophie. Ihr Bruder Hans war Sanitäter an der **Ostfront**. Dort sah er Verbrechen."],
+   ["Was störte sie?","Sophie Scholl glaubte an Gott. Sie wollte Freiheit. Sie war gegen den Krieg. Sie war gegen die Unterdrückung von Menschen mit anderer Meinung. Und sie war gegen den Mord an den Juden. Das zweite **Flugblatt** der Gruppe nannte den Mord an Juden in Polen."],
+   ["Was wollte sie?","Sophie, Hans und ihre Freunde waren die „**Weiße Rose**“. Sie wollten die Menschen aufrütteln. Die Menschen sollten **passiven Widerstand** leisten. So sollte der Krieg enden."],
+   ["Was konnte sie tun?","Die Studierenden hatten keine Waffen. Sie hatten kein Geld und keine Macht. Aber sie hatten eine Schreibmaschine und einen **Vervielfältigungsapparat**. Sie trafen sich an der Universität. Sie hatten Freunde in anderen Städten. Schon der Kauf von viel Papier und vielen Briefmarken war verdächtig."],
+   ["Wie wehrte sie sich?","Die Gruppe machte sechs Flugblätter. Sie schickte die Flugblätter an zufällige Adressen. Sie brachte sie in andere Städte. Nachts malten Mitglieder Parolen an Hauswände."],
+   ["Was geschah dann?","Am 18. Februar 1943 verteilten Sophie und Hans Flugblätter in der Universität. Sie wurden entdeckt und verhaftet. Am 22. Februar verurteilte der **Volksgerichtshof** beide zum Tod. Noch am selben Tag wurden sie hingerichtet."]],
+  wort:[["der Bund Deutscher Mädel (BDM)","Mädchenorganisation der Hitlerjugend"],["die Ostfront","Kampfgebiet im Osten im Zweiten Weltkrieg"],["das Flugblatt, die Flugblätter","Blatt mit einer Botschaft, das man verteilt"],["der passive Widerstand","sich ohne Gewalt wehren, z. B. nicht mitmachen"],["der Vervielfältigungsapparat, die -apparate","Gerät, mit dem man viele Kopien macht"],["der Volksgerichtshof","Gericht der Nationalsozialisten gegen politische Gegner"],["verhaften – verhaftete – hat verhaftet","jemanden festnehmen"],["hinrichten – richtete hin – hat hingerichtet","einen Menschen auf Befehl töten"]],
+  muster:{motiv:"Christlicher Glaube und Wunsch nach Freiheit; sie lehnt den Krieg, die Unterdrückung Andersdenkender und den Mord an den Juden ab.",form:"Flugblätter (sechs Stück), verschickt an zufällige Adressen und in andere Städte gebracht; nachts Parolen an Hauswänden.",moeglich:"Keine Waffen, kein Geld, kein Zugang zur Macht. Aber: Schreibmaschine, Vervielfältigungsapparat, Universität als Treffpunkt, Freunde in anderen Städten. Grenze: Schon große Mengen Papier und Briefmarken waren verdächtig."}},
+
+ {nr:"02", name:"Claus Schenk Graf von Stauffenberg", zusatz:"Offizier", leben:"1907 – 1944", ort:"Berlin / Ostpreußen", zeit:"1943 – 1944", img:"02-Claus-von-Stauffenberg", ini:"CS",
+  text:["Claus Schenk Graf von Stauffenberg wurde 1907 in Jettingen in Schwaben geboren. Er stammte aus einer katholischen Adelsfamilie und wurde Berufsoffizier. Anfangs begrüßte er Teile der nationalsozialistischen Politik, etwa die Aufrüstung der Armee.",
+   "Mit den Jahren änderte sich seine Haltung. Er erfuhr von den Verbrechen im Osten: vom Massenmord an den Juden und von der grausamen Behandlung der Gefangenen. Zugleich erkannte er, dass der Krieg nicht mehr zu gewinnen war. Sein Gewissen und sein Glaube ließen ihm keine Ruhe, und er fühlte sich für Deutschland verantwortlich. 1943 wurde er in Nordafrika schwer verwundet. Er verlor die rechte Hand, ein Auge und zwei Finger der linken Hand.",
+   "Stauffenberg schloss sich Offizieren an, die Hitler töten, die Regierung übernehmen und den Krieg beenden wollten. Der Plan dafür hieß „Walküre“. Als Offizier im Generalstab hatte Stauffenberg, was kaum ein anderer Gegner besaß: direkten Zugang zu Hitler. Er kam an Sprengstoff und hatte ein Netzwerk im Militär. Wegen seiner Verletzungen konnte er die Bombe aber nur mühsam vorbereiten, und die Zeit drängte.",
+   "Am 20. Juli 1944 stellte er eine Bombe in einer Aktentasche bei einer Lagebesprechung im Führerhauptquartier „Wolfsschanze“ ab. Gleichzeitig begann in Berlin der Umsturzversuch. Hitler überlebte. Noch in der Nacht wurde Stauffenberg im Bendlerblock in Berlin erschossen. Viele Mitverschwörer wurden verfolgt und hingerichtet."],
+  A:[["Wer war Stauffenberg?","Claus Schenk Graf von Stauffenberg wurde 1907 in Jettingen in Schwaben geboren. Seine Familie war katholisch und gehörte zum **Adel**. Er wurde **Berufsoffizier**. Am Anfang fand er Teile der NS-Politik gut. Zum Beispiel gefiel ihm die **Aufrüstung** der Armee."],
+   ["Was störte ihn?","Mit den Jahren änderte er seine Meinung. Er erfuhr von den Verbrechen im Osten. Die Deutschen ermordeten massenhaft Juden. Sie behandelten Gefangene grausam. Er erkannte auch: Deutschland kann den Krieg nicht mehr gewinnen. Sein Gewissen und sein Glaube ließen ihn nicht in Ruhe. Er fühlte sich für Deutschland verantwortlich."],
+   ["Was wollte er?","Stauffenberg schloss sich anderen Offizieren an. Sie wollten Hitler töten. Sie wollten die Regierung übernehmen und den Krieg beenden. Ihr Plan hieß „**Walküre**“."],
+   ["Was konnte er tun?","Stauffenberg war Offizier im **Generalstab**. Deshalb kam er direkt an Hitler heran. Das konnte kaum ein anderer Gegner. Er bekam Sprengstoff. Er kannte viele Leute im Militär. Aber 1943 wurde er in Nordafrika schwer **verwundet**. Er verlor die rechte Hand, ein Auge und zwei Finger der linken Hand. Deshalb konnte er die Bombe nur mühsam vorbereiten. Und die Zeit war knapp."],
+   ["Wie wehrte er sich?","Am 20. Juli 1944 gab es eine **Lagebesprechung** im **Führerhauptquartier** „Wolfsschanze“. Stauffenberg stellte dort eine Bombe in einer Aktentasche ab. Gleichzeitig begann in Berlin der **Umsturzversuch**."],
+   ["Was geschah dann?","Hitler überlebte. Noch in der Nacht wurde Stauffenberg im Bendlerblock in Berlin erschossen. Viele Mitverschwörer wurden verfolgt und hingerichtet."]],
+  wort:[["der Adel","Familien mit einem alten Titel, z. B. Graf"],["der Berufsoffizier, die Berufsoffiziere","Soldat mit Führungsaufgaben als Beruf"],["die Aufrüstung","mehr Soldaten und Waffen für die Armee"],["der Generalstab","Gruppe von Offizieren, die den Krieg plant"],["die Lagebesprechung, die -besprechungen","Treffen, bei dem über den Krieg beraten wird"],["das Führerhauptquartier","Ort, von dem aus Hitler den Krieg führte"],["der Umsturzversuch, die -versuche","Versuch, die Regierung mit Gewalt abzusetzen"],["verwunden – verwundete – hat verwundet","jemanden verletzen (im Krieg)"]],
+  muster:{motiv:"Verbrechen im Osten (Massenmord an den Juden, Behandlung der Gefangenen), die Einsicht, dass der Krieg verloren ist, Gewissen, Glaube und Verantwortungsgefühl für Deutschland. Das Motiv ist mehrdeutig.",form:"Attentat: Bombe bei der Lagebesprechung in der „Wolfsschanze“ am 20. Juli 1944, verbunden mit einem Umsturzversuch in Berlin („Walküre“).",moeglich:"Als Generalstabsoffizier direkter Zugang zu Hitler, Sprengstoff, Netzwerk im Militär. Grenzen: schwere Verwundung, knappe Zeit."}},
+
+ {nr:"03", name:"Clemens August Graf von Galen", zusatz:"Bischof von Münster", leben:"1878 – 1946", ort:"Münster", zeit:"1941", img:"03-Clemens-August-von-Galen", ini:"CG",
+  text:["Clemens August Graf von Galen wurde 1878 in Dinklage im Oldenburger Land geboren. Er stammte aus einer katholischen Adelsfamilie und wurde Priester. 1933, im Jahr der Machtübernahme, wurde er Bischof von Münster. Politisch dachte er national-konservativ und war kein Gegner des Staates an sich.",
+   "Doch die Nationalsozialisten griffen immer stärker in das Leben der Kirche ein. 1941 beschlagnahmte die Gestapo Klöster und vertrieb Ordensleute. Gleichzeitig ließen die Nationalsozialisten Zehntausende Kranke und Menschen mit Behinderung ermorden. Sie nannten das verharmlosend „Euthanasie“. Für Galen verletzte dies das göttliche Gebot „Du sollst nicht töten“. Er wollte die Rechte der Kirche verteidigen, die Krankenmorde stoppen und die Gläubigen über die Verbrechen aufklären.",
+   "Im Sommer 1941 hielt Galen drei Predigten, in denen er diese Verbrechen offen anprangerte. Außerdem erstattete er Anzeige wegen Mordes. Gewalt oder politische Macht hatte er nicht. Als Bischof besaß er aber eine Kanzel, großes Ansehen und den Rückhalt vieler katholischer Gläubiger im Münsterland. Das Regime fürchtete Unruhe in der Bevölkerung. Abschriften seiner Predigten verbreiteten sich im ganzen Reich.",
+   "Galen wurde nicht verhaftet. Die NS-Führung wollte ihn erst nach dem Krieg bestrafen. Menschen, die seine Predigten weitergaben, wurden dagegen verfolgt. Im August 1941 wurde das zentrale Mordprogramm offiziell gestoppt. Heimlich ging das Morden an anderen Orten jedoch weiter."],
+  A:[["Wer war Galen?","Clemens August Graf von Galen wurde 1878 in Dinklage im Oldenburger Land geboren. Seine Familie war katholisch und gehörte zum Adel. Er wurde Priester. 1933 wurde er **Bischof** von Münster. Im selben Jahr übernahmen die Nationalsozialisten die Macht. Galen dachte **national-konservativ**. Er war nicht grundsätzlich gegen den Staat."],
+   ["Was störte ihn?","Die Nationalsozialisten mischten sich immer mehr in die Kirche ein. 1941 nahm die **Gestapo** der Kirche Klöster weg. Sie vertrieb die Ordensleute. Gleichzeitig ließen die Nationalsozialisten Zehntausende kranke Menschen und Menschen mit Behinderung ermorden. Sie nannten das „**Euthanasie**“. Das Wort klingt harmlos. Für Galen verletzten die Morde Gottes Gebot: „Du sollst nicht töten.“"],
+   ["Was wollte er?","Galen wollte die Rechte der Kirche verteidigen. Er wollte die Morde an Kranken stoppen. Und er wollte die Gläubigen über die Verbrechen aufklären."],
+   ["Was konnte er tun?","Galen hatte keine Waffen. Er hatte keine politische Macht. Aber er war Bischof. Er konnte in der Kirche predigen. Viele Menschen achteten ihn. Viele Katholiken im Münsterland standen hinter ihm. Das **Regime** hatte Angst vor Unruhe in der Bevölkerung."],
+   ["Wie wehrte er sich?","Im Sommer 1941 hielt Galen drei **Predigten**. Darin kritisierte er die Verbrechen offen. Außerdem erstattete er **Anzeige** wegen Mordes. Menschen schrieben seine Predigten ab. Die Abschriften verbreiteten sich im ganzen Reich."],
+   ["Was geschah dann?","Galen wurde nicht verhaftet. Die NS-Führung wollte ihn erst nach dem Krieg bestrafen. Menschen, die seine Predigten weitergaben, wurden verfolgt. Im August 1941 stoppten die Nationalsozialisten offiziell das zentrale Mordprogramm. Aber heimlich ging das Morden an anderen Orten weiter."]],
+  wort:[["der Bischof, die Bischöfe","Leiter der katholischen Kirche in einem Gebiet"],["national-konservativ","politische Haltung: Nation und alte Ordnung sind wichtig"],["die Gestapo","Geheime Staatspolizei der Nationalsozialisten"],["die „Euthanasie“","NS-Wort für den Mord an Kranken und Menschen mit Behinderung"],["das Regime, die Regime","Regierung, die mit Gewalt herrscht"],["die Predigt, die Predigten","Rede des Priesters im Gottesdienst"],["die Anzeige, die Anzeigen","Meldung einer Straftat an die Behörden"],["verbreiten – verbreitete – hat verbreitet","an viele Menschen weitergeben"]],
+  muster:{motiv:"Christlicher Glaube („Du sollst nicht töten“): Er lehnt die Eingriffe in die Kirche und die Krankenmorde („Euthanasie“) ab.",form:"Drei öffentliche Predigten im Sommer 1941, Anzeige wegen Mordes; Abschriften verbreiten sich im ganzen Reich.",moeglich:"Keine Waffen, keine politische Macht. Aber: Kanzel, großes Ansehen, Rückhalt vieler Katholiken im Münsterland; das Regime fürchtete Unruhe."}},
+
+ {nr:"04", name:"Dietrich Bonhoeffer", zusatz:"Pfarrer", leben:"1906 – 1945", ort:"Berlin", zeit:"1933 – 1943", img:"04-Dietrich-Bonhoeffer", ini:"DB",
+  text:["Dietrich Bonhoeffer wurde 1906 in Breslau geboren und wuchs in einer angesehenen Berliner Familie auf. Er wurde evangelischer Theologe und Pfarrer.",
+   "Für Bonhoeffer gehörte es zum christlichen Glauben, für Verfolgte einzutreten. Deshalb kritisierte er schon 1933 öffentlich die Verfolgung der Juden. Er schloss sich der Bekennenden Kirche an, die sich gegen den Einfluss der Nationalsozialisten auf die evangelische Kirche wehrte. Er wollte die Kirche unabhängig halten, Verfolgte retten und schließlich Hitler stürzen.",
+   "Zunächst wehrte er sich mit Schriften und Predigten. In Finkenwalde bildete er heimlich junge Pfarrer aus, bis die Gestapo das Seminar 1937 schloss. Später erhielt er Rede- und Schreibverbot. Öffentlich konnte er nun nichts mehr tun. Waffen oder Zugang zu Hitler hatte er nicht. Er besaß aber internationale Kirchenkontakte und ein Netzwerk in seiner Familie. Über seinen Schwager Hans von Dohnanyi wurde er zum Schein Mitarbeiter des militärischen Geheimdienstes, der Abwehr. Diese Tarnung erlaubte ihm Reisen ins Ausland. Dort knüpfte er Kontakte für die Männer, die Hitler stürzen wollten. Außerdem half er Juden bei der Flucht in die Schweiz.",
+   "Am 5. April 1943 wurde Bonhoeffer verhaftet. Nach dem 20. Juli 1944 fand die Gestapo Akten, die ihn schwer belasteten. Am 9. April 1945, wenige Wochen vor Kriegsende, wurde er im KZ Flossenbürg hingerichtet."],
+  A:[["Wer war Bonhoeffer?","Dietrich Bonhoeffer wurde 1906 in Breslau geboren. Er wuchs in einer angesehenen Familie in Berlin auf. Er wurde evangelischer **Theologe** und Pfarrer."],
+   ["Was störte ihn?","Bonhoeffer glaubte: Christen müssen Verfolgten helfen. Deshalb kritisierte er schon 1933 öffentlich die Verfolgung der Juden."],
+   ["Was wollte er?","Er ging in die **Bekennende Kirche**. Diese Gruppe wehrte sich dagegen, dass die Nationalsozialisten über die evangelische Kirche bestimmten. Bonhoeffer wollte die Kirche unabhängig halten. Er wollte Verfolgte retten. Später wollte er Hitler stürzen."],
+   ["Wie wehrte er sich zuerst?","Zuerst schrieb er Texte und hielt Predigten. In Finkenwalde bildete er heimlich junge Pfarrer aus. 1937 schloss die Gestapo dieses **Seminar**. Später bekam er **Rede- und Schreibverbot**."],
+   ["Was konnte er tun?","Öffentlich konnte er nun nichts mehr tun. Er hatte keine Waffen. Er kam nicht an Hitler heran. Aber er kannte Kirchen in vielen Ländern. Und seine Familie half ihm."],
+   ["Wie wehrte er sich dann?","Sein Schwager hieß Hans von Dohnanyi. Durch ihn wurde Bonhoeffer zum Schein Mitarbeiter der **Abwehr**. Das war der militärische Geheimdienst. Diese **Tarnung** erlaubte ihm Reisen ins Ausland. Dort suchte er Kontakte für die Männer, die Hitler stürzen wollten. Außerdem half er Juden bei der Flucht in die Schweiz."],
+   ["Was geschah dann?","Am 5. April 1943 wurde Bonhoeffer verhaftet. Nach dem 20. Juli 1944 fand die Gestapo Akten. Die Akten belasteten ihn schwer. Am 9. April 1945 wurde er im **KZ** Flossenbürg hingerichtet. Das war wenige Wochen vor Kriegsende."]],
+  wort:[["der Theologe, die Theologen","jemand, der den christlichen Glauben wissenschaftlich studiert hat"],["die Bekennende Kirche","evangelische Gruppe gegen den NS-Einfluss auf die Kirche"],["das Seminar, die Seminare","Schule für die Ausbildung von Pfarrern"],["das Rede- und Schreibverbot","Verbot, öffentlich zu reden und Texte zu veröffentlichen"],["die Abwehr","militärischer Geheimdienst"],["die Tarnung","etwas vortäuschen, damit niemand die wahre Absicht erkennt"],["das KZ (Konzentrationslager), die KZs","Lager, in dem die Nationalsozialisten Menschen gefangen hielten und ermordeten"],["belasten – belastete – hat belastet","hier: Beweise gegen jemanden liefern"]],
+  muster:{motiv:"Christlicher Glaube: Christen müssen für Verfolgte eintreten. Er lehnt die Judenverfolgung und den NS-Einfluss auf die Kirche ab.",form:"Zuerst Schriften, Predigten und die heimliche Ausbildung von Pfarrern; nach dem Rede- und Schreibverbot Konspiration: getarnt als Mitarbeiter der Abwehr Auslandskontakte für die Verschwörer, Fluchthilfe für Juden.",moeglich:"Keine Waffen, kein Zugang zu Hitler, öffentlich zum Schweigen gebracht. Aber: internationale Kirchenkontakte, Familiennetzwerk (Schwager Dohnanyi), Tarnung in der Abwehr."}},
+
+ {nr:"05", name:"Die Frauen der Rosenstraße", zusatz:"Berlin 1943", leben:"Protest 27.2. – 6.3.1943", lebenLabel:"Ereignis", ort:"Berlin", zeit:"1943", img:"05-Frauen-der-Rosenstrasse", ini:"FR", group:true,
+  text:["Im Februar 1943 lebten in Berlin noch Tausende Juden. Viele von ihnen mussten Zwangsarbeit in Fabriken leisten. Am 27. Februar 1943 verhaftete die Gestapo sie in einer großen Aktion, die später „Fabrikaktion“ genannt wurde. Rund 2.000 der verhafteten Männer waren mit nichtjüdischen Frauen verheiratet. Sie wurden in einem Gebäude der jüdischen Gemeinde in der Rosenstraße 2–4 eingesperrt.", "Ihre Ehefrauen hatten bis dahin erlebt, dass die Ehe ihre Männer schützte. Nun fürchteten sie, dass die Männer deportiert und ermordet würden. Den Frauen ging es weniger um einen politischen Kampf gegen den Nationalsozialismus. Sie handelten aus Liebe und aus Sorge um ihre Männer und Familien. Ihr Ziel war die Freilassung der eigenen Männer.", "Die Frauen hatten keine Organisation, keine Waffen und keinen politischen Einfluss. Als sogenannte „deutschblütige“ Ehefrauen waren sie selbst aber vergleichsweise geschützt. Außerdem waren sie viele, und in der Menge war die Einzelne schwerer zu greifen. Vom 27. Februar bis zum 6. März 1943 versammelten sie sich immer wieder vor dem Gebäude. Gewaltfrei, aber hartnäckig riefen sie: „Gebt uns unsere Männer wieder!“ Kurz nach der Niederlage von Stalingrad wollte das Regime Unruhe in der Hauptstadt vermeiden.", "Die meisten Männer kamen frei. Ob das am Protest der Frauen lag oder ob die Freilassung ohnehin geplant war, ist in der Forschung umstritten."],
+  A:[["Was geschah in Berlin?","Im Februar 1943 lebten in Berlin noch Tausende Juden. Viele mussten in Fabriken **Zwangsarbeit** leisten. Am 27. Februar 1943 verhaftete die Gestapo diese Menschen. Später nannte man diese Aktion „**Fabrikaktion**“. Rund 2.000 der verhafteten Männer waren mit nichtjüdischen Frauen verheiratet. Sie wurden in der Rosenstraße 2–4 eingesperrt. Das Gebäude gehörte der jüdischen Gemeinde."],
+   ["Was störte die Frauen?","Bisher hatte die Ehe die Männer geschützt. Jetzt hatten die Ehefrauen Angst: Ihre Männer könnten **deportiert** und ermordet werden. Den Frauen ging es weniger um einen politischen Kampf gegen den Nationalsozialismus. Sie handelten aus Liebe. Sie machten sich Sorgen um ihre Männer und Familien."],
+   ["Was wollten die Frauen?","Ihre eigenen Männer sollten freikommen."],
+   ["Was konnten die Frauen tun?","Die Frauen hatten keine **Organisation**. Sie hatten keine Waffen und keinen politischen Einfluss. Aber sie galten als „**deutschblütig**“. Deshalb waren sie selbst vergleichsweise geschützt. Außerdem waren sie viele. In der Menge war die einzelne Frau schwerer zu fassen. Kurz vorher hatte Deutschland die Schlacht von **Stalingrad** verloren. Das Regime wollte zu dieser Zeit keine Unruhe in der Hauptstadt."],
+   ["Wie wehrten sich die Frauen?","Vom 27. Februar bis zum 6. März 1943 kamen die Frauen immer wieder vor das Gebäude. Sie blieben friedlich, aber hartnäckig. Sie riefen: „Gebt uns unsere Männer wieder!“"],
+   ["Was geschah dann?","Die meisten Männer kamen frei. Lag das am Protest der Frauen? Oder war die Freilassung sowieso geplant? Darüber sind sich Historiker bis heute nicht einig."]],
+  wort:[["die Zwangsarbeit","Arbeit, zu der Menschen gezwungen werden"],["die „Fabrikaktion“","Verhaftung der letzten Juden in Berliner Fabriken 1943"],["deportieren – deportierte – hat deportiert","Menschen mit Gewalt wegbringen, hier: in Lager"],["die Organisation, die Organisationen","Gruppe mit fester Leitung und Planung"],["„deutschblütig“","NS-Wort für nichtjüdische Deutsche"],["das Regime, die Regime","Regierung, die mit Gewalt herrscht"],["die Schlacht von Stalingrad","große Niederlage der deutschen Armee 1943"],["die Freilassung","man lässt Gefangene frei"]],
+  muster:{motiv:"Liebe und Sorge um die eigenen Männer und Familien; Angst vor Deportation und Mord. Weniger ein politischer Kampf gegen den Nationalsozialismus.",form:"Gewaltfreier, hartnäckiger öffentlicher Protest vor dem Gebäude in der Rosenstraße (27.2.–6.3.1943).",moeglich:"Keine Organisation, keine Waffen, kein Einfluss. Aber: als „deutschblütige“ Ehefrauen vergleichsweise geschützt, Schutz durch die Menge, Zeitpunkt kurz nach Stalingrad (Regime wollte keine Unruhe)."}},
+
+ {nr:"06", name:"Lilo (Liselotte) Herrmann", zusatz:"Stenotypistin", leben:"1909 – 1938", ort:"Stuttgart", zeit:"1934 – 1935", img:"06-Lilo-Herrmann", ini:"LH",
+  text:["Liselotte „Lilo“ Herrmann wurde 1909 in Berlin als Tochter eines Ingenieurs geboren. Schon als Schülerin trat sie dem kommunistischen Jugendverband bei. Ab 1929 studierte sie Chemie in Stuttgart, später Biologie in Berlin. Als sie 1933 gegen die Machtübernahme protestierte, wurde sie von der Universität verwiesen.", "Lilo Herrmann war überzeugte Kommunistin. Sie wollte den Faschismus bekämpfen und warnte davor, dass die Nationalsozialisten heimlich aufrüsteten und einen Krieg vorbereiteten. Ihr Ziel war es, die NS-Herrschaft zu beenden, die verbotene Kommunistische Partei (KPD) zu stärken und die geheime Aufrüstung öffentlich zu machen.", "1934 bekam sie ihren Sohn Walter und zog zurück nach Stuttgart. Dort arbeitete sie als Stenotypistin im Büro ihres Vaters. Sie beherrschte Stenografie und Schreibmaschine. Mehrmals begleitete sie ihren Vater auf Dienstreisen in die Schweiz. Als junge Mutter erregte sie kaum Verdacht. Für Stefan Lovász, den Leiter der illegalen KPD in Württemberg, schrieb und vervielfältigte sie heimlich Flugblätter und Berichte. Außerdem bewahrte sie in ihrer Wohnung den Plan einer Munitionsanstalt auf.", "Doch das Netzwerk wurde verraten. Im Dezember 1935 wurde Lilo Herrmann verhaftet und 1937 zum Tod verurteilt. Trotz internationaler Proteste wurde sie am 20. Juni 1938 in Berlin-Plötzensee hingerichtet. Sie war die erste Frau, die im NS-Staat als Widerstandskämpferin aus politischen Gründen hingerichtet wurde."],
+  A:[["Wer war Lilo Herrmann?","Liselotte Herrmann wurde 1909 in Berlin geboren. Man nannte sie Lilo. Ihr Vater war Ingenieur. Schon als Schülerin war sie im kommunistischen Jugendverband. Ab 1929 studierte sie Chemie in Stuttgart. Später studierte sie Biologie in Berlin. 1933 protestierte sie gegen die **Machtübernahme**. Deshalb musste sie die Universität verlassen."],
+   ["Was störte sie?","Lilo Herrmann war **Kommunistin**. Sie wollte den **Faschismus** bekämpfen. Sie warnte: Die Nationalsozialisten rüsten heimlich auf. Sie bereiten einen Krieg vor."],
+   ["Was wollte sie?","Sie wollte die NS-Herrschaft beenden. Sie wollte die verbotene Kommunistische Partei (**KPD**) stärken. Und sie wollte die geheime **Aufrüstung** öffentlich machen."],
+   ["Was konnte sie tun?","1934 bekam sie ihren Sohn Walter. Sie zog zurück nach Stuttgart. Dort arbeitete sie als **Stenotypistin** im Büro ihres Vaters. Sie konnte Stenografie und Schreibmaschine. Mehrmals fuhr sie mit ihrem Vater auf Dienstreisen in die Schweiz. Als junge Mutter fiel sie kaum auf."],
+   ["Wie wehrte sie sich?","Stefan Lovász leitete die verbotene KPD in Württemberg. Für ihn schrieb Lilo Herrmann heimlich Flugblätter und Berichte. Sie vervielfältigte sie auch. Außerdem bewahrte sie in ihrer Wohnung den Plan einer **Munitionsanstalt** auf."],
+   ["Was geschah dann?","Doch jemand verriet die Gruppe. Im Dezember 1935 wurde Lilo Herrmann verhaftet. 1937 wurde sie zum Tod verurteilt. Viele Menschen in anderen Ländern protestierten. Trotzdem wurde sie am 20. Juni 1938 in Berlin-Plötzensee hingerichtet. Sie war die erste Frau im NS-Staat, die als Widerstandskämpferin aus politischen Gründen hingerichtet wurde."]],
+  wort:[["die Machtübernahme","Beginn der NS-Herrschaft im Januar 1933"],["die Kommunistin, die Kommunistinnen","Anhängerin des Kommunismus"],["der Faschismus","hier: Bezeichnung für den Nationalsozialismus"],["die KPD","Kommunistische Partei Deutschlands, ab 1933 verboten"],["die Aufrüstung","mehr Soldaten und Waffen für die Armee"],["die Stenotypistin, die Stenotypistinnen","Bürokraft, die in Kurzschrift und mit Schreibmaschine schreibt"],["die Munitionsanstalt, die -anstalten","Fabrik oder Lager für Munition"],["verraten – verriet – hat verraten","Geheimnisse an den Gegner weitergeben"]],
+  muster:{motiv:"Kommunistische Überzeugung: Kampf gegen den Faschismus, Warnung vor Aufrüstung und Krieg.",form:"Schreibt und vervielfältigt heimlich Flugblätter und Berichte für die verbotene KPD; bewahrt den Plan einer Munitionsanstalt auf.",moeglich:"Keine Waffen, kein Einfluss. Aber: Stenografie und Schreibmaschine, Büro des Vaters, Dienstreisen in die Schweiz, illegales Parteinetzwerk; als junge Mutter unauffällig. Grenze: Das Netzwerk wurde verraten."}}
+];
+
+/* Lückentexte (Fassung A) – Lücken in [eckigen Klammern] */
+const LUECKEN={
+ "01":{motiv:"Sophie Scholl glaubte an [Gott]. Sie wollte [Freiheit]. Sie war gegen den [Krieg] und gegen den Mord an den [Juden].",
+       form:"Die Gruppe machte sechs [Flugblätter]. Sie schickte sie an zufällige [Adressen]. Nachts malten Mitglieder [Parolen] an Hauswände.",
+       moeglich:"Die Studierenden hatten keine [Waffen] und keine Macht. Aber sie hatten eine [Schreibmaschine] und einen [Vervielfältigungsapparat]. Sie trafen sich an der [Universität]."},
+ "02":{motiv:"Stauffenberg erfuhr von den [Verbrechen] im Osten. Er erkannte: Deutschland kann den Krieg nicht mehr [gewinnen]. Sein [Gewissen] und sein Glaube ließen ihn nicht in Ruhe.",
+       form:"Am 20. Juli 1944 stellte er eine [Bombe] in einer Aktentasche ab. Gleichzeitig begann in Berlin der [Umsturzversuch].",
+       moeglich:"Als Offizier im [Generalstab] kam er direkt an [Hitler] heran. Er bekam [Sprengstoff]. Aber er war schwer [verwundet]."},
+ "03":{motiv:"Galen war [Bischof] von Münster. Die Nationalsozialisten ermordeten kranke Menschen und nannten das „[Euthanasie]“. Für Galen verletzte das Gottes Gebot: „Du sollst nicht [töten].“",
+       form:"Im Sommer 1941 hielt Galen drei [Predigten]. Er erstattete [Anzeige] wegen Mordes. [Abschriften] seiner Predigten verbreiteten sich im ganzen Reich.",
+       moeglich:"Galen hatte keine Waffen und keine politische [Macht]. Aber viele Menschen [achteten] ihn. Das Regime hatte Angst vor [Unruhe] in der Bevölkerung."},
+ "04":{motiv:"Bonhoeffer glaubte: Christen müssen [Verfolgten] helfen. Deshalb kritisierte er schon 1933 die Verfolgung der [Juden].",
+       form:"Zuerst schrieb er Texte und hielt [Predigten]. Später wurde er zum Schein Mitarbeiter der [Abwehr]. Er half Juden bei der [Flucht] in die Schweiz.",
+       moeglich:"Er hatte [Rede- und Schreibverbot] und kam nicht an Hitler heran. Aber er kannte [Kirchen] in vielen Ländern, und seine [Familie] half ihm."},
+ "05":{motiv:"Die Frauen hatten Angst, dass ihre Männer [deportiert] und ermordet werden. Sie handelten aus [Liebe] und aus Sorge um ihre [Familien].",
+       form:"Die Frauen kamen immer wieder vor das [Gebäude] in der Rosenstraße. Sie blieben [friedlich], aber hartnäckig. Sie riefen: „Gebt uns unsere [Männer] wieder!“",
+       moeglich:"Die Frauen hatten keine [Organisation] und keine Waffen. Aber sie galten als „deutschblütig“ und waren selbst vergleichsweise [geschützt]. In der [Menge] war die einzelne Frau schwer zu fassen."},
+ "06":{motiv:"Lilo Herrmann war [Kommunistin]. Sie wollte den [Faschismus] bekämpfen. Sie warnte vor der heimlichen [Aufrüstung] und vor einem Krieg.",
+       form:"Für die verbotene [KPD] schrieb sie heimlich [Flugblätter] und Berichte. In ihrer Wohnung bewahrte sie den Plan einer [Munitionsanstalt] auf.",
+       moeglich:"Sie konnte Stenografie und [Schreibmaschine]. Mit ihrem Vater fuhr sie in die [Schweiz]. Als junge [Mutter] fiel sie kaum auf."}
+};
+
+/* Leseverstehen-Quiz: je Person drei Fragen (Motiv · Form · Möglichkeiten) */
+const AKTEN_QUIZ={
+ "01":{lw:"FLUGBLATT",f:[
+  {frage:"Motiv: Was störte Sophie Scholl am Nationalsozialismus?",opt:[{t:"der Krieg, die Unterdrückung Andersdenkender und der Mord an den Juden",c:true,fb:"Richtig – dazu ihr Glaube und der Wunsch nach Freiheit."},{t:"dass die Gestapo Klöster wegnahm",c:false,fb:"Nein, das störte Bischof von Galen."},{t:"dass ihr Ehemann verhaftet wurde",c:false,fb:"Nein, das betrifft die Frauen der Rosenstraße."}]},
+  {frage:"Form: Wie wehrte sich Sophie Scholl?",opt:[{t:"mit Flugblättern, die die Gruppe verschickte und verteilte",c:true,fb:"Richtig."},{t:"mit einer Bombe in einer Aktentasche",c:false,fb:"Nein, das war Stauffenberg."},{t:"mit Predigten im Gottesdienst",c:false,fb:"Nein, das war Galen."}]},
+  {frage:"Möglichkeiten: Was hatte die Gruppe, um sich zu wehren?",opt:[{t:"eine Schreibmaschine, einen Vervielfältigungsapparat und Freunde in anderen Städten",c:true,fb:"Richtig – aber keine Waffen, kein Geld, keine Macht."},{t:"Waffen und direkten Zugang zu Hitler",c:false,fb:"Nein, das hatte die Gruppe nicht."},{t:"viel Geld und politischen Einfluss",c:false,fb:"Nein, genau das fehlte ihnen."}]}]},
+ "02":{lw:"ATTENTAT",f:[
+  {frage:"Motiv: Warum wandte sich Stauffenberg gegen Hitler?",opt:[{t:"wegen der Verbrechen im Osten, des verlorenen Krieges und seines Gewissens",c:true,fb:"Richtig – sein Motiv hat mehrere Seiten."},{t:"weil er Kommunist war",c:false,fb:"Nein, das war Lilo Herrmann."},{t:"weil die Ehe ihn nicht mehr schützte",c:false,fb:"Nein, das betrifft die Rosenstraße."}]},
+  {frage:"Form: Wie wehrte sich Stauffenberg?",opt:[{t:"mit einem Bombenattentat und einem Umsturzversuch",c:true,fb:"Richtig – am 20. Juli 1944."},{t:"mit Parolen an Hauswänden",c:false,fb:"Nein, das tat die Weiße Rose."},{t:"mit einem Protest auf der Straße",c:false,fb:"Nein."}]},
+  {frage:"Möglichkeiten: Was ermöglichte ihm das Attentat?",opt:[{t:"Als Offizier im Generalstab kam er direkt an Hitler heran.",c:true,fb:"Richtig – das hatte kaum ein anderer Gegner."},{t:"Er hatte eine Kanzel und viele Gläubige.",c:false,fb:"Nein, das war Galen."},{t:"Als junge Mutter fiel er kaum auf.",c:false,fb:"Nein, das betrifft Lilo Herrmann."}]}]},
+ "03":{lw:"PREDIGT",f:[
+  {frage:"Motiv: Was störte Galen?",opt:[{t:"die Eingriffe in die Kirche und die Morde an Kranken („Euthanasie“)",c:true,fb:"Richtig – sie verletzten für ihn das Gebot „Du sollst nicht töten“."},{t:"die Niederlage bei Stalingrad",c:false,fb:"Nein."},{t:"das Verbot der KPD",c:false,fb:"Nein, das betrifft Lilo Herrmann."}]},
+  {frage:"Form: Wie wehrte sich Galen?",opt:[{t:"mit drei öffentlichen Predigten und einer Anzeige wegen Mordes",c:true,fb:"Richtig."},{t:"mit einem Attentat",c:false,fb:"Nein, das war Stauffenberg."},{t:"mit geheimen Reisen ins Ausland",c:false,fb:"Nein, das war Bonhoeffer."}]},
+  {frage:"Möglichkeiten: Warum konnte Galen öffentlich protestieren?",opt:[{t:"Er war Bischof, hatte großes Ansehen und viele Katholiken hinter sich.",c:true,fb:"Richtig – das Regime fürchtete Unruhe."},{t:"Er hatte Sprengstoff und ein Netzwerk im Militär.",c:false,fb:"Nein."},{t:"Er hatte eine Druckerei an der Universität.",c:false,fb:"Nein."}]}]},
+ "04":{lw:"TARNUNG",f:[
+  {frage:"Motiv: Was störte Bonhoeffer?",opt:[{t:"die Verfolgung der Juden und der NS-Einfluss auf die evangelische Kirche",c:true,fb:"Richtig – Christen müssen Verfolgten helfen."},{t:"nur, dass der Krieg verloren war",c:false,fb:"Nein."},{t:"die Verhaftung seines Ehemanns",c:false,fb:"Nein."}]},
+  {frage:"Form: Wie wehrte sich Bonhoeffer?",opt:[{t:"erst mit Predigten und Schriften, später getarnt im Geheimdienst (Abwehr)",c:true,fb:"Richtig – dazu Fluchthilfe für Juden."},{t:"mit Parolen an Hauswänden",c:false,fb:"Nein."},{t:"mit einem Protest vor einem Gebäude",c:false,fb:"Nein."}]},
+  {frage:"Möglichkeiten: Was hatte Bonhoeffer nach dem Rede- und Schreibverbot noch?",opt:[{t:"Kontakte zu Kirchen im Ausland und Hilfe aus seiner Familie",c:true,fb:"Richtig."},{t:"direkten Zugang zu Hitler",c:false,fb:"Nein, den hatte er nicht."},{t:"eine Kanzel im Münsterland",c:false,fb:"Nein, das war Galen."}]}]},
+ "05":{lw:"PROTEST",f:[
+  {frage:"Motiv: Warum handelten die Frauen?",opt:[{t:"aus Liebe und Sorge um ihre verhafteten Männer",c:true,fb:"Richtig – weniger aus politischem Kampf."},{t:"weil sie Hitler stürzen wollten",c:false,fb:"Nein."},{t:"weil sie für die KPD kämpften",c:false,fb:"Nein."}]},
+  {frage:"Form: Wie wehrten sich die Frauen?",opt:[{t:"mit friedlichem, hartnäckigem Protest vor dem Gebäude",c:true,fb:"Richtig."},{t:"mit Flugblättern",c:false,fb:"Nein."},{t:"mit einem Attentat",c:false,fb:"Nein."}]},
+  {frage:"Möglichkeiten: Was schützte die Frauen?",opt:[{t:"Als „deutschblütige“ Ehefrauen waren sie vergleichsweise geschützt, und sie waren viele.",c:true,fb:"Richtig – dazu der Zeitpunkt kurz nach Stalingrad."},{t:"Sie hatten Waffen und eine Organisation.",c:false,fb:"Nein, beides fehlte."},{t:"Sie hatten großen politischen Einfluss.",c:false,fb:"Nein."}]}]},
+ "06":{lw:"BERICHTE",f:[
+  {frage:"Motiv: Was trieb Lilo Herrmann an?",opt:[{t:"Als Kommunistin wollte sie den Faschismus bekämpfen und warnte vor Krieg.",c:true,fb:"Richtig."},{t:"Sie wollte die Rechte der Kirche verteidigen.",c:false,fb:"Nein, das war Galen."},{t:"Sie wollte ihren Mann befreien.",c:false,fb:"Nein, das betrifft die Rosenstraße."}]},
+  {frage:"Form: Wie wehrte sich Lilo Herrmann?",opt:[{t:"Sie schrieb und vervielfältigte Flugblätter und Berichte für die KPD.",c:true,fb:"Richtig – und sie versteckte den Plan einer Munitionsanstalt."},{t:"Sie hielt Predigten.",c:false,fb:"Nein."},{t:"Sie legte eine Bombe.",c:false,fb:"Nein."}]},
+  {frage:"Möglichkeiten: Was half ihr dabei?",opt:[{t:"Schreibmaschine und Stenografie, Reisen in die Schweiz – und als junge Mutter fiel sie kaum auf",c:true,fb:"Richtig."},{t:"direkter Zugang zu Hitler",c:false,fb:"Nein."},{t:"der Rückhalt vieler Gläubiger",c:false,fb:"Nein, das war Galen."}]}]}
+};
+
+/* Glossar aus allen sechs Wortlisten */
+const W_BEGRIFFE={}, W_SRC={};
+AKTEN.forEach(a=>a.wort.forEach(([t,d])=>{
+  let k=t.includes(' – ')?t.split(' – ')[0]:t.split(',')[0];
+  k=k.replace(/^(der|die|das)\s+/,'');
+  if(k==='passive Widerstand') k='passiver Widerstand';
+  if(!W_BEGRIFFE[k]){ W_BEGRIFFE[k]=d; W_SRC[k]=[]; }
+  W_SRC[k].push('Akte '+a.nr);
+}));
+W_BEGRIFFE["Widerstand"]=TERM_DEFS["Widerstand"]; W_SRC["Widerstand"]=["alle Akten"];
+W_BEGRIFFE["Spielraum"]=TERM_DEFS["Spielraum"]; W_SRC["Spielraum"]=["alle Akten"];
+W_BEGRIFFE["Weiße Rose"]=TERM_DEFS["Weiße Rose"]; W_SRC["Weiße Rose"]=["Akte 01"];
+W_BEGRIFFE["Walküre"]="Deckname für den Plan, nach dem Attentat die Regierung zu übernehmen."; W_SRC["Walküre"]=["Akte 02"];
+
+addStation({
+ id:"widerstand", nr:"8", ic:"🗂️", color:"#8c3b2e", status:"pflicht", neu:true, akten:true,
+ title:"Widerstand gegen den Nationalsozialismus",
+ buch:"Personenakten",
+ komp:["SK","MK","UK"],
+ leit:"Warum wehrten sich Menschen auf so unterschiedliche Weise gegen den Nationalsozialismus?",
+ kann:[],
+ begriffe:Object.keys(W_BEGRIFFE).sort((a,b)=>a.replace(/[„“]/g,'').localeCompare(b.replace(/[„“]/g,''),'de')),
+ begriffeDefs:W_BEGRIFFE, begriffeSrc:W_SRC,
+ texte:{n1:[""],n2:[""],n3:[""]},
+ wortspeicher:null,
+ levels:{basis:[],mittel:[],erweitert:[]},
+ quiz:{lw:"",akten:true,fragen:[]},
+ lauf:"Personenakte lesen, Lückentext abschreiben, Leseverstehen prüfen."
+});
+
+/* Lösungsschlüssel Lesestrategie (Fassung B): Satznummern im Bericht.
+   Kernsätze müssen in der richtigen Farbe markiert sein; "opt" = darf markiert werden (mit den genannten Farben). */
+const MARK_KEY={
+ "01":{g:[5,6],b:[12,13],y:[9,10],opt:{4:"g",7:"g",8:"g",14:"b",11:"y"}},
+ "02":{g:[4,5,6],b:[14],y:[11,12],opt:{9:"gb",15:"b",13:"y",7:"y",8:"y"}},
+ "03":{g:[6,8],b:[10,11],y:[12,13,14],opt:{4:"g",5:"g",7:"g",9:"g",15:"b"}},
+ "04":{g:[2,3],b:[6,12],y:[10,11],opt:{4:"gb",5:"g",7:"b",13:"by",14:"b",15:"b",8:"y",9:"y"}},
+ "05":{g:[6,8],b:[13,14],y:[10,11,12],opt:{5:"g",7:"g",9:"g",15:"y"}},
+ "06":{g:[4,5],b:[12],y:[9,10,11],opt:{6:"g",13:"b",8:"y",14:"y"}}
+};
+
 /* ===================== GLOSSAR-STATION ===================== */
 addStation({
  id:"glossar", nr:"📚", ic:"📚", color:"#6b4fa0", status:"arbeit",
@@ -1338,6 +2133,462 @@ addStation({
  simTitle:"Alle Begriffe",
  lauf:"Fachbegriffe wiederholen und ins Heft übertragen."
 });
+
+/* =====================================================================
+   AKTEN-ANSICHT (Stationen mit Akten: Widerstand · Holocaust)
+   Version 2.3: gemeinsame Ansicht, Inhalte je Station in AKSETS
+   ===================================================================== */
+state.marks=state.marks||{}; state.cloze=state.cloze||{}; state.akQuiz=state.akQuiz||{};
+const FASS={basis:'A',mittel:'B',erweitert:'C'};
+const FASS_SUB={basis:'stark unterstützt',mittel:'mit Lesestrategie',erweitert:'offen'};
+let akteIdx=null, markColor='g';
+
+const AKSETS={
+ widerstand:{
+  list:AKTEN, quiz:AKTEN_QUIZ, luecken:LUECKEN, mark:MARK_KEY, p:'W', qp:'', cp:'',
+  theme:'k', sheet:'a', az:'WS', imgAlt:'Porträt (Zeichnung)',
+  kicker:'Aktenbestand · Widerstand 1933 – 1945', h3:'Sechs Personenakten', intro:'Öffne deine Akte und wähle deine Fassung.',
+  headKicker:'Widerstand gegen den Nationalsozialismus 1933 – 1945', aktLabel:'Personenakte',
+  ortLabel:'Ort des Handelns', zeitLabel:'Zeit des Handelns',
+  cl:[['motiv','Motiv'],['form','Form'],['moeglich','Möglichkeiten']],
+  clQ:(a,key)=>({motiv:a.group?'Was stört die Frauen am Nationalsozialismus?':'Was stört die Person am Nationalsozialismus?',
+           form:a.group?'Wie wehren sich die Frauen?':'Wie wehrt sich die Person?',
+           moeglich:a.group?'Welche Möglichkeiten hatten die Frauen, sich zu wehren?':'Welche Möglichkeiten hatte die Person, sich zu wehren?'}[key]),
+  colors:['g','b','y'],
+  pens:a=>{const P=a.group?'die Frauen':'die Person'; return [['g','Grün · Was stört '+P+'?'],['b','Blau · Wie '+(a.group?'wehren sie':'wehrt sie')+' sich?'],['y','Gelb · Welche Möglichkeiten?']];},
+  mkName:{g:'Grün · Motiv',b:'Blau · Form',y:'Gelb · Möglichkeiten'},
+  mkSolution:'Das ist die Musterlösung: die wichtigsten Sätze zu Motiv, Form und Möglichkeiten. Vergleiche mit deinen Markierungen von vorhin.',
+  muster:[['motiv','Motiv'],['form','Form'],['moeglich','Möglichkeiten']],
+  clDone:'Alles richtig. Schreibe den Text jetzt in dein Heft.',
+  clHint:'Öffne eine Karte. Klicke die Wörter in die Lücken. Schreibe den fertigen Text in dein Heft.',
+  satz:`<dt>Motiv</dt><dd>… stört am Nationalsozialismus vor allem, dass … · Er / Sie lehnt … ab, weil …</dd>
+          <dt>Form</dt><dd>Er / Sie wehrt sich, indem … · Dafür nutzt er / sie …</dd>
+          <dt>Möglichkeiten</dt><dd>Er / Sie konnte …, weil … · Allerdings hatte er / sie keine …</dd>
+          <dt>Achte auf</dt><dd>Stellung · Mittel · Zugang · Zeitpunkt · Kontakte</dd>`,
+  plan:`<dt>1 · Motiv</dt><dd>ein Satz mit Absatzbeleg, z. B. [2]</dd><dt>2 · Ziel</dt><dd>ein Satz mit Absatzbeleg</dd><dt>3 · Form</dt><dd>ein Satz mit Absatzbeleg</dd><dt>4 · Möglichkeiten und Grenzen</dt><dd>zwei Sätze mit Belegen</dd><dt>5 · Folgen</dt><dd>ein Satz mit Absatzbeleg</dd>`,
+  quizIntro:'Wähle die Person, deren Akte du gelesen hast. Beantworte die drei Fragen zu Motiv, Form und Möglichkeiten.'
+ }
+};
+if(typeof H_AKTEN!=='undefined') AKSETS.holocaust={
+  list:H_AKTEN, quiz:H_QUIZ, luecken:H_LUECKEN, mark:H_MARK, p:'H', qp:'H', cp:'H',
+  theme:'h', sheet:'h', az:'VH', imgAlt:'Symbolische KI-Illustration, kein historisches Porträt', farben:H_FARBEN,
+  kicker:'Aktenbestand · Verfolgung und Holocaust 1933 – 1945', h3:'Vier Opferakten', intro:'Öffne deine Akte und wähle deine Fassung. Die Aufgaben stehen auf deinem Arbeitsblatt. Die Porträts sind symbolische KI-Illustrationen, keine historischen Fotos.',
+  headKicker:'Verfolgung und Holocaust 1933 – 1945', aktLabel:'Opferakte',
+  ortLabel:'Orte', zeitLabel:'Zeit der Verfolgung',
+  cl:[['feind','Feindbild'],['mass','Maßnahmen'],['ziel','Ziel'],['folge','Auswirkungen']],
+  clQ:(a,key)=>({feind:'Wie sahen die Nationalsozialisten die '+a.gruppe+'?', mass:'Welche Maßnahmen ergriff der NS-Staat?', ziel:'Welches Ziel verfolgte der NS-Staat?', folge:'Wie wirkten sich die Maßnahmen auf '+a.name.replace(/ „.*“/,'')+' aus?'}[key]),
+  colors:['r','b','y','g'],
+  pens:a=>[['r','Rot · Wie sahen die Nazis die Gruppe?'],['b','Blau · Maßnahmen'],['y','Gelb · Ziel'],['g','Grün · Auswirkungen auf die Person']],
+  mkName:{r:'Rot · Feindbild',b:'Blau · Maßnahmen',y:'Gelb · Ziel',g:'Grün · Auswirkungen'},
+  mkSolution:'Das ist die Musterlösung: die wichtigsten Sätze zu Feindbild, Maßnahmen, Ziel und Auswirkungen. Vergleiche mit deinen Markierungen von vorhin.',
+  muster:[['feind','Feindbild'],['mass','Maßnahmen'],['ziel','Ziel'],['folge','Auswirkungen']],
+  clDone:'Alles richtig. Nutze den Text für das Arbeitsblatt.',
+  clHint:'Öffne eine Karte. Klicke die Wörter in die Lücken. Nutze die fertigen Texte für Aufgabe 1 und 2 auf dem Arbeitsblatt.',
+  satz:`<dt>Feindbild</dt><dd>Die Nationalsozialisten behaupteten, dass … · Aus ihrer Sicht …</dd>
+          <dt>Maßnahmen</dt><dd>Zuerst … · Danach … · Schließlich … · Im Jahr … musste / durfte …</dd>
+          <dt>Ziel</dt><dd>Damit wollte der NS-Staat erreichen, dass … · Das Ziel war …</dd>
+          <dt>Auswirkungen</dt><dd>Für … bedeutete das, dass … · Die Folge war, dass …</dd>`,
+  plan:`<dt>1 · Feindbild</dt><dd>ein Satz mit Absatzbeleg, z. B. [2]</dd><dt>2 · Maßnahmen</dt><dd>zwei bis drei Sätze in zeitlicher Reihenfolge, mit Belegen</dd><dt>3 · Ziel</dt><dd>ein Satz mit Beleg – Unterscheide: vertreiben, ausbeuten, unterdrücken oder ermorden?</dd><dt>4 · Auswirkungen</dt><dd>zwei Sätze mit Belegen</dd>`,
+  quizIntro:'Wähle die Akte, die du gelesen hast. Beantworte die drei Fragen zu Feindbild, Maßnahmen und Ziel.'
+};
+let AK=AKSETS.widerstand;
+function akSet(){ AK=AKSETS[cur&&cur.id]||AKSETS.widerstand; return AK; }
+function akKey(a){ return AK.qp+a.nr; }
+
+function lichtbild(a,cls){
+  return `<div class="lichtbild ${cls||''}"><img src="img/${a.img}.jpg" alt="${AK.imgAlt}: ${escAttr(a.name)}" loading="lazy" onload="const f=this.closest('figure'); if(f) f.classList.add('has-img')" onerror="this.remove()"><span class="ini">${a.ini}</span></div>`;
+}
+function kc(a){ return AK.farben&&AK.farben[a.nr]?AK.farben[a.nr].c:''; }
+
+function renderAkten(){
+  akSet();
+  const folders=AK.list.map((a,i)=>`<button class="folder" style="--i:${i};--kc:${kc(a)||'#d9bf86'}" onclick="openAkte(${i},this)" aria-label="${AK.aktLabel} ${a.nr}: ${escAttr(a.name)}">
+      <span class="reiter">Nr. ${a.nr}${AK.farben?' · '+AK.farben[a.nr].n:''}</span>
+      <span class="folder-body">
+        ${lichtbild(a,'sm')}
+        <span class="f-meta"><span class="f-az">${AK.az}-${a.nr} · ${esc(a.zeit)}</span>
+          <b class="f-name">${esc(a.name)}</b><span class="f-sub">${esc(a.zusatz)}${a.gruppe?'':' · '+esc(a.ort)}</span></span>
+        <span class="f-stamp">${state.akQuiz[akKey(a)]?'geprüft':'Akte'}</span>
+      </span></button>`).join('');
+  const extra=AK===AKSETS.holocaust?holoOverviewExtra():'';
+  return `<div class="akten" data-theme="${AK.theme}">
+    ${AK.theme==='h'?'<div class="wire" aria-hidden="true"></div>':''}
+    <div class="akten-intro"><div class="ak-kicker">${AK.kicker}</div>
+      <h3>${AK.h3}</h3>
+      <p>${AK.intro}</p></div>
+    <div class="drawer">${folders}</div>
+    ${AK.theme==='h'?'<div class="wire bottom" aria-hidden="true"></div>':''}
+  </div>${extra}`;
+}
+
+/* ---------- Dossier (Sheet) ---------- */
+function ensureSheet(){
+  if(document.getElementById('akteSheet')) return;
+  const d=document.createElement('div');
+  d.innerHTML=`<div class="ak-scrim" id="akScrim" onclick="closeAkte()"></div>
+  <div class="ak-sheet" data-theme="a" id="akteSheet" role="dialog" aria-modal="true" aria-labelledby="akTitle"><div class="ak-sheet-inner" id="akBody"></div></div>`;
+  document.body.appendChild(d);
+  initSheetDrag();
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheetOpen) closeAkte(); });
+}
+let sheetOpen=false, sheetY=0, sheetAnim=null, lastOrigin=null;
+const RM=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Kritisch gedämpfte Feder (damping 1.0, response ~0.38 s), startet immer vom aktuellen Wert */
+function spring(from,to,v0,opt,onUp,onDone){
+  if(sheetAnim) cancelAnimationFrame(sheetAnim);
+  const resp=(opt&&opt.response)||.38, damp=(opt&&opt.damping)||1;
+  const w=2*Math.PI/resp, k=w*w, c=2*damp*w;
+  let x=from, v=v0||0, last=performance.now();
+  const step=t=>{
+    let dt=Math.min(.032,(t-last)/1000)/4; last=t;
+    for(let i=0;i<4;i++){ const a=-k*(x-to)-c*v; v+=a*dt; x+=v*dt; }
+    onUp(x);
+    if(Math.abs(v)<4 && Math.abs(x-to)<.5){ onUp(to); sheetAnim=null; onDone&&onDone(); return; }
+    sheetAnim=requestAnimationFrame(step);
+  };
+  sheetAnim=requestAnimationFrame(step);
+}
+function setSheetY(y){
+  sheetY=y; const h=window.innerHeight;
+  document.getElementById('akteSheet').style.transform=`translate3d(-50%,${y}px,0)`;
+  document.getElementById('akScrim').style.opacity=Math.max(0,Math.min(1,1-y/h));
+}
+function openAkte(i,el){
+  ensureSheet(); akSet(); akteIdx=i; if(el) lastOrigin=el;
+  const s=document.getElementById('akteSheet'), sc=document.getElementById('akScrim');
+  s.dataset.theme=AK.sheet; s.style.setProperty('--kc',kc(AK.list[i])||'transparent');
+  renderDossier();
+  s.classList.add('show'); sc.classList.add('show'); document.body.classList.add('sheet-open');
+  document.getElementById('akBody').scrollTop=0;
+  if(RM()){ s.style.transform='translate3d(-50%,0,0)'; sc.style.opacity=1; }
+  else spring(sheetOpen?sheetY:window.innerHeight,0,0,{response:.42},setSheetY);
+  sheetOpen=true;
+  setTimeout(()=>{ const b=s.querySelector('.ak-close'); b&&b.focus({preventScroll:true}); },60);
+}
+function closeAkte(v0){
+  if(!sheetOpen) return; sheetOpen=false;
+  const s=document.getElementById('akteSheet'), sc=document.getElementById('akScrim');
+  const done=()=>{ s.classList.remove('show'); sc.classList.remove('show'); document.body.classList.remove('sheet-open'); lastOrigin&&lastOrigin.focus({preventScroll:true}); };
+  if(RM()){ sc.style.opacity=0; done(); }
+  else spring(sheetY,window.innerHeight*1.15,v0||0,{response:.36},setSheetY,done);
+}
+
+/* Ziehen am Kopf: 1:1, Gummiband nach oben, Impuls-Projektion beim Loslassen */
+function initSheetDrag(){
+  const s=document.getElementById('akteSheet');
+  let drag=null;
+  s.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('.ak-grab,.ak-head')||e.target.closest('button,a,input,select')) return;
+    if(sheetAnim){ cancelAnimationFrame(sheetAnim); sheetAnim=null; }
+    drag={id:e.pointerId,startY:e.clientY,base:sheetY,hist:[[e.clientY,performance.now()]],moved:false};
+    s.setPointerCapture(e.pointerId);
+  });
+  s.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    if(!drag.moved && Math.abs(e.clientY-drag.startY)<6) return;
+    drag.moved=true;
+    let dy=e.clientY-drag.startY+drag.base;
+    if(dy<0){ const h=window.innerHeight; dy=-(Math.abs(dy)*h*.55)/(h+.55*Math.abs(dy)); }
+    setSheetY(dy);
+    drag.hist.push([e.clientY,performance.now()]); if(drag.hist.length>6) drag.hist.shift();
+  });
+  const end=e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const h=drag.hist, a=h[0], b=h[h.length-1];
+    const v=(b[1]-a[1])>0?(b[0]-a[0])/((b[1]-a[1])/1000):0;
+    const moved=drag.moved; drag=null; if(!moved) return;
+    const proj=sheetY+(v/1000)*.998/(1-.998);
+    if(proj>window.innerHeight*.33 && v>-200) closeAkte(v);
+    else spring(sheetY,0,v,{response:.32,damping:.86},setSheetY);
+  };
+  s.addEventListener('pointerup',end); s.addEventListener('pointercancel',end);
+}
+
+function sentences(p){ return p.split(/(?<=[a-zäöüß“)][.!?]“?)\s+/).map((x,i,a)=>i<a.length-1?x+' ':x); }
+
+/* ---------- Lückentexte als Ausklappkarten (Fassung A) ---------- */
+function clId(nr,key){ return AK.cp+nr+key; }
+function clAns(nr,key){ return [...AK.luecken[nr][key].matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]); }
+function clState(id){ return state.cloze[id]=state.cloze[id]||{fill:[],ok:false}; }
+function shuffleSeed(arr,seed){ let h=0; for(const c of seed) h=(h*31+c.charCodeAt(0))>>>0; const a=arr.slice(); for(let i=a.length-1;i>0;i--){ h=(h*1103515245+12345)>>>0; const j=h%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function clozeCard(a,key,label){
+  const id=clId(a.nr,key), raw=AK.luecken[a.nr][key], ans=clAns(a.nr,key), st=clState(id);
+  let gi=0;
+  const html=esc(raw).replace(/\[([^\]]+)\]/g,()=>{ const i=gi++, v=st.fill[i]||''; return `<button class="gap ${v?'filled':''}" onclick="clGap('${a.nr}','${key}',${i})" aria-label="Lücke ${i+1}${v?': '+escAttr(v):''}">${v?esc(v):'&nbsp;'}</button>`; });
+  const used=st.fill.filter(Boolean);
+  const bank=shuffleSeed(ans,id).map(w=>{ const u=used.includes(w); return `<button class="chip-s ${u?'used':''}" ${u?'disabled':''} data-w="${escAttr(w)}" onclick="clPick('${a.nr}','${key}',this.dataset.w)">${esc(w)}</button>`; }).join('');
+  return `<details class="ak-box cl-card" id="cl-${id}" ${st.open?'open':''} ontoggle="clState('${id}').open=this.open;save()">
+    <summary><span class="cl-l">${label}</span><span class="cl-q">${esc(AK.clQ(a,key))}</span>${st.ok?'<span class="cl-ok">✓</span>':''}</summary>
+    <p class="cl-text">${html}</p>
+    <div class="chips">${bank}</div>
+    <div class="cl-actions"><button class="ak-btn" onclick="clCheck('${a.nr}','${key}')">Prüfen</button><button class="ak-btn ghost2" onclick="clReset('${a.nr}','${key}')">Neu</button>
+      <span class="cl-res" id="clr-${id}">${st.ok?AK.clDone:''}</span></div>
+  </details>`;
+}
+function clPick(nr,key,w){ const st=clState(clId(nr,key)), n=clAns(nr,key).length; let i=0; while(i<n&&st.fill[i]) i++; if(i>=n) return; st.fill[i]=w; st.ok=false; save(); clRerender(nr,key); }
+function clGap(nr,key,i){ const st=clState(clId(nr,key)); if(st.fill[i]){ st.fill[i]=''; st.ok=false; save(); clRerender(nr,key); } }
+function clReset(nr,key){ state.cloze[clId(nr,key)]={fill:[],ok:false,open:true}; save(); clRerender(nr,key); }
+function clCheck(nr,key){
+  const id=clId(nr,key), st=clState(id), ans=clAns(nr,key), box=document.getElementById('cl-'+id); let right=0;
+  box.querySelectorAll('.gap').forEach((g,i)=>{ const ok=st.fill[i]===ans[i]; if(ok) right++; g.classList.toggle('right',ok); g.classList.toggle('wrong',!!st.fill[i]&&!ok); });
+  st.ok=right===ans.length; save();
+  document.getElementById('clr-'+id).textContent=st.ok?AK.clDone:`${right} von ${ans.length} richtig. Tippe auf eine falsche Lücke, um sie zu leeren.`;
+  if(st.ok){ const s=box.querySelector('summary'); if(!s.querySelector('.cl-ok')) s.insertAdjacentHTML('beforeend','<span class="cl-ok">✓</span>'); }
+}
+function clRerender(nr,key){
+  const a=AK.list.find(x=>x.nr===nr), id=clId(nr,key);
+  clState(id).open=true;
+  document.getElementById('cl-'+id).outerHTML=clozeCard(a,key,AK.cl.find(k=>k[0]===key)[1]);
+}
+
+function musterBox(a){
+  return `<details class="ak-box"><summary>Musterlösung</summary><dl class="ak-wort">
+    ${AK.muster.map(([k,l])=>`<dt>${l}</dt><dd>${esc(a.muster[k])}</dd>`).join('')}</dl></details>`;
+}
+
+function renderDossier(){
+  const a=AK.list[akteIdx], lvl=state.level[cur.id]||'mittel', F=FASS[lvl];
+  const marks=state.marks[AK.p+a.nr]||{};
+  let bericht='', after='', tools='';
+  if(F==='A'){
+    bericht=a.A.map(([h,t])=>`<h4 class="ak-zw">${esc(h)}</h4><p>${annotate(t)}</p>`).join('');
+    after=`<details class="ak-box"><summary>Wortliste</summary><dl class="ak-wort">${a.wort.map(w=>`<dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd>`).join('')}</dl></details>
+      <div class="ak-label">Lückentexte</div>
+      <p class="ak-label-sub">${AK.clHint}</p>
+      ${AK.cl.map(k=>clozeCard(a,k[0],k[1])).join('')}
+      ${musterBox(a)}`;
+  } else {
+    let si=0;
+    bericht=a.text.map((p,j)=>{
+      if(F==='B') return `<p>${sentences(p).map(s=>{const id=si++, m=marks[id]||''; return `<span class="sent ${m?'mk-'+m:''}" data-s="${id}" onclick="markSent(${id})">${annotate(s)}</span>`;}).join('')}</p>`;
+      return `<p><span class="ak-pn">[${j+1}]</span> ${annotate(p)}</p>`;}).join('');
+    if(F==='B'){
+      tools=`<div class="ak-box marker"><div class="mk-head"><b>Lesestrategie: farbig markieren</b><span>Lies zweimal. Tippe beim zweiten Lesen auf einen Satz.</span></div>
+        <div class="mk-pens" role="radiogroup">
+          ${AK.pens(a).map(([c,l])=>`<button class="pen ${c} ${markColor===c?'on':''}" onclick="setPen('${c}')">${l}</button>`).join('')}
+          <button class="pen x" onclick="clearMarks()">Löschen</button>
+          <button class="pen ck" onclick="checkMarks()">Prüfen</button></div>
+        <div class="mk-res" id="mkRes" aria-live="polite"></div></div>`;
+      after=`<details class="ak-box"><summary>Begriffe aus dem Bericht</summary><dl class="ak-wort">${a.wort.filter(w=>!w[0].includes(' – ')).map(w=>`<dt>${esc(w[0].split(',')[0])}</dt><dd>${esc(w[1])}</dd>`).join('')}</dl></details>
+        <details class="ak-box"><summary>Satzbausteine</summary><dl class="ak-wort">${AK.satz}</dl></details>
+        <details class="ak-box"><summary>Konnektoren</summary><dl class="ak-wort">
+          <dt>Zeit</dt><dd>zuerst · danach · später · schließlich · ab 1941</dd>
+          <dt>Grund</dt><dd>weil · da · denn</dd><dt>Folge</dt><dd>deshalb · dadurch · daher · sodass</dd><dt>Gegensatz</dt><dd>obwohl · trotzdem · aber · allerdings</dd></dl></details>
+        ${musterBox(a)}`;
+    } else {
+      after=`<details class="ak-box"><summary>Schreibplan</summary><dl class="ak-wort">${AK.plan}</dl></details>
+        ${musterBox(a)}`;
+    }
+  }
+  if(!AK.colors.includes(markColor)) markColor=AK.colors[0];
+  const auftrag=AK===AKSETS.holocaust?holoAuftrag(a,F):'';
+  const L=AK.list;
+  const prev=akteIdx>0?`<button class="ak-nav" onclick="openAkte(${akteIdx-1})">← Akte ${L[akteIdx-1].nr}</button>`:'<span></span>';
+  const next=akteIdx<L.length-1?`<button class="ak-nav" onclick="openAkte(${akteIdx+1})">Akte ${L[akteIdx+1].nr} →</button>`:'<span></span>';
+  const bild=a.bild?`<figcaption class="ak-bild">${esc(a.bild)}</figcaption>`:'';
+  document.getElementById('akBody').innerHTML=`
+    <div class="ak-grab" aria-hidden="true"></div>
+    <header class="ak-head">
+      <div class="ak-clip" aria-hidden="true"></div>
+      <div class="ak-hl"><div class="ak-kicker">${AK.headKicker}</div>
+        <h2 id="akTitle">${AK.aktLabel} Nr. ${a.nr}</h2></div>
+      <div class="ak-stamp">Fassung ${F}<small>Az. ${AK.az}-${a.nr}</small></div>
+      <button class="ak-close" onclick="closeAkte()" aria-label="Akte schließen">✕</button>
+    </header>
+    ${AK.theme==='h'?'<div class="wire thin" aria-hidden="true"></div>':''}
+    <div class="ak-seg" role="radiogroup" aria-label="Fassung wählen">
+      ${['basis','mittel','erweitert'].map(l=>`<button role="radio" aria-checked="${l===lvl}" class="${l===lvl?'on':''} l-${l}" onclick="setAkteLevel('${l}')"><b>${FASS[l]}</b><span>${FASS_SUB[l]}</span></button>`).join('')}
+    </div>
+    <section class="ak-pers">
+      <figure class="ak-fig">${lichtbild(a,'lg')}${bild}</figure>
+      <dl><div class="ak-pl">Personalien</div>
+        <div><dt>Name</dt><dd>${esc(a.name)}</dd></div>
+        ${a.gruppe?`<div><dt>Verfolgt als</dt><dd>${esc(a.gruppe)}</dd></div>`:''}
+        <div><dt>${a.lebenLabel||'Lebensdaten'}</dt><dd>${esc(a.leben)}</dd></div>
+        <div><dt>${AK.ortLabel}</dt><dd>${esc(a.ort)}</dd></div>
+        <div><dt>${AK.zeitLabel}</dt><dd>${esc(a.zeit)}</dd></div>
+        ${AK.farben?`<div><dt>Kartenfarbe</dt><dd><span class="kfarbe" style="background:${kc(a)}"></span>${AK.farben[a.nr].n}</dd></div>`:''}</dl>
+    </section>
+    ${auftrag}
+    ${tools}
+    <section class="ak-sec"><div class="ak-label">Bericht</div><div class="ak-bericht f-${F}">${bericht}</div></section>
+    ${after}
+    <footer class="ak-foot2">${prev}${next}</footer>`;
+}
+function setAkteLevel(l){ state.level[cur.id]=l; save(); const b=document.getElementById('akBody'), sc=b.scrollTop; renderDossier(); b.scrollTop=sc; }
+function setPen(c){ markColor=c; document.querySelectorAll('.pen').forEach(p=>p.classList.toggle('on',p.classList.contains(c))); }
+function markSent(id){
+  const key=AK.p+AK.list[akteIdx].nr, m=state.marks[key]=state.marks[key]||{};
+  m[id]=m[id]===markColor?'':markColor; save();
+  clearCheck();
+  document.querySelector(`.sent[data-s="${id}"]`).className='sent'+(m[id]?' mk-'+m[id]:'');
+}
+function clearMarks(){ state.marks[AK.p+AK.list[akteIdx].nr]={}; save(); clearCheck(); document.querySelectorAll('.sent').forEach(s=>s.className='sent'); }
+
+/* Markierungen prüfen */
+function clearCheck(){
+  document.querySelectorAll('.sent').forEach(s=>s.classList.remove('ck-right','ck-wrong','ck-miss','ck-extra','ck-g','ck-b','ck-y','ck-r'));
+  const r=document.getElementById('mkRes'); if(r){ r.innerHTML=''; r.classList.remove('show'); }
+}
+function checkMarks(){
+  const nr=AK.list[akteIdx].nr, K=AK.mark[nr], m=state.marks[AK.p+nr]||{}, C=AK.colors;
+  clearCheck();
+  const core={}; C.forEach(c=>K[c].forEach(i=>core[i]=c));
+  const stat={}; C.forEach(c=>stat[c]=[0,K[c].length]); let wrong=0, extra=0;
+  document.querySelectorAll('.sent').forEach(el=>{
+    const i=+el.dataset.s, mine=m[i]||'', exp=core[i], allowed=K.opt[i]||'';
+    if(exp){
+      if(mine===exp){ el.classList.add('ck-right'); stat[exp][0]++; }
+      else if(mine){ el.classList.add('ck-wrong'); wrong++; }
+      else el.classList.add('ck-miss','ck-'+exp);
+    } else if(mine){
+      if(allowed.includes(mine)){ el.classList.add('ck-right'); }
+      else if(allowed){ el.classList.add('ck-wrong'); wrong++; }
+      else { el.classList.add('ck-extra'); extra++; }
+    }
+  });
+  const all=C.every(c=>stat[c][0]===stat[c][1])&&!wrong;
+  const r=document.getElementById('mkRes');
+  r.innerHTML=`<div class="mk-sum">${C.map(c=>`<span class="mk-st ${c} ${stat[c][0]===stat[c][1]?'full':''}"><b>${stat[c][0]} / ${stat[c][1]}</b> ${AK.mkName[c]}</span>`).join('')}</div>
+    <p>${all?'✅ Stark! Du hast alle wichtigen Sätze richtig markiert.'+(extra?' Einige zusätzliche Markierungen sind nicht nötig (grau).':''):
+      `${wrong?`<span class="lg w">✗</span> ${wrong} Satz${wrong>1?'e':''} in der falschen Farbe. `:''}<span class="lg mi">◌</span> Gestrichelt umrandet: Hier fehlt noch eine Markierung – die Farbe des Rahmens ist ein Tipp.${extra?` <span class="lg ex">·</span> Grau: nicht nötig.`:''}`}</p>
+    <div class="mk-btns"><button class="ak-btn ghost2" onclick="clearCheck()">Weiter markieren</button>${all?'':'<button class="ak-btn ghost2" onclick="showMarkSolution()">Lösung zeigen</button>'}</div>`;
+  r.classList.add('show');
+  if(all) toast('Alle wichtigen Sätze gefunden 🎯');
+}
+function showMarkSolution(){
+  const nr=AK.list[akteIdx].nr, K=AK.mark[nr], m=state.marks[AK.p+nr]={};
+  AK.colors.forEach(c=>K[c].forEach(i=>m[i]=c)); save();
+  document.querySelectorAll('.sent').forEach(el=>{ const c=m[+el.dataset.s]; el.className='sent'+(c?' mk-'+c:''); });
+  const r=document.getElementById('mkRes');
+  r.innerHTML='<p>'+AK.mkSolution+'</p><div class="mk-btns"><button class="ak-btn ghost2" onclick="clearMarks()">Alles löschen und neu markieren</button></div>';
+}
+
+/* ---------- Leseverstehen-Quiz je Akte (Auswahlmenü) ---------- */
+let akQuizNr=null, akQ={}, akQuizSet=null;
+function renderAkQuiz(){
+  const host=document.getElementById('quizHost'); if(!host) return;
+  akSet();
+  if(akQuizSet!==AK){ akQuizSet=AK; akQuizNr=(state.akQuizSel&&state.akQuizSel[cur.id])||AK.list[0].nr; }
+  const a=AK.list.find(x=>x.nr===akQuizNr)||AK.list[0]; akQuizNr=a.nr;
+  const Q=AK.quiz[akQuizNr], solved=!!state.akQuiz[akKey(a)]; akQ={};
+  host.innerHTML=`<div class="instruction">❓ <b>Leseverstehen prüfen:</b> ${AK.quizIntro}</div>
+    <div class="akq-top">
+      ${lichtbild(a,'xs')}
+      <select class="akq-sel" onchange="akQuizNr=this.value;state.akQuizSel=(typeof state.akQuizSel==='object'&&state.akQuizSel)||{};state.akQuizSel[cur.id]=this.value;save();renderAkQuiz()" aria-label="Akte wählen">
+        ${AK.list.map(x=>`<option value="${x.nr}" ${x.nr===akQuizNr?'selected':''}>Akte ${x.nr} · ${esc(x.name)}${state.akQuiz[akKey(x)]?'  ✓':''}</option>`).join('')}</select>
+      <button class="ghost" onclick="renderAkQuiz()">🔀 Neu mischen</button>
+    </div>
+    ${Q.f.map((f,qi)=>`<div class="qq" id="akq-${qi}"><div class="qtxt">${qi+1}. ${esc(f.frage)}</div>
+      ${shuffle(f.opt).map(o=>`<button class="opt" onclick="akAnswer(${qi},this,${o.c?1:0},'${escAttr(o.fb).replace(/'/g,'&#39;')}')">${esc(o.t)}<span class="fb"></span></button>`).join('')}</div>`).join('')}
+    <div class="lw ${solved?'solved':'locked'}" id="aklw"><div>🔑 Lösungswort zu Akte ${a.nr}</div><div class="word">${esc(Q.lw)}</div><small>${solved?'Freigeschaltet – ab in den Laufzettel!':'Noch gesperrt: beantworte alle Fragen richtig.'}</small></div>`;
+}
+function akAnswer(qi,btn,correct,fb){
+  const box=document.getElementById('akq-'+qi);
+  box.querySelectorAll('.opt').forEach(b=>{b.classList.remove('correct','wrong'); b.querySelector('.fb').textContent='';});
+  btn.classList.add(correct?'correct':'wrong'); btn.querySelector('.fb').textContent=(correct?'✅ ':'❌ ')+fb;
+  akQ[qi]=!!correct;
+  const n=AK.quiz[akQuizNr].f.length;
+  if(Object.keys(akQ).length===n && Object.values(akQ).every(Boolean)){
+    state.akQuiz[AK.qp+akQuizNr]=true; save();
+    const lw=document.getElementById('aklw'); lw.classList.remove('locked'); lw.classList.add('solved');
+    lw.querySelector('small').textContent='Freigeschaltet – ab in den Laufzettel!';
+    toast('Alles richtig! Lösungswort freigeschaltet 🔑');
+  }
+}
+
+/* ---------- Station 6: Hilfen je Fassung (Arbeitsaufträge stehen nur auf dem Arbeitsblatt) ---------- */
+function holoAuftrag(a,F){
+  const ihm=a.sie?'ihr':'ihm', vn=a.name.split(' ')[0];
+  let hilfe='';
+  if(F==='A') hilfe=`<ol class="ak-steps">
+        <li>Lies den Abschnitt „Was taten die Nationalsozialisten?“. Achte darauf: Was durfte ${vn} nicht mehr? Was geschah mit ${ihm}?</li>
+        <li>Fülle die Lückentexte unter dem Bericht aus.</li>
+        <li><i>Beschreiben</i> heißt: Du sagst genau, was passiert ist – ohne Bewertung. <i>Erläutern</i> heißt: Du zeigst einen Zusammenhang (Ziel → Maßnahme → Folge) und gibst ein Beispiel.</li>
+        <li>Schreibe auf das Arbeitsblatt. Nutze die Satzmuster.</li></ol>
+      <dl class="ak-wort"><dt>Satzmuster Aufgabe 1</dt><dd>Zuerst … · Im Jahr … musste / durfte ${vn} … · Danach … · Schließlich …</dd>
+        <dt>Satzmuster Aufgabe 2</dt><dd>Die Nationalsozialisten behaupteten, dass … · Damit wollte der NS-Staat erreichen, dass … · Für ${vn} bedeutete das, dass … · Ein Beispiel dafür ist …</dd></dl>`;
+  else if(F==='B') hilfe=`<p style="margin:6px 0 0">Markiere zuerst mit den vier Farben. Blau hilft dir bei Aufgabe 1, Rot, Gelb und Grün bei Aufgabe 2. Satzbausteine und Konnektoren findest du unter dem Bericht.</p>`;
+  else hilfe=`<p style="margin:6px 0 0">Verwende in Aufgabe 2 mindestens vier Fachbegriffe aus der Akte und belege jede Aussage mit einer Absatzangabe, z. B. [3].</p>`;
+  return `<details class="ak-box ha-hilfe-box" open><summary>Hilfen zum Arbeitsblatt</summary>${hilfe}</details>`;
+}
+function holoOverviewExtra(){
+  return `<div class="card ha-gruppe">
+    <h3>👥 Gruppenpuzzle</h3>
+    <details class="ak-box"><summary>Hilfen zum Urteilen (Aufgabe 3)</summary><dl class="ak-wort">
+      <dt>Kriterium</dt><dd>Was war das <b>Ziel</b> des NS-Staats bei jeder Gruppe – vertreiben, ausbeuten, unterdrücken oder ermorden?</dd>
+      <dt>Für die These</dt><dd>Dafür spricht, dass … · Bei … zeigt sich, dass …</dd>
+      <dt>Gegen die These</dt><dd>Dagegen spricht, dass … · Anders als bei … war das Ziel bei … nicht …, sondern …</dd>
+      <dt>Urteil</dt><dd>Insgesamt stimmt die These nur teilweise / weitgehend, weil … · Abwägend komme ich zu dem Urteil, dass …</dd></dl></details>
+  </div>`;
+}
+/* ---------- Station 6: Sicherung (Statistiken + Wannsee-Protokoll) ---------- */
+const H_STAT_OPFER=[
+ {l:"Juden",s:"Holocaust",v:6000000,t:"6 Millionen"},
+ {l:"Sinti und Roma",s:"Porajmos",v:500000,min:250000,t:"250.000 bis 500.000"},
+ {l:"Homosexuelle Männer",s:"in Konzentrationslagern",v:9000,min:3000,t:"mehrere Tausend"}
+];
+const H_STAT_MORD=[
+ {l:"Vernichtungslager",s:"Giftgas",v:2700000,t:"ca. 2,7 Millionen"},
+ {l:"Massenerschießungen",s:"und Massaker",v:2000000,t:"ca. 2 Millionen"},
+ {l:"Ghettos und Lager",s:"Hunger, Krankheit, Zwangsarbeit, Gewalt",v:1000000,min:800000,t:"800.000 bis 1 Million"},
+ {l:"Andere Gewalttaten",s:"außerhalb von Lagern und Ghettos",v:250000,t:"mindestens 250.000"}
+];
+const H_STAT_LAGER=[
+ {l:"Auschwitz-Birkenau",v:1000000,t:"ca. 1.000.000"},
+ {l:"Treblinka",v:925000,t:"ca. 925.000"},
+ {l:"Belzec",v:435000,t:"ca. 435.000"},
+ {l:"Chełmno",v:167000,t:"mind. 167.000"},
+ {l:"Sobibor",v:152000,t:"mind. 152.000"}
+];
+const H_WANNSEE_A=[["Altreich","131.800"],["Ostmark","43.700"],["Ostgebiete","420.000"],["Generalgouvernement","2.284.000"],["Bialystok","400.000"],["Protektorat Böhmen und Mähren","74.200"],["Estland","– judenfrei –"],["Lettland","3.500"],["Litauen","34.000"],["Belgien","43.000"],["Dänemark","5.600"],["Frankreich / Besetztes Gebiet","165.000"],["[Frankreich] / Unbesetztes Gebiet","700.000"],["Griechenland","69.600"],["Niederlande","160.800"],["Norwegen","1.300"]];
+const H_WANNSEE_B=[["Bulgarien","48.000"],["England","330.000"],["Finnland","2.300"],["Irland","4.000"],["Italien einschl. Sardinien","58.000"],["Albanien","200"],["Kroatien","40.000"],["Portugal","3.000"],["Rumänien einschl. Bessarabien","342.000"],["Schweden","8.000"],["Schweiz","18.000"],["Serbien","10.000"],["Slowakei","88.000"],["Spanien","6.000"],["Türkei (europ. Teil)","55.500"],["Ungarn","742.800"],["UdSSR","5.000.000"],["Ukraine","2.994.684"],["Weißrußland ausschl. Bialystok","446.484"]];
+
+function hsChart(rows,max){
+  return `<div class="hs-chart">${rows.map(r=>{
+    const w=Math.max(.4,r.v/max*100), wm=r.min?r.min/max*100:0;
+    const inside=w>55;
+    return `<div class="hs-row"><div class="hs-lab">${esc(r.l)}${r.s?`<small>${esc(r.s)}</small>`:''}</div>
+      <div class="hs-track"><div class="hs-bar ${r.min?'range':''}" style="width:${w}%"></div>
+      <span class="hs-val" style="${inside?`left:12px;color:#fff`:`left:calc(${w}% + 10px)`}">${esc(r.t)}</span></div></div>`;}).join('')}</div>`;
+}
+function hsTable(rows,label){
+  return `<table><tbody><tr><td colspan="2"><b>${label}</b></td></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+}
+function holoSicherung(){
+  return `<div class="instruction">📊 <b>Sicherung:</b> Diese Materialien besprechen wir am Ende der Stunde gemeinsam. Du brauchst sie für Aufgabe 4 auf dem Arbeitsblatt.</div>
+  <div class="card"><h3>M1 · Wie viele Menschen ermordete der NS-Staat?</h3>
+    ${hsChart(H_STAT_OPFER,6000000)}
+    <p class="hs-note">Schraffiert: Die Forschung kann nur eine Spanne schätzen. Homosexuelle Männer: 5.000 bis 15.000 waren in Konzentrationslagern, rund 60 Prozent von ihnen starben (bpb).</p>
+    <p class="hs-note">Zum Vergleich: Über 13 Millionen Menschen mussten im Deutschen Reich Zwangsarbeit leisten (Stiftung EVZ). Viele „Ostarbeiter“ starben. Weitere Opfer: etwa 3,3 Millionen sowjetische Kriegsgefangene, 250.000 bis 300.000 Menschen mit Behinderungen.</p>
+    <p class="hs-note">Quelle: United States Holocaust Memorial Museum (USHMM), Holocaust-Enzyklopädie, „Opferzahlen des Holocaust und der NS-Verfolgung“.</p></div>
+  <div class="card"><h3>M2 · Wie wurden die sechs Millionen Juden ermordet?</h3>
+    ${hsChart(H_STAT_MORD,2700000)}
+    <h4 style="margin:18px 0 4px">Ermordete Juden in den fünf Vernichtungslagern</h4>
+    ${hsChart(H_STAT_LAGER,1000000)}
+    <p class="hs-note">Quelle: USHMM, Holocaust-Enzyklopädie, Tabellen 1 und 2.</p></div>
+  <div class="card"><h3>M3 · Die Planung: Protokoll der Wannsee-Konferenz, 20. Januar 1942</h3>
+    <p>Am 20. Januar 1942 trafen sich 15 hohe Vertreter von SS, NSDAP und Ministerien in einer Villa am Berliner Wannsee. Sie organisierten die Deportation und Ermordung der europäischen Juden. Adolf Eichmann schrieb das Protokoll. Es ist eine Quelle; der Wortlaut ist unverändert.</p>
+    <div class="hs-quelle">
+      <p>„Im Zuge dieser Endlösung der europäischen Judenfrage kommen rund 11 Millionen Juden in Betracht, die sich wie folgt auf die einzelnen Länder verteilen:“</p>
+      <div class="hs-ws">${hsTable(H_WANNSEE_A,'A')}${hsTable(H_WANNSEE_B,'B')}</div>
+      <table><tbody><tr class="sum"><td>Zusammen:</td><td class="n">11.000.000</td></tr></tbody></table>
+      <p>„Unter entsprechender Leitung sollen im Zuge der Endlösung die Juden in geeigneter Weise im Osten zum Arbeitseinsatz kommen. In großen Arbeitskolonnen, unter Trennung der Geschlechter, werden die arbeitsfähigen Juden straßenbauend in diese Gebiete geführt, wobei zweifellos ein Großteil durch natürliche Verminderung ausfallen wird. Der allfällig endlich verbleibende Restbestand wird, da es sich bei diesem zweifellos um den widerstandsfähigsten Teil handelt, entsprechend behandelt werden müssen, da dieser, eine natürliche Auslese darstellend, bei Freilassung als Keimzelle eines neuen jüdischen Aufbaues anzusprechen ist. (Siehe die Erfahrung der Geschichte.)“</p>
+    </div>
+    <details class="ak-box"><summary>Worterklärungen</summary><dl class="ak-wort">
+      <dt>„Endlösung der Judenfrage“</dt><dd>NS-Tarnwort für die Ermordung aller Juden Europas</dd>
+      <dt>in Betracht kommen</dt><dd>hier: betroffen sein, eingeplant werden</dd>
+      <dt>Altreich / Ostmark</dt><dd>Deutschland in den Grenzen von 1937 / Österreich</dd>
+      <dt>Generalgouvernement</dt><dd>von Deutschland besetzter Teil Polens</dd>
+      <dt>„natürliche Verminderung“</dt><dd>Tarnwort: Die Menschen sollen an der Zwangsarbeit sterben.</dd>
+      <dt>„entsprechend behandelt“</dt><dd>Tarnwort für Ermordung</dd>
+      <dt>Keimzelle</dt><dd>Ausgangspunkt, aus dem etwas Neues wächst</dd></dl></details>
+    <p class="hs-note">Quelle: Protokoll der Wannsee-Konferenz, 20.1.1942, zit. nach: German History in Documents and Images (GHDI), Deutsches Historisches Institut Washington. Die Zahlen sind Angaben der Täter; viele waren geschätzt, einige falsch.</p></div>
+  <div class="card"><h3>Merksatz</h3>
+    <details class="ak-box"><summary>Merksatz zum Vergleichen</summary>
+      <p style="margin:10px 0 0; line-height:1.55">Der Holocaust war der geplante, staatlich organisierte Mord an rund sechs Millionen europäischen Juden. Die Planung zeigt das Protokoll der Wannsee-Konferenz von 1942, das rund 11 Millionen Juden einplante. Ermordet wurden die Menschen in Vernichtungslagern mit Giftgas, bei Massenerschießungen sowie durch Hunger, Zwangsarbeit und Gewalt in Ghettos und Lagern. Auch die Sinti und Roma sollten vollständig ermordet werden (Porajmos). Andere Gruppen wie Homosexuelle oder Zwangsarbeiter wurden unterdrückt oder ausgebeutet – auch von ihnen starben sehr viele.</p></details></div>`;
+}
 
 /* __PUSH3__ */
 function boot(){ renderHome(); }
