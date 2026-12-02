@@ -3,12 +3,24 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.7)
+- `index.html` – die gesamte Lernumgebung (Version 2.8)
 - `img/` – Porträts und Plakate für die Akten (Stationen 4, 5, 6, 7, 8 und 9)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
 ## Auf Netlify veröffentlichen
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
+
+
+## Neu in 2.8 · Station 9 Widerstand: Berichte neu geschrieben
+- Alle sechs Personenakten neu formuliert: Im Zentrum stehen die Ereignisse und das Motiv. Kurze Hauptsätze, wenige Nebensätze, abwechslungsreiche Satzanfänge.
+- Motiv und Form sind wie in der Lösung des Sicherungsbogens zugespitzt und stehen am Anfang, mitten im Text („Zugespitzt …“) und am Ende:
+  01 Scholl: Krieg und Staatsform · Flugblätter · Widerstand
+  02 Stauffenberg: Krieg · Attentat · Widerstand
+  03 Galen: Formen des Holocaust · öffentliche Predigt · Protest
+  04 Bonhoeffer: Formen des Holocaust und Staatsform · Predigt, später geheimer Widerstand · Protest, später Widerstand
+  05 Rosenstraße: Formen des Holocaust · Protest auf der Straße · Protest
+  06 Herrmann: Krieg und Staatsform · Flugblätter und Berichte · Widerstand
+- Neu berechnet: Markierungsschlüssel (Fassung B), Fassung A, Wortlisten, Lückentexte, Musterlösungen und die Motivfrage im Quiz.
 
 ## Station 9 · Widerstand gegen den Nationalsozialismus (bis 2.4 Station 8)
 - Sechs Personenakten als Karteikasten: Scholl, Stauffenberg, Galen, Bonhoeffer, Frauen der Rosenstraße, Lilo Herrmann.
