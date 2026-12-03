@@ -3,13 +3,19 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.9)
+- `index.html` – die gesamte Lernumgebung (Version 2.10)
 - `img/` – Porträts und Plakate für die Akten (Stationen 4, 5, 6, 7, 8 und 9)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
 ## Auf Netlify veröffentlichen
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
 
+
+## Neu in 2.10 · Station 8: Tagebücher als Perspektivtexte
+- Jede Sachakte von Station 8 hat ein neues Material M4: ein fiktives Tagebuch (deutscher Soldat, Oktober 1941 · sowjetischer Kriegsgefangener im Stalag 326, Dezember 1941 · Mädchen in Leningrad, Januar 1942). Inhalt nur aus Bericht und Quellen der jeweiligen Akte.
+- Neuer Materialtyp `tagebuch`: liniertes Blatt, Hinweis „Fiktiver Text · keine historische Quelle“, Worterklärungen.
+- Bewusst kein Text in Tanja Sawitschewas Namen: Ihr echtes Notizbuch bleibt Quelle M2.
+- Einleitung, Hilfen (Satzbausteine, Tipp) und Urteilskriterien von Station 8 auf die Tagebücher abgestimmt. Arbeitsblatt: Karten mit ein bis drei Schlagworten aus der Sicht der Person.
 
 ## Neu in 2.9 · Symbolbilder für die Stationen 7 und 8
 - Sechs KI-generierte Symbolbilder als Aktenbilder eingebaut (800 × 800 px, JPG): `s7-angreifer`, `s7-wielun`, `s7-exodus`, `s8-befehle`, `s8-stalag`, `s8-leningrad`. Quelle: Ordner „7 und 8. Symbolbilder“ (mit Generierungsprompts).
