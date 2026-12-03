@@ -3,13 +3,18 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.8)
+- `index.html` – die gesamte Lernumgebung (Version 2.9)
 - `img/` – Porträts und Plakate für die Akten (Stationen 4, 5, 6, 7, 8 und 9)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
 ## Auf Netlify veröffentlichen
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
 
+
+## Neu in 2.9 · Symbolbilder für die Stationen 7 und 8
+- Sechs KI-generierte Symbolbilder als Aktenbilder eingebaut (800 × 800 px, JPG): `s7-angreifer`, `s7-wielun`, `s7-exodus`, `s8-befehle`, `s8-stalag`, `s8-leningrad`. Quelle: Ordner „7 und 8. Symbolbilder“ (mit Generierungsprompts).
+- Bildunterschrift in allen sechs Akten: „Symbolische KI-Illustration; keine historische Aufnahme.“ – wie bei Station 6. Alt-Text entsprechend.
+- Die Bildplätze M3 für historische Fotos bleiben frei und heißen jetzt `img/s7-panzer.jpg`, `img/s7-m3-wielun.jpg`, `img/s7-m3-exodus.jpg`, damit die Symbolbilder nicht als historisches Material erscheinen.
 
 ## Neu in 2.8 · Station 9 Widerstand: Berichte neu geschrieben
 - Alle sechs Personenakten neu formuliert: Im Zentrum stehen die Ereignisse und das Motiv. Kurze Hauptsätze, wenige Nebensätze, abwechslungsreiche Satzanfänge.
