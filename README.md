@@ -3,7 +3,7 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.14)
+- `index.html` – die gesamte Lernumgebung (Version 2.15)
 - `img/` – Porträts und Plakate für die Akten (Stationen 4 bis 11)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
@@ -11,6 +11,10 @@ Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne 
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
 
 
+
+## Neu in 2.15 · Stationssymbole
+- Die Emojis der Stationen 1–11 sind durch KI-generierte Piktogramme ersetzt (Ordner `Stationssymbole 1 bis 11`): `img/icon-01.png` bis `img/icon-11.png`, freigestellt, 192 × 192 px. Sie erscheinen auf der Lernlandkarte, im Stationskopf und im Laufzettel. Fehlt eine Datei, zeigt die Seite wieder das Emoji.
+- Das Glossar behält sein Emoji.
 
 ## Neu in 2.14 · Gestaltung „Archiv“
 - Lernlandkarte und Stationsköpfe einheitlich papierweiß; Stationsnummer und Leitfrage-Hinweis in gedecktem Rot, Titel in Graphit. Die Brauntöne und die Sonderfarbe von Station 6 entfallen.

@@ -844,6 +844,11 @@ body.home header.top{display:none}
 .st-head .nr{color:var(--archivrot)}
 .st-head h2{color:var(--graphit)}
 .st-head .leit b{color:var(--archivrot)}
+/* 2.15 · Stationssymbole */
+.tile .ic:has(.st-icon){width:84px; height:84px; padding:0; background:none; box-shadow:none; margin:-4px 0 8px -4px}
+.st-head .ic:has(.st-icon){width:92px; height:92px; padding:0; background:none; box-shadow:none}
+.st-icon{width:100%; height:100%; object-fit:contain; display:block}
+.st-icon.sm{width:22px; height:22px; display:inline-block; vertical-align:-5px}
 </style>
 </head>
 <body>
@@ -1044,6 +1049,9 @@ function motifUrl(id){
   return "url('data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="16" viewBox="0 0 40 16">'+MOTIF_P[m].replace(/C/g,'#3a3a38')+'</svg>')+"')";
 }
 function motifSize(id){ return MOTIF[id]==='draht'?'60px 18px':'40px 16px'; }
+/* 2.15 · Stationssymbole (KI-generierte Piktogramme, img/icon-NN.png) */
+const ICON_NR={a1:'01',a2:'02',a3:'03',aufruestung:'04',a4:'05',holocaust:'06',blitzkrieg:'07',vernichtungskrieg:'08',widerstand:'09',bombenkrieg:'10',erinnerung:'11'};
+function stIcon(s){ const n=ICON_NR[s.id]; return n?`<img class="st-icon" src="img/icon-${n}.png" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${s.ic}'))">`:s.ic; }
 function renderHome(){
   const h=document.getElementById('home');
   const tiles=STATIONS.map(s=>{
@@ -1051,7 +1059,7 @@ function renderHome(){
     return `<button class="tile ${done}" style="--c:${s.color};--motif:${motifUrl(s.id)};--msize:${motifSize(s.id)}" onclick="openStation('${s.id}')">
       <div class="accent" style="background:${s.color}"></div>
       <div class="doneflag">✅</div>
-      <div class="ic">${s.ic}</div>
+      <div class="ic">${stIcon(s)}</div>
       <div class="nr">${s.id==='glossar'?'NACHSCHLAGEN':'STATION '+s.nr}</div>
       <h3>${esc(s.title)}</h3>
       <div class="meta">
@@ -1087,7 +1095,7 @@ function openStation(id){
   if(cur.medien&&cur.medien.length) tabs.push(['zusatz','🎬 Zusatz']);
   v.innerHTML=`
     <div class="st-head" style="--motif:${motifUrl(cur.id)};--msize:${motifSize(cur.id)}"><div class="bar"></div>
-      <div class="row1"><div class="ic">${cur.ic}</div>
+      <div class="row1"><div class="ic">${stIcon(cur)}</div>
         <div><div class="nr">STATION ${cur.nr} · ${esc(cur.buch)}</div><h2>${esc(cur.title)}</h2></div></div>
       <p class="leit">🧭 <b>Leitfrage:</b> ${esc(cur.leit)}</p>
       ${cur.kann&&cur.kann.length?`<div class="kann"><b>Das kann ich am Ende:</b><ul>${cur.kann.map(k=>'<li>'+esc(k)+'</li>').join('')}</ul></div>`:''}
@@ -1364,7 +1372,7 @@ function glossarAlleHTML(){
    LAUFZETTEL
    ===================================================================== */
 function openLauf(){
-  const rows=STATIONS.map(s=>`<tr><td>${s.nr}</td><td>${s.ic} ${esc(s.title)}</td>
+  const rows=STATIONS.map(s=>`<tr><td>${s.nr}</td><td>${ICON_NR[s.id]?`<img class="st-icon sm" src="img/icon-${ICON_NR[s.id]}.png" alt="">`:s.ic} ${esc(s.title)}</td>
     <td>${s.status==='pflicht'?'Pflicht':s.status==='wahl'?'Wahl':'Arbeit'}</td>
     <td>${state.done[s.id]?'✅':'—'}</td>
     <td>${s.akten?(()=>{const S=AKSETS[s.id]; return S.list.filter(a=>state.akQuiz&&state.akQuiz[S.qp+a.nr]).map(a=>a.nr+': <b>'+esc(S.quiz[a.nr].lw)+'</b>').join('<br>')||'🔒';})():s.quiz?(state.solved[s.id]?'<b>'+esc(s.quiz.lw)+'</b>':'🔒'):'–'}</td>
