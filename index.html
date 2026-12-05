@@ -710,12 +710,6 @@ body.home header.top{display:none}
 .wire.thin{height:18px; background-size:60px 18px; margin:2px 0 0; opacity:.75}
 
 /* Kachel und Stationskopf */
-.tile[style*="#55585c"]{background:linear-gradient(180deg,#eceae6,#e2e0db); box-shadow:var(--sh), inset 0 0 0 1px rgba(60,64,70,.18)}
-.tile[style*="#55585c"]::after{content:""; position:absolute; left:0; right:0; top:0; height:18px; background:var(--wire) repeat-x center/60px 18px; opacity:.55; border-radius:var(--r) var(--r) 0 0}
-.tile[style*="#55585c"] .neu-b{color:#7d1f1a; border-color:#7d1f1a}
-#stationView[data-st="holocaust"] .st-head{background:linear-gradient(180deg,#efeeea,#e6e4df); position:relative; overflow:hidden; padding-top:40px}
-#stationView[data-st="holocaust"] .st-head .bar{display:none}
-#stationView[data-st="holocaust"] .st-head::before{content:""; position:absolute; left:0; right:0; top:8px; height:24px; background:var(--wire) repeat-x center/80px 24px; opacity:.8}
 #stationView[data-st="holocaust"] .st-head h2{font-family:var(--type); text-transform:uppercase; letter-spacing:.03em}
 #stationView[data-st="holocaust"] .leit{border-left:3px solid #7d1f1a; padding-left:12px}
 
@@ -834,6 +828,22 @@ body.home header.top{display:none}
 .tb-wort{margin-top:12px}
 .tb-ein{background:#f3ecdc; border:1.5px solid #3a3a3a; border-radius:6px; padding:12px 16px; line-height:1.6}
 @media (prefers-reduced-motion: reduce){ .tb-sw,.tb-sw::after{transition:none} }
+/* 2.14 · Variante „Archiv“ – papierweiße Kacheln, Motivbänder in Graphit, Nummer in gedecktem Rot */
+:root{--paper:#faf9f6; --graphit:#2c2c2a; --archivrot:#8c2a22}
+.tile{background:var(--paper); box-shadow:var(--sh), inset 0 0 0 1px rgba(44,44,42,.10); padding-top:40px}
+.tile::after{content:""; position:absolute; left:0; right:0; top:0; height:24px; background:var(--motif) repeat-x center/var(--msize,40px 16px); opacity:.55; border-bottom:1px solid rgba(44,44,42,.08); pointer-events:none}
+.tile .ic{background:#fff; box-shadow:inset 0 0 0 1px rgba(44,44,42,.14)}
+.tile .nr{color:var(--archivrot)}
+.tile h3{color:var(--graphit)}
+.tile.done{box-shadow:var(--sh), inset 0 0 0 1.5px #8fc59a}
+.tile .doneflag{top:32px}
+.st-head{background:var(--paper); box-shadow:var(--sh), inset 0 0 0 1px rgba(44,44,42,.10); padding-top:46px}
+.st-head .bar{display:none}
+.st-head::before{content:""; position:absolute; left:0; right:0; top:8px; height:24px; background:var(--motif) repeat-x center/var(--msize,40px 16px); opacity:.6; pointer-events:none}
+.st-head .ic{background:#fff; box-shadow:inset 0 0 0 1px rgba(44,44,42,.14)}
+.st-head .nr{color:var(--archivrot)}
+.st-head h2{color:var(--graphit)}
+.st-head .leit b{color:var(--archivrot)}
 </style>
 </head>
 <body>
@@ -1012,15 +1022,37 @@ function goHome(){
   document.getElementById('home').style.display='block';
   window.scrollTo({top:0});
 }
+
+/* 2.14 · Variante „Archiv“: Motivbänder je Station */
+const MOTIF_P={
+ par:'<text x="6" y="13" font-size="13" font-family="Georgia,serif" fill="C">§</text><text x="26" y="13" font-size="13" font-family="Georgia,serif" fill="C">§</text>',
+ ton:'<path d="M4 8h4M12 4q4 4 0 8M17 2q6 6 0 12M24 8h4M32 4q4 4 0 8M37 2q6 6 0 12" fill="none" stroke="C" stroke-width="1.3" stroke-linecap="round"/>',
+ reih:'<g fill="C"><rect x="3" y="4" width="2" height="9"/><rect x="9" y="4" width="2" height="9"/><rect x="15" y="4" width="2" height="9"/><rect x="23" y="4" width="2" height="9"/><rect x="29" y="4" width="2" height="9"/><rect x="35" y="4" width="2" height="9"/></g>',
+ rad:'<path d="M0 11h4V5h4v6h4V5h4v6h4V5h4v6h4V5h4v6h4V5h4v6" fill="none" stroke="C" stroke-width="1.3"/>',
+ glas:'<path d="M0 9l7-4 5 7 6-8 4 9 7-6 4 5 7-3M12 12l3 3M29 6l2-4" fill="none" stroke="C" stroke-width="1.2" stroke-linejoin="round"/>',
+ blitz:'<path d="M0 12l6-8 4 6 6-8 4 6 6-8 4 6 6-8 4 6" fill="none" stroke="C" stroke-width="1.4" stroke-linejoin="round"/>',
+ front:'<path d="M0 9q5-5 10 0t10 0 10 0 10 0" fill="none" stroke="C" stroke-width="1.3"/><circle cx="5" cy="13" r="1" fill="C"/><circle cx="25" cy="3" r="1" fill="C"/><circle cx="33" cy="13" r="1" fill="C"/>',
+ typo:'<g fill="C"><rect x="1" y="7" width="7" height="2"/><rect x="10" y="7" width="3" height="2"/><rect x="15" y="7" width="9" height="2"/><rect x="26" y="7" width="5" height="2"/><rect x="33" y="7" width="6" height="2"/></g>',
+ stadt:'<path d="M0 14V9h5V5h4v9h3V7l3-2v9h5V3h3v6l4 2v3h4V8h3l2 3v3h4" fill="none" stroke="C" stroke-width="1.2" stroke-linejoin="round"/>',
+ stein:'<g fill="C"><rect x="3" y="5" width="6" height="6" rx="1"/><rect x="17" y="5" width="6" height="6" rx="1"/><rect x="31" y="5" width="6" height="6" rx="1"/></g>',
+ punkt:'<g fill="C"><circle cx="5" cy="8" r="1.2"/><circle cx="15" cy="8" r="1.2"/><circle cx="25" cy="8" r="1.2"/><circle cx="35" cy="8" r="1.2"/></g>'
+};
+const MOTIF={a1:'par',a2:'ton',a3:'reih',aufruestung:'rad',a4:'glas',holocaust:'draht',blitzkrieg:'blitz',vernichtungskrieg:'front',widerstand:'typo',bombenkrieg:'stadt',erinnerung:'stein',glossar:'punkt'};
+function motifUrl(id){
+  const m=MOTIF[id]||'punkt';
+  if(m==='draht') return 'var(--wire)';
+  return "url('data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="16" viewBox="0 0 40 16">'+MOTIF_P[m].replace(/C/g,'#3a3a38')+'</svg>')+"')";
+}
+function motifSize(id){ return MOTIF[id]==='draht'?'60px 18px':'40px 16px'; }
 function renderHome(){
   const h=document.getElementById('home');
   const tiles=STATIONS.map(s=>{
     const done=state.done[s.id]?'done':'';
-    return `<button class="tile ${done}" style="--c:${s.color}" onclick="openStation('${s.id}')">
+    return `<button class="tile ${done}" style="--c:${s.color};--motif:${motifUrl(s.id)};--msize:${motifSize(s.id)}" onclick="openStation('${s.id}')">
       <div class="accent" style="background:${s.color}"></div>
       <div class="doneflag">✅</div>
       <div class="ic">${s.ic}</div>
-      <div class="nr">STATION ${s.nr}</div>
+      <div class="nr">${s.id==='glossar'?'NACHSCHLAGEN':'STATION '+s.nr}</div>
       <h3>${esc(s.title)}</h3>
       <div class="meta">
         ${s.platzhalter?'<span class="chip wahl">In Vorbereitung</span>':''}
@@ -1054,7 +1086,7 @@ function openStation(id){
   if(!cur.platzhalter) tabs.push(['glossar','📚 Glossar']);
   if(cur.medien&&cur.medien.length) tabs.push(['zusatz','🎬 Zusatz']);
   v.innerHTML=`
-    <div class="st-head"><div class="bar" style="background:${cur.color}"></div>
+    <div class="st-head" style="--motif:${motifUrl(cur.id)};--msize:${motifSize(cur.id)}"><div class="bar"></div>
       <div class="row1"><div class="ic">${cur.ic}</div>
         <div><div class="nr">STATION ${cur.nr} · ${esc(cur.buch)}</div><h2>${esc(cur.title)}</h2></div></div>
       <p class="leit">🧭 <b>Leitfrage:</b> ${esc(cur.leit)}</p>

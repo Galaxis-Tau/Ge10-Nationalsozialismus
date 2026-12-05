@@ -3,7 +3,7 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.13)
+- `index.html` – die gesamte Lernumgebung (Version 2.14)
 - `img/` – Porträts und Plakate für die Akten (Stationen 4 bis 11)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
@@ -11,6 +11,11 @@ Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne 
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
 
 
+
+## Neu in 2.14 · Gestaltung „Archiv“
+- Lernlandkarte und Stationsköpfe einheitlich papierweiß; Stationsnummer und Leitfrage-Hinweis in gedecktem Rot, Titel in Graphit. Die Brauntöne und die Sonderfarbe von Station 6 entfallen.
+- Jede Station hat oben ein eigenes Motivband (Graphit): 1 Paragrafen · 2 Schallwellen · 3 Marschreihe · 4 Zahnrad · 5 zerbrochenes Glas · 6 Stacheldraht · 7 Blitz-Frontlinie · 8 Front mit Schnee · 9 Schreibmaschinenzeile · 10 zerstörte Stadtsilhouette · 11 Stolpersteine · Glossar Punktlinie. Definiert in `MOTIF` / `MOTIF_P` in `index.html`.
+- Die Piktogramme (bisher Emojis) werden ersetzt, sobald die Grafiken vorliegen.
 
 ## Neu in 2.13 · Übersicht ohne Vermerke
 - Die Kacheln der Lernlandkarte zeigen keinen „Pflicht“-Vermerk und keinen „Neu“-Stempel mehr; damit entfällt auch der beige Hintergrund der „neuen“ Stationen.
