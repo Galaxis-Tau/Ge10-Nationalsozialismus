@@ -3,7 +3,7 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.12)
+- `index.html` – die gesamte Lernumgebung (Version 2.13)
 - `img/` – Porträts und Plakate für die Akten (Stationen 4 bis 11)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
@@ -11,6 +11,9 @@ Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne 
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
 
 
+
+## Neu in 2.13 · Übersicht ohne Vermerke
+- Die Kacheln der Lernlandkarte zeigen keinen „Pflicht“-Vermerk und keinen „Neu“-Stempel mehr; damit entfällt auch der beige Hintergrund der „neuen“ Stationen.
 
 ## Neu in 2.12 · Station 9 mit Tagebucheinträgen, Bilder für Station 10 und 11
 - Station 9: Die sechs Personenakten enthalten statt des Berichts einen Tagebucheintrag aus der Sicht der Person und darunter die „Einordnung · Was wirklich geschah“. Texte aus `9. Widerstand/Revisionsstunde/01 Texte Tagebuecher_Widerstand.docx` (zwei Tippfehler korrigiert).

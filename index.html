@@ -1016,14 +1016,14 @@ function renderHome(){
   const h=document.getElementById('home');
   const tiles=STATIONS.map(s=>{
     const done=state.done[s.id]?'done':'';
-    return `<button class="tile ${done} ${s.neu?'neu':''}" style="--c:${s.color}" onclick="openStation('${s.id}')">${s.neu?'<span class="neu-b">Neu</span>':''}
+    return `<button class="tile ${done}" style="--c:${s.color}" onclick="openStation('${s.id}')">
       <div class="accent" style="background:${s.color}"></div>
       <div class="doneflag">✅</div>
       <div class="ic">${s.ic}</div>
       <div class="nr">STATION ${s.nr}</div>
       <h3>${esc(s.title)}</h3>
       <div class="meta">
-        ${s.platzhalter?'<span class="chip wahl">In Vorbereitung</span>':`<span class="chip ${s.status}">${s.status==='pflicht'?'Pflicht':s.status==='wahl'?'Wahl':'Arbeit'}</span>`}
+        ${s.platzhalter?'<span class="chip wahl">In Vorbereitung</span>':''}
       </div>
     </button>`;
   }).join('');
