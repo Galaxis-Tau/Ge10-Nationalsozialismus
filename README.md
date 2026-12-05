@@ -3,7 +3,7 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.15)
+- `index.html` – die gesamte Lernumgebung (Version 2.16)
 - `img/` – Porträts und Plakate für die Akten (Stationen 4 bis 11)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
@@ -11,6 +11,10 @@ Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne 
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
 
 
+
+## Neu in 2.16 · Datenschutz und Lizenz
+- Unten auf jeder Seite ein kleiner Button „Datenschutz · Lizenz“. Er öffnet einen Hinweis nach Art. 13 DSGVO: Verantwortlich ist die Marie-Reinders-Realschule (Schulleitung Jörg Skubinn), redaktionell verantwortlich Arne Langner; keine Cookies, kein Tracking, Lernstand nur im Browser (localStorage); Hosting bei Netlify (EU-US Data Privacy Framework, Auftragsverarbeitung); Betroffenenrechte und Beschwerde bei der LDI NRW.
+- Lizenz: eigene Texte, Aufgaben und Gestaltung unter CC BY-SA 4.0; Fremdmaterial und Quellenzitate ausgenommen.
 
 ## Neu in 2.15 · Stationssymbole
 - Die Emojis der Stationen 1–11 sind durch KI-generierte Piktogramme ersetzt (Ordner `Stationssymbole 1 bis 11`): `img/icon-01.png` bis `img/icon-11.png`, freigestellt, 192 × 192 px. Sie erscheinen auf der Lernlandkarte, im Stationskopf und im Laufzettel. Fehlt eine Datei, zeigt die Seite wieder das Emoji.

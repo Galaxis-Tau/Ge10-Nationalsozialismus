@@ -849,6 +849,19 @@ body.home header.top{display:none}
 .st-head .ic:has(.st-icon){width:92px; height:92px; padding:0; background:none; box-shadow:none}
 .st-icon{width:100%; height:100%; object-fit:contain; display:block}
 .st-icon.sm{width:22px; height:22px; display:inline-block; vertical-align:-5px}
+/* 2.16 · Fußzeile Datenschutz und Lizenz */
+.site-foot{display:flex; justify-content:center; padding:28px 16px 36px}
+.foot-btn{font:500 .78rem/1 var(--type, inherit); letter-spacing:.06em; color:#5f5e5a; background:transparent; border:1px solid rgba(44,44,42,.22); border-radius:99px; padding:8px 14px; cursor:pointer}
+.foot-btn:hover{background:rgba(44,44,42,.06)}
+.ds-dlg{max-width:640px; width:calc(100% - 32px); max-height:85vh; border:0; border-radius:18px; padding:8px 24px 22px; background:#faf9f6; color:#2c2c2a; box-shadow:0 20px 60px rgba(0,0,0,.25); line-height:1.55; font-size:.95rem}
+.ds-dlg::backdrop{background:rgba(20,20,20,.45)}
+.ds-dlg h2{font-size:1.25rem; margin:14px 0 6px}
+.ds-dlg h3{font-size:.98rem; margin:14px 0 4px}
+.ds-dlg p{margin:0 0 8px}
+.ds-dlg a{color:#8c2a22}
+.ds-close-row{position:sticky; top:0; display:flex; justify-content:flex-end; margin:0 -12px -8px}
+.ds-close{width:34px; height:34px; border-radius:50%; border:1px solid rgba(44,44,42,.2); background:#fff; cursor:pointer; font-size:.95rem}
+.ds-stand{font-size:.8rem; color:#6a6a66; margin-top:14px}
 </style>
 </head>
 <body>
@@ -865,6 +878,26 @@ body.home header.top{display:none}
   <section id="home"></section>
   <section id="stationView" class="station"></section>
 </main>
+<footer class="site-foot"><button type="button" class="foot-btn" onclick="document.getElementById('dsDlg').showModal()">Datenschutz · Lizenz</button></footer>
+<dialog id="dsDlg" class="ds-dlg" aria-labelledby="dsTitle">
+  <form method="dialog" class="ds-close-row"><button class="ds-close" aria-label="Schließen">✕</button></form>
+  <h2 id="dsTitle">Datenschutz</h2>
+  <p>Diese Lernumgebung „Nationalsozialismus und Zweiter Weltkrieg“ wird im Geschichtsunterricht der Marie-Reinders-Realschule Dortmund eingesetzt.</p>
+  <h3>Verantwortlich</h3>
+  <p>Marie-Reinders-Realschule, vertreten durch die Schulleitung, Realschulrektor Jörg Skubinn<br>Hochofenstr. 38, 44263 Dortmund<br>Tel. 0231 501 24 40 · E-Mail: 162826@schule.nrw.de</p>
+  <p>Redaktionell verantwortlich für die Inhalte dieser Lernumgebung: Arne Langner, Lehrkraft an der Marie-Reinders-Realschule (erreichbar über die Schule).</p>
+  <p>Die/den schulische/n Datenschutzbeauftragte/n erreichen Sie über die oben genannte Anschrift der Schule.</p>
+  <h3>Welche Daten verarbeitet werden</h3>
+  <p>Die Lernumgebung erhebt keine Namen, keine Benutzerkonten und keine Eingaben. Es gibt keine Anmeldung, keine Formulare, keine Cookies, keine Analyse- oder Werbedienste und keine eingebetteten Inhalte anderer Anbieter. Links zu Videos öffnen sich erst, wenn du sie antippst; dann gelten die Datenschutzbestimmungen der aufgerufenen Seite.</p>
+  <p>Dein Lernstand (Markierungen, Lückentexte, Quiz, erledigte Stationen) wird nur auf deinem Gerät im Speicher des Browsers abgelegt (localStorage). Er wird nicht übertragen und niemand außer dir kann ihn sehen. Du kannst ihn jederzeit löschen, indem du die Websitedaten in den Einstellungen deines Browsers entfernst.</p>
+  <h3>Hosting</h3>
+  <p>Die Seite wird bei Netlify, Inc. (USA) bereitgestellt. Beim Aufruf verarbeitet Netlify technisch notwendige Verbindungsdaten wie die IP-Adresse, Datum und Uhrzeit und den abgerufenen Inhalt, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO in Verbindung mit § 120 Schulgesetz NRW. Netlify ist nach dem EU-US Data Privacy Framework zertifiziert; mit Netlify besteht ein Vertrag zur Auftragsverarbeitung.</p>
+  <h3>Deine Rechte</h3>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Widerspruch (Art. 15–18 und 21 DSGVO). Wende dich dazu an die Schule. Außerdem kannst du dich bei der Aufsichtsbehörde beschweren: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestr. 2–4, 40213 Düsseldorf, poststelle@ldi.nrw.de.</p>
+  <h2>Lizenz</h2>
+  <p>Texte, Aufgaben und Gestaltung: Arne Langner, Marie-Reinders-Realschule Dortmund, lizenziert unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Ausgenommen sind gekennzeichnete Fremdmaterialien und Quellenzitate; dort gilt die jeweils angegebene Lizenz. Bilder mit dem Hinweis „KI-Illustration“ bzw. die Stationssymbole sind KI-generiert und keine historischen Aufnahmen.</p>
+  <p class="ds-stand">Stand: Dezember 2026</p>
+</dialog>
 
 <div id="toast"></div>
 <div class="modal" id="laufModal"><div class="sheet" id="laufSheet"></div></div>
