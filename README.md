@@ -3,12 +3,40 @@
 Interaktive Lernumgebung für Geschichte (Realschule NRW). Statische Seite ohne Build-Schritt, bereit für Netlify.
 
 ## Aufbau
-- `index.html` – die gesamte Lernumgebung (Version 2.10)
-- `img/` – Porträts und Plakate für die Akten (Stationen 4, 5, 6, 7, 8 und 9)
+- `index.html` – die gesamte Lernumgebung (Version 2.12)
+- `img/` – Porträts und Plakate für die Akten (Stationen 4 bis 11)
 - `netlify.toml` – Netlify veröffentlicht den Hauptordner direkt
 
 ## Auf Netlify veröffentlichen
 Repository in Netlify verbinden („Add new site → Import an existing project“). Build-Befehl leer lassen, Veröffentlichungsordner `.` – das steht schon in `netlify.toml`.
+
+
+
+## Neu in 2.12 · Station 9 mit Tagebucheinträgen, Bilder für Station 10 und 11
+- Station 9: Die sechs Personenakten enthalten statt des Berichts einen Tagebucheintrag aus der Sicht der Person und darunter die „Einordnung · Was wirklich geschah“. Texte aus `9. Widerstand/Revisionsstunde/01 Texte Tagebuecher_Widerstand.docx` (zwei Tippfehler korrigiert).
+- Keine Vorab-Zusammenfassung mehr (Motiv · Form · Möglichkeiten · Stufe): Nach dem Steckbrief beginnt direkt das Tagebuch. Der Steckbrief zeigt zusätzlich die Stellung; bei der Rosenstraße „Im Tagebuch spricht: eine unbekannte Frau“.
+- Lesehilfen: Zwischenüberschriften je Absatz, hervorgehobene Schlüsselstellen und Worterklärungen. In Fassung A immer sichtbar, in Fassung B und C über den Schalter „Lesehilfen“ zuschaltbar (Einstellung wird je Fassung gespeichert).
+- Neu berechnet: Markierungsschlüssel (Fassung B), Lückentexte (Fassung A), Musterlösungen; Quizantworten an die Tagebücher angepasst. Die Worterklärungen der Tagebücher sind ins Glossar übernommen.
+- Station 10 und 11: Die sechs Symbolbilder aus `10 und 11. Symbolbilder` sind als `img/s10-…jpg` und `img/s11-…jpg` (800 × 800 px) eingebunden.
+
+## Neu in 2.11 · Stationen 10 und 11 als Sachakten (Platzhalter ersetzt)
+Beide Stationen nutzen die Aktenansicht von Station 8: Fassungen A/B/C, Lesestrategie mit Prüfen-Funktion, Lückentexte, Musterlösung, Quiz mit Lösungswort je Akte und je Akte ein fiktives Tagebuch (M4). Die Arbeitsaufträge stehen nur auf den Arbeitsblättern (`1. Eigene Stunde/10. Bombenkrieg`, `1. Eigene Stunde/11. Erinnerungskultur`).
+
+### Station 10 · Bombenkrieg 1940 – 1945
+- Leitfrage: Wer bombardierte wen – mit welchem Ziel und mit welchen Folgen für die Menschen?
+- Sachakten: 01 Der Blitz (Rotterdam, London, Coventry; Tagebuch: Mädchen in Coventry) · 02 Die Antwort (moral bombing, Harris, Hamburg 1943, Dresden und falsche Opferzahlen; Tagebuch: britischer Bordschütze) · 03 Die Heimatfront (Dortmund, Hoesch/Phoenix-Hütte, Bunker, Luftwaffenhelfer, Zwangsarbeiter, „Lebenszeichen“; Tagebuch: Luftwaffenhelfer bei Hörde). Lösungswörter COVENTRY, GOMORRHA, BUNKER.
+- Karten und Markierfarben: Blau Ziel · Rot Zerstörung · Grün Wirkung.
+- Aktenbilder (noch zu erzeugen, Prompts in `10 und 11. Symbolbilder/Generierungsprompts.json`): `img/s10-coventry-maedchen.jpg`, `img/s10-lancaster-bordschuetze.jpg`, `img/s10-luftwaffenhelfer-dortmund.jpg`. Bildplätze M3 für historische Fotos: `img/s10-m3-coventry.jpg`, `img/s10-m3-hamburg.jpg`, `img/s10-m3-dortmund.jpg` (werden nur angezeigt, wenn vorhanden).
+
+### Station 11 · Erinnerungskultur: Der 8. Mai 1945
+- Leitfrage: Der 8. Mai 1945 – Niederlage oder Befreiung? Für wen, und wie erinnern wir heute daran?
+- Sachakten: 01 Der Soldat (Kapitulation, Gefangenschaft, Legende von der „sauberen Wehrmacht“, Helmut Schmidt, Wehrmachtsausstellung) · 02 Die Zwangsarbeiterin (Zwangsarbeit in Dortmund, Gestapo-Morde Bittermark/Rombergpark, Displaced Persons, Stiftung EVZ, Karfreitagsgedenken) · 03 Die Familie (Trümmer, Besatzung, Heinemann 1970, Weizsäcker 1985, DDR-Feiertag, Berlin 2020/2025, Stolpersteine, Steinwache). Lösungswörter NIEDERLAGE, BEFREIUNG, RUINEN.
+- Karten und Markierfarben: Blau Erleben · Rot Deutung · Grün Erinnerung.
+- Aktenbilder: `img/s11-soldat-kapitulation.jpg`, `img/s11-zwangsarbeiterin.jpg`, `img/s11-familie-dortmund.jpg`; Bildplätze M3: `img/s11-m3-karlshorst.jpg`, `img/s11-m3-bittermark.jpg`, `img/s11-m3-truemmer.jpg`.
+- Kleine Korrektur für alle Sachakten-Stationen: Der Hilfetext in Fassung B nennt jetzt „drei“ statt „vier“ Farben, wenn die Station drei Farben hat.
+
+### Quellen Stationen 10 und 11
+Overy, Der Bombenkrieg (2014) · ZMSBw/bpb, Grafik „Bombenkrieg 1940–1945“ · Coventry City Council · Universität Hamburg (Operation Gomorrha) · GHDI (Bericht des Hamburger Polizeipräsidenten) · Dresdner Historikerkommission, Abschlussbericht 2010 · Stadtarchiv Dortmund (Zeitzeichen „Lebenszeichen“; Gedenken in der Bittermark) · Overmans, Deutsche militärische Verluste (1999) · bpb (Wehrmachtsausstellung; Befreiung vom Nationalsozialismus; Stiftung EVZ) · BMF-Monatsbericht 11/2025 · berlin.de · Weizsäcker, Rede vom 8. Mai 1985.
 
 
 ## Neu in 2.10 · Station 8: Tagebücher als Perspektivtexte
